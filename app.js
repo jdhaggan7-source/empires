@@ -26,7 +26,7 @@ let extra = { ends: {}, links: [], events: [], tours: [] };
 let shapes, spans, names, powers = [], byN = {}, landRings;
 let year = 117, pos = posOf(117), playing = false, started = false, sel = null, active = [], news = [];
 const level = {}, born = {}, lab = {}, filt = { type: '', region: '' };
-const passes = p => (!filt.type || p.tests.includes(filt.type)) && (!filt.region || AREA(p.region) === filt.region);
+const passes = (p, ever) => (!filt.type || p.tests.includes(filt.type)) && (!filt.region || (mine() ? inside(p, ever) : AREA(p.region) === filt.region));
 
 // ---------- projection: Equal Earth, so sizes can be compared fairly ----------
 const A1 = 1.340264, A2 = -.081106, A3 = .000893, A4 = .003796, MM = Math.sqrt(3) / 2;
@@ -136,7 +136,7 @@ function draw() {
   }
   o.setLineDash([]); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'destination-in'; o.drawImage(mask, 0, 0); o.globalCompositeOperation = 'source-over';
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(base, 0, 0); if (F === D) g.drawImage(over, 0, 0); else g.drawImage(over, 0, 0, map.width, map.height);
-  tr(g); g.strokeStyle = rgb(css.ink); g.lineWidth = 2.2 / k; g.lineJoin = 'round'; for (const p of outline) g.stroke(p);
+  tr(g); g.strokeStyle = rgb(css.ink); g.lineWidth = 2.2 / k; g.lineJoin = 'round'; for (const p of outline) g.stroke(p); shadeRegion();
   g.setTransform(D, 0, 0, D, 0, 0); marks();
   if (fast) { cost += (performance.now() - t0 - cost) * .1; if (cost > 14) coarse = true; }
 }
@@ -145,7 +145,7 @@ let dots = [];
 function halo(text, x, y, font, colour, w) { g.font = font; g.lineJoin = 'round'; g.lineWidth = w || 3.5; g.strokeStyle = 'rgba(12,28,32,.78)'; g.strokeText(text, x, y); g.fillStyle = colour; g.fillText(text, x, y); }
 const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 function marks() {
-  const now = performance.now(), L = [], c0 = map.getBoundingClientRect(), used = ['when', 'zoom', 'tour'].filter(i => $(i).offsetWidth).map(i => { const r = $(i).getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top, r.right - c0.left, r.bottom - c0.top]; }); dots = [];
+  const now = performance.now(), L = [], c0 = map.getBoundingClientRect(), used = ['when', 'zoom', 'tour', 'draw'].filter(i => $(i).offsetWidth).map(i => { const r = $(i).getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top, r.right - c0.left, r.bottom - c0.top]; }); dots = [];
   g.textBaseline = 'middle'; g.textAlign = 'center';
   for (const p of powers) {
     const v = level[p.n]; if (!v || v < .04) continue;
@@ -226,7 +226,7 @@ function layout() {
 }
 const still2 = document.createElement('canvas'); let barsKey = '';
 function drawLanes() {
-  const key = [lanes.width, lanes.height, filt.type, filt.region, sel && sel.p ? sel.p.n : 0, sel && sel.e ? sel.e.t : '', extra.events.length, document.fonts ? document.fonts.status : ''].join();
+  const key = [lanes.width, lanes.height, filt.type, filt.region, sel && sel.p ? sel.p.n : 0, sel && sel.e ? sel.e.t : '', extra.events.length, mine() ? mine().ever.size + mine().code : '', document.fonts ? document.fonts.status : ''].join();
   if (key !== barsKey) { barsKey = key; drawBars(); still2.width = lanes.width; still2.height = lanes.height; still2.getContext('2d').drawImage(lanes, 0, 0); }
   else { l.setTransform(1, 0, 0, 1, 0, 0); l.clearRect(0, 0, lanes.width, lanes.height); l.drawImage(still2, 0, 0); }
   l.setTransform(D, 0, 0, D, 0, 0); const w = lanes.width / D, base = lanes.height / D - 20;
@@ -237,7 +237,7 @@ function drawBars() {
   l.font = '500 13px "Alegreya Sans",sans-serif'; l.textBaseline = 'alphabetic'; let edge = -99;
   for (const y of [-3000, -2000, -1000, 1, 500, 1000, 1500, 1800, 1900, 2000]) { const x = posOf(y) * w; l.fillStyle = '#ffffff1c'; l.fillRect(x, 0, 1, base); const t = say(y), m = l.measureText(t).width; const tx = clamp(x - m / 2, 0, w - m); if (tx > edge + 8) { l.fillStyle = '#9cc6c1'; l.fillText(t, tx, h - 4); edge = tx + m; } }
   for (const b of bars) {
-    const on = passes(b.p), y = 1 + strip() + b.r * rh, bh = Math.max(rh - 1, 1.5), s = sel && sel.p === b.p;
+    const on = passes(b.p, true), y = 1 + strip() + b.r * rh, bh = Math.max(rh - 1, 1.5), s = sel && sel.p === b.p;
     l.globalAlpha = on ? .5 : .1; l.fillStyle = PIG[b.p.col]; l.fillRect(b.x0 * w, y, Math.max((b.x1 - b.x0) * w, 2), bh);
     l.globalAlpha = on ? 1 : .15; l.fillStyle = rgb(mix(RGB[b.p.col], [255, 255, 255], .22));
     for (const [a, z] of b.p.peak) { const x0 = posOf(a) * w; l.fillRect(x0, y, Math.max(posOf(z) * w - x0, 2), bh); }
@@ -251,7 +251,8 @@ function drawBars() {
   for (const e of marked()) { const x = clamp(posOf(e.y) * w, 5, w - 5), on = sel && sel.e === e, r = on ? 5.5 : e.m ? 2.6 : 4; l.fillStyle = on ? '#fff' : '#ffc857'; l.beginPath(); l.moveTo(x, 6 - r); l.lineTo(x + r, 6); l.lineTo(x, 6 + r); l.lineTo(x - r, 6); l.fill(); }
 }
 // lesser events have small marks, and none on a narrow screen unless chosen
-const marked = () => extra.events.filter(e => !e.m || wide.matches || (sel && sel.e === e)).sort((x, y) => (y.m - x.m) + 9 * ((sel && sel.e === x) - (sel && sel.e === y)));
+const here = e => !mine() || (e.at && inRing(mine(), ...proj(...e.at)));
+const marked = () => extra.events.filter(e => here(e) && (!e.m || wide.matches || (sel && sel.e === e))).sort((x, y) => (y.m - x.m) + 9 * ((sel && sel.e === x) - (sel && sel.e === y)));
 const strip = () => extra.events.length ? 14 : 0;
 
 // ---------- side panel ----------
@@ -261,8 +262,8 @@ const site = u => { const s = u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0
 let listKey = '', listAt = 0;
 function panel(force) {
   const now = performance.now(); if (!powers.length || (!force && playing && now - listAt < 300)) return; listAt = now;
-  const on = powers.filter(p => p.a <= year && year <= p.b), show = on.filter(passes).sort((a, b) => areaNow(b) - areaNow(a) || a.a - b.a);
-  $('count').textContent = `${show.length} great power${show.length === 1 ? '' : 's'} in ${say(year)}`;
+  const on = powers.filter(p => p.a <= year && year <= p.b), show = on.filter(p => passes(p)).sort((a, b) => areaNow(b) - areaNow(a) || a.a - b.a);
+  $('count').textContent = `${show.length} great power${show.length === 1 ? '' : 's'} in ${say(year)}${mine() ? ' in ' + mine().name : ''}`;
   const max = Math.max(1, ...show.map(areaNow));
   const key = show.map(p => p.n + (peakNow(p) ? '*' : '') + Math.round(areaNow(p) / max * 50)).join() + (sel && sel.p ? sel.p.n : '');
   if (key !== listKey) {
@@ -271,8 +272,8 @@ function panel(force) {
     $('list').replaceChildren(...show.map(p => { const b = el('button', { className: sel && sel.p === p ? 'on' : '' }, el('span', { textContent: p.name.replace(/ \(.*/, '') + (p.small ? ' ◆' : '') }), el('small', { textContent: peakNow(p) ? 'at its peak' : p.dis.length ? 'dates disputed' : '' }), el('i')); b.dataset.n = p.n; b.onclick = () => choose({ p }, true); const i = b.lastChild; i.style.background = PIG[p.col]; i.style.width = `calc(${Math.sqrt(areaNow(p) / max)} * (100% - 16px))`; return el('li', {}, b); }));
     if (f) { const b = $('list').querySelector(`[data-n="${f}"]`); if (b) b.focus({ preventScroll: true }); }
   }
-  const ev = powers.filter(passes).flatMap(p => [[p.a, p, 1], [p.b + 1, p, 0]]).filter(e => e[0] <= year && posOf(e[0]) > pos - .02 && e[0] <= T1).sort((a, b) => b[0] - a[0]).slice(0, 2);
-  const tp = extra.events.filter(e => e.y <= year && (posOf(e.y) > pos - .012 || (e.z && year <= e.z))).pop();
+  const ev = powers.filter(p => passes(p, true)).flatMap(p => [[p.a, p, 1], [p.b + 1, p, 0]]).filter(e => e[0] <= year && posOf(e[0]) > pos - .02 && e[0] <= T1).sort((a, b) => b[0] - a[0]).slice(0, 2);
+  const tp = extra.events.filter(e => here(e) && e.y <= year && (posOf(e.y) > pos - .012 || (e.z && year <= e.z))).pop();
   $('news').textContent = tp ? `${when(tp)}: ${tp.t}` : ev.map(([y, p, up]) => `${up ? 'Rising' : 'Fading'}: ${short(p)}, ${say(up ? y : p.b)}`).join(' · ');
   sync(); const mk = $('card').querySelector('.now'); if (mk && sel && sel.p) placeNow(mk, sel.p);
 }
@@ -304,6 +305,7 @@ function openEvent(e) {
   started = true; setYear(e.y); choose({ e, at: e.at }); if (e.at) { const [x, y] = proj(...e.at); go(x, y, homeK * 2.4, true); } else home(true);
 }
 const isPeople = i => spans.some(s => s[0] === i && s[6] < 0);
+const read = w => w && el('p', { className: 'read' }, el('a', { href: 'https://en.wikipedia.org/wiki/' + w[0], textContent: w[1] ? 'Closest page on Wikipedia' : 'Read about it on Wikipedia', target: '_blank', rel: 'noopener' }));
 function choose(c, fromList) {
   if (tour && c !== sel) endTourQuietly();
   sel = c; const k = $('card'); dirty = true;
@@ -314,7 +316,7 @@ function choose(c, fromList) {
     const jump = (t, y) => el('button', { textContent: t, title: say(y), onclick: () => { stop(); started = true; setYear(y); if (!wide.matches) $('stage').scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' }); } });
     const link = u => el('a', { href: u, textContent: site(u), target: '_blank', rel: 'noopener' });
     const src = el('p', { className: 'src' }, 'Sources: '); [...p.src, ...p.src2].forEach((u, i) => { if (i) src.append(', '); src.append(link(u)); });
-    kids = [el('h3', { textContent: p.name }), el('p', { className: 'd', textContent: `${span(p.a, p.b)}. ${p.region}${p.small ? '. Small but powerful ◆' : ''}` }),
+    kids = [el('h3', { textContent: p.name }), el('p', { className: 'd', textContent: `${span(p.a, p.b)}. ${p.region}${p.small ? '. Small but powerful ◆' : ''}` }), read(extra.web && extra.web[p.n]),
       el('p', {}, el('b', { textContent: 'Peak: ' }), pk), el('p', {}, el('b', { textContent: 'Why it counts: ' }), p.tests.map(t => TYPES[t] || t).join(', ')), el('p', { textContent: p.why }), ...story(p),
       p.note ? el('p', { className: 'warn', textContent: p.note }) : null, spark(p),
       el('p', { className: 'cap' }, el('span', { textContent: say(p.a) }), el('span', { textContent: `Largest: about ${big(p.max[1])}` }), el('span', { textContent: say(p.b) })),
@@ -326,14 +328,14 @@ function choose(c, fromList) {
     const nav = (t, v) => { const b = el('button', { textContent: t, onclick: () => openEvent(v) }); b.disabled = !v; if (v) b.title = v.t; return b; };
     kids = [el('h3', { textContent: e.t }), el('p', { className: 'd', textContent: 'Turning point, ' + when(e) }), el('p', { textContent: e.x }), e.p.length ? el('div', { className: 'kin' }, ...e.p.map(n => kin(n, '', '', year))) : null, e.src.length ? src : null, el('div', { className: 'go2 two' }, nav('Earlier', extra.events[i - 1]), nav('Later', extra.events[i + 1]))];
   } else {
-    k.style.removeProperty('--c'); const [n, wiki] = names[c.name], R = spans.filter(s => s[0] === c.name), a = Math.min(...R.map(s => s[1])), b = Math.max(...R.map(s => s[2])), s = c.s, q = s && s[4] && byN[s[4]];
+    k.style.removeProperty('--c'); const [n, wiki, near] = names[c.name], R = spans.filter(s => s[0] === c.name), a = Math.min(...R.map(s => s[1])), b = Math.max(...R.map(s => s[2])), s = c.s, q = s && s[4] && byN[s[4]];
     const ppl = isPeople(c.name);
     kids = [el('h3', { textContent: n }), el('p', { className: 'd', textContent: ppl ? `A people or way of life, not a state. Shown ${span(a, b)}.` : `On this map ${span(a, b)}` })];
     if (ppl) kids.push(el('p', { textContent: `No state is mapped here in ${say(year)}.` }));
     else if (year < 1500) kids.push(el('p', { textContent: 'Approximate borders.' }));
     if (q && s[5] !== 2) kids.push(el('p', {}, `Under ${q.name.replace(/ \(.*/, '')} at this time.`)); else if (q) kids.push(el('p', {}, `Highlighted ${span(q.a, q.b)}, when it was a great power.`));
     if (q) kids.push(el('p', {}, el('button', { textContent: 'About ' + q.name.replace(/ \(.*/, ''), onclick: () => choose({ p: q }) })));
-    if (wiki) kids.push(el('p', { className: 'src' }, el('a', { href: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(wiki.replace(/ /g, '_')), textContent: 'Wikipedia', target: '_blank', rel: 'noopener' })));
+    if (wiki) kids.splice(2, 0, read([wiki, near]));
   }
   k.replaceChildren(x, ...kids.filter(Boolean)); k.hidden = false; panel(true);
   if (wide.matches) k.parentElement.scrollTop = 0; else k.scrollIntoView({ block: fromList ? 'center' : 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
@@ -357,16 +359,16 @@ function frame(now) {
 // ---------- input ----------
 let pinch = 0, down = null;
 const at = e => { const r = map.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-map.addEventListener('pointerdown', e => { map.setPointerCapture(e.pointerId); pts.set(e.pointerId, at(e)); down = at(e); moved = pts.size > 1; pinch = 0; $('tip').hidden = true; });
+map.addEventListener('pointerdown', e => { if (lasso) { trace(e); return; } map.setPointerCapture(e.pointerId); pts.set(e.pointerId, at(e)); down = at(e); moved = pts.size > 1; pinch = 0; $('tip').hidden = true; });
 map.addEventListener('pointermove', e => {
-  const q = at(e), was = pts.get(e.pointerId);
+  if (lasso) { trace(e); return; } const q = at(e), was = pts.get(e.pointerId);
   if (!was) { hover(q, e); return; }
   pts.set(e.pointerId, q); if (Math.hypot(q[0] - down[0], q[1] - down[1]) > 6) { moved = true; map.classList.add('drag'); }
   if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; view.x += (q[0] - was[0]) / 2; view.y += (q[1] - was[1]) / 2; }
   else if (moved) { view.x += q[0] - was[0]; view.y += q[1] - was[1]; }
   fly = null; bound(); dirty = true;
 });
-const up = e => { pts.delete(e.pointerId); pinch = 0; map.classList.remove('drag'); dirty = true; if (e.type === 'pointerup' && !moved && !pts.size) { const q = at(e), c = pick(...q); if (c && !c.p) { const u = (q[0] - view.x) / view.k, w = (q[1] - view.y) / view.k; c.at = null; c.xy = [u, w]; } choose(c); } };
+const up = e => { if (lasso) { trace(e); return; } pts.delete(e.pointerId); pinch = 0; map.classList.remove('drag'); dirty = true; if (e.type === 'pointerup' && !moved && !pts.size) { const q = at(e), c = pick(...q); if (c && !c.p) { const u = (q[0] - view.x) / view.k, w = (q[1] - view.y) / view.k; c.at = null; c.xy = [u, w]; } choose(c); } };
 map.addEventListener('pointerup', up); map.addEventListener('pointercancel', up); map.addEventListener('pointerleave', () => { $('tip').hidden = true; });
 let hov = 0;
 function hover(q, e) { if (e.pointerType === 'touch' || performance.now() - hov < 50 || !spans) return; hov = performance.now(); const c = pick(...q), t = $('tip'); if (!c) { t.hidden = true; return; } t.textContent = c.p ? c.p.name : names[c.name][0]; t.hidden = false; t.style.left = clamp(q[0] + 14, 0, W - Math.min(260, t.offsetWidth + 6)) + 'px'; t.style.top = clamp(q[1] + 16, 0, H - 40) + 'px'; }
@@ -379,7 +381,7 @@ const barAt = e => { const r = lanes.getBoundingClientRect(), x = (e.clientX - r
 const eventAt = e => { const r = lanes.getBoundingClientRect(); if (e.clientY - r.top > strip() + (coarse ? 6 : 1)) return null; const d = marked().map(v => [Math.abs(posOf(v.y) * r.width - (e.clientX - r.left)), v]).sort((a, b) => a[0] - b[0])[0]; return d && d[0] < 13 ? d[1] : null; };
 lanes.addEventListener('pointerdown', e => { const v = eventAt(e); if (v) { stop(); openEvent(v); return; } drag = true; press = e.clientX; lanes.setPointerCapture(e.pointerId); stop(); seek(e); });
 lanes.addEventListener('pointermove', e => { if (drag) seek(e); else { const v = eventAt(e), b = barAt(e); lanes.style.cursor = v ? 'pointer' : ''; lanes.title = v ? `${when(v)}: ${v.t}` : b ? `${b.p.name}, ${span(b.p.a, b.p.b)}` : ''; } });
-lanes.addEventListener('pointerup', e => { if (!drag) return; if (drag && Math.abs(e.clientX - press) < 5) { const b = barAt(e); if (b && passes(b.p)) choose({ p: b.p }); } drag = false; panel(true); });
+lanes.addEventListener('pointerup', e => { if (!drag) return; if (drag && Math.abs(e.clientX - press) < 5) { const b = barAt(e); if (b && passes(b.p, true)) choose({ p: b.p }); } drag = false; panel(true); });
 lanes.addEventListener('pointercancel', () => { drag = false; });
 const nudge = d => { stop(); started = true; setYear(step(year, d)); };
 lanes.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 100, PageDown: -100 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); nudge(e.shiftKey ? d * 10 : d); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); stop(); setYear(e.key === 'Home' ? T0 : T1); } });
@@ -391,7 +393,7 @@ const readYear = s => { const m = s.trim().match(/^(-?)\s*(\d{1,4})\s*(b)?/i); i
 $('jump').addEventListener('change', e => { const y = readYear(e.target.value); if (y != null) { stop(); started = true; setYear(y); } e.target.value = say(year); });
 $('jump').addEventListener('focus', e => e.target.select());
 $('jumpf').addEventListener('submit', e => { e.preventDefault(); $('jump').blur(); });
-for (const k of ['type', 'region']) $(k).addEventListener('change', e => { filt[k] = e.target.value; listKey = ''; dirty = true; panel(true); });
+for (const k of ['type', 'region']) $(k).addEventListener('change', e => { if (k === 'region') { pickRegion(e.target.value); return; } filt[k] = e.target.value; listKey = ''; dirty = true; panel(true); });
 $('ppl').addEventListener('change', () => { dirty = true; });
 
 // ---------- search ----------
@@ -410,7 +412,7 @@ function search() {
 }
 function take(i) {
   const f = found[i]; if (!f) return; stop(); started = true; $('hits').hidden = true; $('q').value = ''; $('q').blur();
-  if (f.p) { if (!passes(f.p)) { filt.type = filt.region = $('type').value = $('region').value = ''; } setYear(f.p.peak[0][0]); choose({ p: f.p }); focusOn(f.p); }
+  if (f.p) { if (!passes(f.p)) { filt.type = $('type').value = ''; setRegion(''); } setYear(f.p.peak[0][0]); choose({ p: f.p }); focusOn(f.p); }
   else { const s = f.a.sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]))[0]; setYear(s[1]); const q = path(s[3]); choose({ name: f.name, s }); go((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, clamp(Math.min(W / (q.x1 - q.x0), H / (q.y1 - q.y0)) * .45, homeK, homeK * 8), true); }
 }
 $('q').addEventListener('input', search); $('q').addEventListener('focus', search);
@@ -420,7 +422,8 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) 
 // ---------- links to a moment: #1300/mali, #323-bc, #1500/state/hungary ----------
 const SITE = 'https://jdhaggan7-source.github.io/empires/';
 const slug = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const hashOf = () => tour ? '#tour/' + tour.t.id : '#' + (year < 0 ? -year + '-bc' : year) + (sel ? '/' + (sel.e ? 'event/' + slug(sel.e.t) : sel.p ? slug(sel.p.name) : 'state/' + slug(names[sel.name][0])) : '');
+const regionTail = () => !filt.region ? '' : mine() ? `/in/${encodeURIComponent(mine().name)}/${mine().code}` : '/in/' + slug(filt.region);
+const hashOf = () => tour ? '#tour/' + tour.t.id : '#' + (year < 0 ? -year + '-bc' : year) + (sel ? '/' + (sel.e ? 'event/' + slug(sel.e.t) : sel.p ? slug(sel.p.name) : 'state/' + slug(names[sel.name][0])) : '') + regionTail();
 let hashT = 0, linked = false;
 function sync() { if (!linked || playing || (tour && location.hash === hashOf()) || !(started || sel)) return; clearTimeout(hashT); hashT = setTimeout(() => { if (!playing && hashOf() !== location.hash) try { history.replaceState(null, '', hashOf()); } catch (e) { } }, 350); }
 function focusOn(p, fast) { const t = trackAt(p), [x, y] = proj(t[1], t[2]); go(x, y, clamp(H * .2 / Math.max(t[3] * Math.PI / 180, .02), homeK, homeK * 5), !fast); }
@@ -430,10 +433,15 @@ function openState(i, y, fast) {
   if (off(s)) setYear(clamp(y, s[1], s[2])); choose({ name: i, s }); const q = path(s[3]); go((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, clamp(Math.min(W / (q.x1 - q.x0), H / (q.y1 - q.y0)) * .45, homeK, homeK * 8), !fast);
 }
 function openLink(h) {
-  let bits; try { bits = decodeURIComponent(h.replace(/^#/, '')).toLowerCase().split('/'); } catch (e) { return false; }
+  const cut = h.split('/in/'); h = cut[0]; let bits; try { bits = decodeURIComponent(h.replace(/^#/, '')).toLowerCase().split('/'); } catch (e) { return false; }
   if (bits[0] === 'tour') { const t = extra.tours.find(t => t.id === bits[1]); if (t) startTour(t); return !!t; }
   const m = /^(\d{1,4})(-?bce?)?$/.exec(bits[0]); if (!m || !+m[1]) return false;
   stop(); started = true; setYear(clamp(m[2] ? -m[1] : +m[1], T0, T1)); if (sel) choose(null);
+  if (cut[1]) { // a region: a ready-made one by name, or someone's own with its outline
+    const [n, c] = cut[1].split('/'); let name = '', r; try { name = decodeURIComponent(n); } catch (e) { }
+    if (c) { r = regions.find(r => r.code === c && r.name === name) || makeRegion(name, c); if (r) { if (!regions.includes(r)) { regions.push(r); keep(); } setRegion('m:' + regions.indexOf(r)); fitRegion(r, !linked); } }
+    else { const v = [...$('region').options].find(q => q.value && slug(q.value) === n); if (v) setRegion(v.value); }
+  } else if (filt.region) setRegion('');
   if (bits[1] === 'state') openState(names.findIndex(n => slug(n[0]) === bits[2]), year, !linked);
   else if (bits[1] === 'event') { const e = extra.events.find(e => slug(e.t) === bits[2]); if (e) openEvent(e); }
   else if (bits[1]) { const p = powers.find(p => slug(p.name) === bits[1]) || powers.find(p => slug(p.name).startsWith(bits[1])); if (p) { choose({ p }); focusOn(p, !linked); } }
@@ -449,7 +457,7 @@ $('share').onclick = async () => {
 
 // ---------- guided tours ----------
 let tour = null; // { t: the tour, i: stop, from, to, k: 0..1 on the way there, left: seconds to read, on: moving by itself }
-function startTour(t) { stop(); if (linked) try { history.replaceState(null, '', '#tour/' + t.id); } catch (e) { } started = true; if (sel) choose(null); filt.type = filt.region = $('type').value = $('region').value = ''; tour = { t, i: 0, on: !still.matches }; $('stage').classList.add('touring'); $('tour').hidden = false; stopAt(0); if (!wide.matches) scrollTo({ top: 0 }); }
+function startTour(t) { stop(); if (linked) try { history.replaceState(null, '', '#tour/' + t.id); } catch (e) { } started = true; if (sel) choose(null); filt.type = $('type').value = ''; setRegion(''); tour = { t, i: 0, on: !still.matches }; $('stage').classList.add('touring'); $('tour').hidden = false; stopAt(0); if (!wide.matches) scrollTo({ top: 0 }); }
 function stopAt(i) {
   const s = tour.t.s[i]; if (!s) return; tour.i = i; tour.from = pos; tour.to = posOf(s.y); tour.k = still.matches ? 1 : 0; tour.left = 2.5 + (s.h.length + s.x.length) * .055;
   $('tn').textContent = `${tour.t.t}, ${i + 1} of ${tour.t.s.length}`; $('th').textContent = s.h; $('tx').textContent = s.x + ' ';
@@ -476,6 +484,82 @@ function offer() {
   $('tours').replaceChildren(...(extra.tours.length ? [el('h2', { textContent: 'Guided tours' })] : []), ...extra.tours.map(t => el('button', { onclick: () => startTour(t) }, el('b', { textContent: t.t }), el('small', { textContent: t.b }))), ...(extra.events.length ? [el('button', { className: 'tp', onclick: () => { const e = extra.events.find(e => e.y >= (started ? year : T0)) || extra.events[0]; stop(); endTour(); openEvent(e); } }, el('b', { textContent: 'Turning points' }), el('small', { textContent: `${extra.events.length} events that changed the map` }))] : []));
 }
 
+// ---------- your own regions ----------
+// a region is a ring of [longitude, latitude] corners with a name; it is kept in this browser and travels in links
+const regions = []; let lasso = null, gone = null, everT = 0;
+const mine = () => filt.region[1] === ':' ? regions[+filt.region.slice(2)] : null;
+function unproj(u, w) { let a = -89.9, b = 89.9; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (proj(0, m)[1] > w) a = m; else b = m; } return [clamp(u / proj(1, a)[0], -180, 180), clamp(a, -89, 89)]; }
+const b36 = v => Math.round(v * 100).toString(36).padStart(3, '0');
+const codeOf = R => R.map(([x, y]) => b36(x + 180) + b36(y + 90)).join('');
+const ringOf = c => /^([0-9a-z]{6}){3,60}$/.test(c) ? c.match(/.{6}/g).map(s => [parseInt(s.slice(0, 3), 36) / 100 - 180, parseInt(s.slice(3), 36) / 100 - 90]).map(([x, y]) => [clamp(x, -180, 180), clamp(y, -89, 89)]) : null;
+function makeRegion(name, code) {
+  const ring = ringOf(code); if (!ring) return null;
+  const R = ring.map(q => proj(...q)), path = new Path2D(); R.forEach((q, i) => i ? path.lineTo(...q) : path.moveTo(...q)); path.closePath();
+  const xs = R.map(q => q[0]), ys = R.map(q => q[1]), r = { name: name.trim().slice(0, 40) || 'My region', code, path, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), hits: new Map(), ever: new Set(), done: 0, year: null, now: null };
+  r.dots = [...R]; for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) { const q = [r.x0 + (i + .5) / 14 * (r.x1 - r.x0), r.y0 + (j + .5) / 14 * (r.y1 - r.y0)]; if (inRing(r, ...q)) r.dots.push(q); }
+  return r;
+}
+const inRing = (r, u, w) => u >= r.x0 && u <= r.x1 && w >= r.y0 && w <= r.y1 && hitc.isPointInPath(r.path, u, w);
+function touches(r, id) { // does this shape reach into the region?
+  let h = r.hits.get(id); if (h !== undefined) return h;
+  const q = quick(id); h = q.x0 <= r.x1 && q.x1 >= r.x0 && q.y0 <= r.y1 && q.y1 >= r.y0;
+  if (h) h = (q.x0 >= r.x0 && q.x1 <= r.x1 && q.y0 >= r.y0 && q.y1 <= r.y1 && inRing(r, (q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2)) || r.dots.some(([u, w]) => u >= q.x0 && u <= q.x1 && w >= q.y0 && w <= q.y1 && hitc.isPointInPath(q.p, u, w, 'evenodd'));
+  r.hits.set(id, h); return h;
+}
+function inside(p, ever) {
+  const r = mine(); if (ever) return r.ever.has(p.n);
+  if (r.year !== year) { r.year = year; r.now = new Set(); for (const s of active) if (s[4] && s[5] === 0 && !r.now.has(s[4]) && touches(r, s[3])) r.now.add(s[4]); for (const q of powers) if (q.a <= year && year <= q.b && !r.now.has(q.n)) { const t = trackAt(q); if (inRing(r, ...proj(t[1], t[2]))) r.now.add(q.n); } }
+  return r.now.has(p.n);
+}
+// which powers ever held land there, for the timeline: worked out in small steps so that nothing freezes
+function scan(r) {
+  clearTimeout(everT); if (!r || r.done >= spans.length || r !== mine()) return; const t0 = performance.now();
+  if (!r.done) for (const p of powers) if (p.at.some(t => inRing(r, ...proj(t[1], t[2])))) r.ever.add(p.n);
+  while (r.done < spans.length && performance.now() - t0 < 10) { const s = spans[r.done++], p = byN[s[4]]; if (p && s[5] === 0 && !r.ever.has(p.n) && s[1] <= p.b && s[2] >= p.a && touches(r, s[3])) r.ever.add(p.n); }
+  dirty = true; if (r.done < spans.length) everT = setTimeout(() => scan(r), 12);
+}
+function shadeRegion() {
+  const r = lasso ? null : mine(), k = view.k; if (r) { const out = new Path2D(); out.rect(-4, -3, 8, 6); out.addPath(r.path); g.fillStyle = 'rgba(16,44,48,.34)'; g.fill(out, 'evenodd'); g.strokeStyle = '#fff'; g.lineWidth = 4 / k; g.stroke(r.path); g.strokeStyle = rgb(css.red); g.lineWidth = 2 / k; g.stroke(r.path); }
+  if (lasso && lasso.pts.length > 1) { g.beginPath(); lasso.pts.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); if (!lasso.on) g.closePath(); g.fillStyle = 'rgba(216,55,31,.2)'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5 / k; g.stroke(); g.strokeStyle = rgb(css.red); g.lineWidth = 2.6 / k; g.stroke(); }
+}
+function trace(e) {
+  const [x, y] = at(e), q = [(x - view.x) / view.k, (y - view.y) / view.k];
+  if (e.type === 'pointerdown') { map.setPointerCapture(e.pointerId); $('tip').hidden = true; if (lasso.on) return; lasso.old = lasso.pts; lasso.pts = [q]; lasso.on = e.pointerId; }
+  else if (lasso.on !== e.pointerId) return;
+  else if (e.type === 'pointermove') { const p = lasso.pts[lasso.pts.length - 1]; if (Math.hypot(q[0] - p[0], q[1] - p[1]) * view.k > 3) lasso.pts.push(q); }
+  else { lasso.on = null; const xs = lasso.pts.map(q => q[0] * view.k), ys = lasso.pts.map(q => q[1] * view.k); if (lasso.pts.length < 6 || Math.max(...xs) - Math.min(...xs) < 12 || Math.max(...ys) - Math.min(...ys) < 12) lasso.pts = lasso.old; ready(); }
+  dirty = true;
+}
+function ready() { const ok = lasso.pts.length > 2; $('dsave').disabled = !ok; $('dh').textContent = ok ? 'Name your region' : 'Draw around an area'; $('dt').textContent = ok ? 'Draw again on the map if you want a different shape.' : 'Drag on the map to circle the area you want. You can zoom with the buttons first.'; }
+function startDraw(edit) {
+  stop(); endTour(); if (sel) choose(null); lasso = { pts: [], on: null, edit: edit || null }; if (edit) { lasso.pts = ringOf(edit.code).map(q => proj(...q)); fitRegion(edit); }
+  $('draw').hidden = false; $('stage').classList.add('drawing'); $('dname').value = edit ? edit.name : ''; $('region').value = filt.region; ready(); dirty = true; if (!wide.matches) scrollTo({ top: 0 });
+}
+function endDraw() { lasso = null; $('draw').hidden = true; $('stage').classList.remove('drawing'); $('region').value = filt.region; dirty = true; }
+function saveDraw() {
+  let P = lasso.pts, len = [0]; if (P.length < 3) return; const edit = lasso.edit, same = edit && P.length === ringOf(edit.code).length && !lasso.old; let code = same ? edit.code : '';
+  if (!same) { // keep up to 36 evenly spaced corners
+    const C = [...P, P[0]]; for (let i = 1; i < C.length; i++) len.push(len[i - 1] + Math.hypot(C[i][0] - C[i - 1][0], C[i][1] - C[i - 1][1])); const n = Math.min(36, Math.max(P.length, 12)), R = [];
+    for (let j = 0, i = 1; j < n; j++) { const d = len[len.length - 1] * j / n; while (len[i] < d) i++; const f = (d - len[i - 1]) / (len[i] - len[i - 1] || 1); R.push(unproj(C[i - 1][0] + (C[i][0] - C[i - 1][0]) * f, C[i - 1][1] + (C[i][1] - C[i - 1][1]) * f)); }
+    code = codeOf(R);
+  }
+  const names = regions.filter(r => r !== edit).map(r => r.name); let name = $('dname').value.trim() || 'My region'; if (names.includes(name)) { let i = 2; while (names.includes(name + ' ' + i)) i++; name += ' ' + i; }
+  const r = makeRegion(name, code); if (!r) return; if (edit) regions[regions.indexOf(edit)] = r; else regions.push(r); keep(); endDraw(); pickRegion('m:' + regions.indexOf(r));
+}
+const keep = () => { try { localStorage.setItem('empires-regions', JSON.stringify(regions.map(r => [r.name, r.code]))); } catch (e) { } };
+function setRegion(v) { filt.region = v; if (mine()) scan(mine()); regionMenu(); listKey = ''; dirty = true; }
+function regionMenu() {
+  const g = $('mine'); g.replaceChildren(...regions.map((r, i) => el('option', { value: 'm:' + i, textContent: r.name }))); g.hidden = !regions.length; $('region').value = filt.region;
+  const r = mine(), b = (t, f) => el('button', { textContent: t, onclick: f });
+  $('regs').replaceChildren(b('Draw your own region', () => startDraw()), ...(r ? [b('Change', () => startDraw(r)), b('Delete', () => { gone = r; regions.splice(regions.indexOf(r), 1); keep(); setRegion(''); panel(true); })] : gone ? [b(`Bring back ${gone.name}`, () => { regions.push(gone); gone = null; keep(); pickRegion('m:' + (regions.length - 1)); })] : []));
+}
+function fitRegion(r, fast) { const w = r.x1 - r.x0, h = r.y1 - r.y0; go((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, clamp(Math.min(W / w, H / h) * .82, homeK, homeK * 20), !fast); }
+function pickRegion(v) { endTour(); started = true; gone = null; setRegion(v); if (mine()) fitRegion(mine()); panel(true); }
+addEventListener('keydown', e => { if (lasso && e.key === 'Escape') { e.stopImmediatePropagation(); endDraw(); } }, true);
+$('dsave').onclick = saveDraw; $('dcancel').onclick = endDraw; $('dform').addEventListener('submit', e => { e.preventDefault(); saveDraw(); });
+$('dview').onclick = () => { const P = [], n = 5; const c = [[0, 0], [W, 0], [W, H], [0, H]]; c.forEach((a, i) => { const b = c[(i + 1) % 4]; for (let j = 0; j < n; j++) { const q = unproj((a[0] + (b[0] - a[0]) * j / n - view.x) / view.k, (a[1] + (b[1] - a[1]) * j / n - view.y) / view.k); P.push(proj(...q)); } }); lasso.old = lasso.pts; lasso.pts = P; ready(); dirty = true; };
+try { for (const [n, c] of JSON.parse(localStorage.getItem('empires-regions') || '[]')) { const r = typeof n === 'string' && makeRegion(n, String(c)); if (r) regions.push(r); } } catch (e) { }
+
 // ---------- load ----------
 async function get(f, on) {
   const r = await fetch(f); if (!r.ok) throw Error(f); if (!on || !r.body) return r.json();
@@ -491,16 +575,16 @@ async function boot(saved) {
   land = decode(landRings[0]).p; lakes = decode(landRings[1]).p; grid = new Path2D();
   for (let x = -180; x <= 180; x += 30) for (let y = -90; y <= 90; y += 5) grid[y === -90 ? 'moveTo' : 'lineTo'](...proj(x, y));
   for (let y = -60; y <= 60; y += 30) { grid.moveTo(...proj(-180, y)); grid.lineTo(...proj(180, y)); }
-  const regs = [...new Set(powers.map(p => AREA(p.region)))].sort(); $('region').append(...regs.map(r => el('option', { value: r, textContent: r })));
+  const regs = [...new Set(powers.map(p => AREA(p.region)))].sort(); $('mine').before(...regs.map(r => el('option', { value: r, textContent: r })));
   $('type').append(...Object.entries(TYPES).map(([v, t]) => el('option', { value: v, textContent: t })));
-  layout(); offer(); colours(); size(); if (saved && saved.y) { started = true; $('play').textContent = 'Play'; setYear(saved.y); if (saved.n && byN[saved.n]) choose({ p: byN[saved.n] }, true); } else setYear(117);
+  regionMenu(); layout(); offer(); colours(); size(); if (saved && saved.y) { started = true; $('play').textContent = 'Play'; setYear(saved.y); if (saved.n && byN[saved.n]) choose({ p: byN[saved.n] }, true); } else setYear(117);
   for (const p of powers) level[p.n] = target(p);
   $('load').hidden = true; if (location.hash) openLink(location.hash); for (const p of powers) level[p.n] = target(p); linked = true; panel(true); const ro = new ResizeObserver(size); ro.observe($('stage')); ro.observe(lanes);
   new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colours);
   if (document.fonts) document.fonts.ready.then(() => { dirty = true; });
   requestAnimationFrame(frame);
   // for checks from the console
-  window.atlas = { at: (lon, lat) => { const [u, w] = proj(lon, lat); return [u * view.k + view.x, w * view.k + view.y]; }, zoom: () => view.k, lit: n => target(byN[n]) > 0, where: n => trackAt(byN[n]), get extra() { return extra; }, get tour() { return tour && { id: tour.t.id, i: tour.i, on: tour.on, k: tour.k }; }, openEvent, startTour, eventX: posOf, held: n => active.filter(s => s[4] === n && s[5] === 0).length, setYear, choose, go, proj, level, powers, get year() { return year; }, topAt: (lon, lat) => { const [u, w] = proj(lon, lat), s = under(u * view.k + view.x, w * view.k + view.y); return s && [names[s[0]][0], s[4], s[5]]; } };
+  window.atlas = { at: (lon, lat) => { const [u, w] = proj(lon, lat); return [u * view.k + view.x, w * view.k + view.y]; }, zoom: () => view.k, lit: n => target(byN[n]) > 0, where: n => trackAt(byN[n]), get extra() { return extra; }, get region() { const r = mine(); return r && { name: r.name, ever: [...r.ever], done: r.done >= spans.length, code: r.code }; }, get tour() { return tour && { id: tour.t.id, i: tour.i, on: tour.on, k: tour.k }; }, openEvent, startTour, eventX: posOf, held: n => active.filter(s => s[4] === n && s[5] === 0).length, setYear, choose, go, proj, level, powers, get year() { return year; }, topAt: (lon, lat) => { const [u, w] = proj(lon, lat), s = under(u * view.k + view.x, w * view.k + view.y); return s && [names[s[0]][0], s[4], s[5]]; } };
 }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ y: started ? year : 0, n: sel && sel.p ? sel.p.n : 0 }));

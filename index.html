@@ -31,6 +31,11 @@
       <div aria-live="polite"><p id="tn"></p><h3 id="th"></h3><p id="tx"></p></div>
       <div id="tb"><button id="tback">Back</button><button id="tnext">Next</button><button id="tplay">Pause</button><button id="tend">End tour</button></div>
     </div>
+    <div id="draw" hidden role="region" aria-label="Your own region">
+      <h3 id="dh" aria-live="polite"></h3><p id="dt"></p>
+      <form id="dform"><label for="dname">Name</label><input id="dname" maxlength="40" placeholder="My region" autocomplete="off"></form>
+      <div id="db"><button id="dsave">Save</button><button id="dview">Use the whole view</button><button id="dcancel">Cancel</button></div>
+    </div>
     <p id="tip" hidden></p>
     <div id="load"><p>Unrolling 5,400 years of borders</p><progress id="bar" max="100" value="0"></progress></div>
   </section>
@@ -40,7 +45,8 @@
     <h2 id="count">Great powers</h2>
     <div id="filt">
       <label>Type <select id="type"><option value="">All types</option></select></label>
-      <label>Region <select id="region"><option value="">All regions</option></select></label>
+      <label>Region <select id="region"><option value="">All regions</option><optgroup id="mine" label="Your regions" hidden></optgroup></select></label>
+      <div id="regs"></div>
       <label class="chk"><input type="checkbox" id="ppl" checked> Name the peoples of land with no mapped state</label>
     </div>
     <ol id="list"></ol>

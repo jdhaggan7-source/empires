@@ -14,6 +14,8 @@ An animated world map from 3400 BC to 2024. Every state is on it, and 169 great 
 - Select a gold mark on the timeline to read about one of 69 turning points.
 - See how a power ended and who came before and after it, and move from one to the next.
 - Search for any state, and filter the powers by type or region.
+- Draw and name your own region to focus the map, the list and the timeline on it. Regions are kept in your browser and travel in shared links.
+- Follow the link on any power, state or people to read about it on Wikipedia.
 - Press **Copy link** to share the year and power you are looking at, for example [Mali in 1300](https://jdhaggan7-source.github.io/empires/#1300/mali).
 
 Small but powerful states, such as Venice and Athens, have a glowing marker. Names in italics are peoples, not states.
