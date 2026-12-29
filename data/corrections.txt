@@ -1,0 +1,108 @@
+# relabel|Cliopatria name|from|to|name to show|why
+relabel|Ptolemaic Kingdom|-331|-324|Macedonian Empire|Alexander's conquests were filed under his general's later kingdom
+hide|Mongol Empire|1261|1293||The empire had split into four khanates, drawn separately here
+hide|Gutian Dynasty|-2100|-2001||Drawn over Ur during its Third Dynasty
+# over|added state : drawn above Cliopatria instead of beneath it
+over|Third Dynasty of Ur
+over|Ilkhanate
+over|Golden Horde
+over|Yuan China
+over|Great Khanate (Kublai)
+over|Chagatai Khanate
+over|Second Turkic Khaganate
+over|Athens
+over|Sparta
+over|Thebes and Boeotia
+over|Delian League (Athenian empire)
+over|Rhodes
+over|Syracuse
+over|Tikal
+over|Calakmul
+over|Hanseatic League
+over|Kilwa
+over|Hormuz
+over|Regency of Algiers
+over|Maratha state (Shivaji and successors)
+over|East India Company ports
+over|Comanche
+over|Mapuche (Wallmapu)
+over|Florence
+over|Samanids
+over|Great Zimbabwe
+over|Caliphate of Ibn al-Zubayr
+over|Sharifate of Mecca
+over|Kandy
+over|Dungan Revolt (contested Qing land)
+over|Kashgaria (Yaqub Beg)
+relabel|Türgesh|692|704|Second Turkic Khaganate|The Türgesh lived around Lake Issyk-Kul and never ruled Mongolia
+relabel|Assyrian Egypt|-650|-616|Neo-Assyrian Empire|The shape is Assyria itself; Egypt under Psamtik I had already broken away
+relabel|Northern Zhou|581|586|Sui Dynasty|Yang Jian took the throne in 581
+relabel|West Franks|987|989|Kingdom of France|Hugh Capet was crowned in 987
+relabel|Kingdom of Lunda|1709|1889|Kingdom of Kongo|The shape is Kongo's; Lunda was far inland, around 23 E
+relabel|Confederation of the Rhine|1809|1814|Kingdom of Prussia|The shape is Prussia's, which never joined the Confederation
+relabel|Grand Duchy of Berg|1815|1827|Hessian states|Berg was dissolved in 1813; the shape is Hesse
+relabel|Habsburg Monarchy|1529|1555|Habsburg Netherlands|The shape is the Low Countries and Franche-Comté under Charles V
+relabel|(Habsburg Monarchy)|1529|1555|(Habsburg Netherlands)|As above
+hide|Shang Dynasty|-1045|-1001||Zhou overthrew Shang in 1046
+hide|Grand Duchy of Berg|1814|1814||Shape covers northern France
+# top|Cliopatria name|from|to : draw this one above its overlapping neighbours in these years
+top|Shang Dynasty|-1600|-1501
+top|Carthage|-256|-248
+top|Kievan Rus'|882|899
+top|Vijayanagara Empire|1336|1565
+top|Second French Empire|1870|1870
+top|Russian Empire|1812|1813
+top|British East India Company|1757|1858
+over|Old Kingdom of Egypt
+over|Akkadian Empire
+over|Middle Kingdom of Egypt
+over|Babylonia
+over|New Kingdom of Egypt
+over|Twenty-sixth Dynasty of Egypt
+over|Neo-Babylonian Empire
+over|Kingdom of Kush
+over|Zhou Dynasty
+over|Seleucid Empire
+over|Parthian Empire
+over|Nabataeans
+over|Palmyrene Empire
+over|Göktürk Khaganate
+over|Uyghur Khaganate
+over|Emirate of Córdoba
+over|Kingdom of England
+over|Great Jin
+over|Almohad Caliphate
+over|Ayyubid Sultanate
+over|Mamluk Dynasty
+over|Teutonic Order
+over|Vijayanagara Empire
+over|Ming Dynasty
+over|Timurid Empire
+over|Ottoman Empire
+over|Republic of Genoa
+over|Habsburg Monarchy
+over|Kingdom of Sweden
+over|Kingdom of Prussia
+over|Austrian Empire
+over|First French Empire
+over|French Third Republic
+over|Germany (Allied occupation)
+over|Austria (Allied occupation)
+over|Songhai (Gao)
+relabel|Lower Burgundy|860|869|Lotharingia|The shape is Lothair II's kingdom, north to the sea
+relabel|Commonwealth of England|1645|1648|Kingdom of England|The Commonwealth began in 1649
+relabel|Dutch East Indies|1895|1897|Qajar Dynasty|The two labels were swapped for these years
+relabel|Qajar Dynasty|1895|1897|Dutch East Indies|The two labels were swapped for these years
+relabel|Burma|1820|1884|Konbaung Dynasty|Same kingdom until the British conquest of 1885
+relabel|Kuomintang|1917|1927|Republic of China (warlord era)|The Kuomintang held only Canton before 1926 to 1928
+relabel|Kuomintang|1928|1929|Republic of China|Reunited under the Nationalists in 1928
+relabel|New Caledonia|1859|1859|French Cochinchina|Labels swapped with French Indochina
+relabel|First Spanish Republic|1875|1876|Kingdom of Spain|The monarchy returned in December 1874
+relabel|Éire|1949|2024|Republic of Ireland|Name since 1949
+relabel|Republic of Poland|1953|1988|Polish People's Republic|Name until 1989
+relabel|Malaya|1294|1351|Malay ports and Malayu|No state called Malaya existed yet
+relabel|British Colonial Empire|1706|1708|Gibraltar (British)|The shape is only Gibraltar
+hide|British Empire|1969|1990||Only slivers: Gibraltar, West Berlin
+hide|Maynila|1521|1571||The shape is Okinawa; Maynila is redrawn at Manila
+relabel|Kingdom of Hejaz and Nejd|1932|1935|Kingdom of Saudi Arabia|Renamed 23 September 1932
+relabel|Mamluk Dynasty|1290|1293|Khalji Dynasty|Jalal-ud-Din Khalji took Delhi in 1290

@@ -1,0 +1,214 @@
+# Natural Earth country names|label|from|to     (colonies and protectorates by their real dates)
+# Natural Earth country name|@|year             (year of independence or creation; label taken from the border data)
+Algeria|French Algeria|1902|1961
+Algeria|@|1962
+Angola|Angola (Portuguese)|1891|1974
+Angola|@|1975
+Benin|Dahomey (French)|1895|1959
+Benin|@|1960
+Botswana|Bechuanaland (British)|1885|1965
+Botswana|@|1966
+Burkina Faso|Upper Volta (French)|1897|1959
+Burkina Faso|@|1960
+Burundi|Burundi (German)|1897|1915
+Rwanda|Rwanda (German)|1897|1915
+Rwanda,Burundi|Ruanda-Urundi (Belgian)|1916|1961
+Burundi|@|1962
+Rwanda|@|1962
+Cameroon|Kamerun (German)|1902|1915
+Cameroon|Cameroon (French)|1916|1959
+Cameroon|@|1960
+Central African Rep.|Ubangi-Shari (French)|1899|1959
+Central African Rep.|@|1960
+Chad|Chad (French)|1900|1959
+Chad|@|1960
+Comoros|Comoros (French)|1886|1974
+Comoros|Comoros|1975|2024
+Congo|Middle Congo (French)|1885|1959
+Congo|@|1960
+Dem. Rep. Congo|Congo Free State|1892|1907
+Dem. Rep. Congo|Belgian Congo|1908|1959
+Dem. Rep. Congo|@|1960
+Côte d'Ivoire|Ivory Coast (French)|1893|1959
+Côte d'Ivoire|@|1960
+Djibouti|French Somaliland|1888|1976
+Djibouti|@|1977
+Egypt|Egypt (British)|1882|1921
+Egypt|@|1922
+Eq. Guinea|Spanish Guinea|1900|1967
+Eq. Guinea|@|1968
+Eritrea|Eritrea (Italian)|1890|1940
+Eritrea|Eritrea (British)|1941|1951
+Eritrea|Ethiopia|1952|1992
+Eritrea|State of Eritrea|1993|1994
+Ethiopia|Italian East Africa (Italian)|1936|1940
+Gabon|Gabon (French)|1886|1959
+Gabon|@|1960
+Gambia|The Gambia (British)|1889|1964
+Gambia|@|1965
+Ghana|Gold Coast (British)|1902|1956
+Ghana|@|1957
+Guinea|Guinea (French)|1891|1957
+Guinea|@|1958
+Guinea-Bissau|Portuguese Guinea|1886|1973
+Guinea-Bissau|@|1974
+Kenya|Kenya (British)|1895|1962
+Kenya|@|1963
+Lesotho|Basutoland (British)|1868|1965
+Lesotho|@|1966
+Libya|Libya (Italian)|1912|1942
+Libya|Libya (British and French administration)|1943|1950
+Libya|@|1951
+Madagascar|Madagascar (French)|1896|1959
+Madagascar|@|1960
+Malawi|Nyasaland (British)|1891|1963
+Malawi|@|1964
+Mali|French Sudan|1892|1959
+Mali|@|1961
+Mauritania|Mauritania (French)|1903|1959
+Mauritania|@|1960
+Mauritius|Mauritius (British)|1810|1967
+Mauritius|Mauritius|1968|2024
+Morocco|Morocco (French and Spanish protectorates)|1912|1955
+Morocco|@|1956
+Mozambique|Mozambique (Portuguese)|1891|1974
+Mozambique|@|1975
+Namibia|South West Africa (German)|1890|1914
+Namibia|South West Africa (South African rule)|1915|1989
+Namibia|@|1990
+Niger|Niger (French)|1905|1959
+Niger|@|1960
+Nigeria|Nigeria (British)|1901|1959
+Nigeria|@|1960
+São Tomé and Principe|São Tomé (Portuguese)|1470|1974
+São Tomé and Principe|São Tomé and Príncipe|1975|2024
+Senegal|Senegal (French)|1895|1959
+Senegal|@|1960
+Seychelles|Seychelles (British)|1811|1975
+Seychelles|Seychelles|1976|2024
+Sierra Leone|Sierra Leone (British)|1896|1960
+Sierra Leone|@|1961
+Somalia|Somalia (Italian)|1908|1940
+Somalia|Somalia (British administration)|1941|1949
+Somalia|Somalia (Italian trust territory)|1950|1959
+Somaliland|British Somaliland|1884|1959
+Somalia,Somaliland|@|1960
+South Africa|Union of South Africa|1910|1931
+Sudan,S. Sudan|Sudan (Anglo-Egyptian)|1899|1955
+Sudan,S. Sudan|@|1956
+eSwatini|Swaziland (British)|1903|1967
+eSwatini|@|1968
+Tanzania|German East Africa|1891|1915
+Tanzania|Tanganyika (British)|1916|1960
+Tanzania|Tanganyika|1961|1963
+Tanzania|Tanzania|1964|1969
+Togo|Togoland (German)|1884|1913
+Togo|Togo (French)|1914|1959
+Togo|@|1960
+Tunisia|Tunisia (French)|1881|1942
+Tunisia|Tunisia (French)|1944|1955
+Tunisia|@|1956
+Uganda|Uganda (British)|1896|1961
+Uganda|@|1962
+W. Sahara|Spanish Sahara|1912|1975
+Zambia|Northern Rhodesia (British)|1895|1963
+Zambia|@|1964
+Zimbabwe|Southern Rhodesia (British)|1890|1964
+Zimbabwe|Rhodesia|1965|1978
+Zimbabwe|Republic of Zimbabwe|1980|1984
+Cabo Verde|Cape Verde (Portuguese)|1462|1974
+Cabo Verde|Cape Verde|1975|2024
+Bahrain|Bahrain (British protection)|1880|1970
+Bahrain|Bahrain|1971|2024
+Bangladesh|@|1971
+Brunei|Brunei (British)|1888|1941
+Brunei|Brunei (British)|1945|1983
+Brunei|@|1984
+Cambodia|Cambodia (French)|1863|1940
+Cambodia|Cambodia (French)|1946|1952
+Cambodia|Kingdom of Cambodia|1953|1956
+Cyprus,N. Cyprus|Cyprus (British)|1878|1959
+Cyprus,N. Cyprus|@|1960
+Iraq|Iraq (British mandate)|1920|1931
+Iraq|Kingdom of Iraq|1941|1957
+Iraq|Republic of Iraq|1958|1959
+Iraq|Republic of Iraq|2003|2013
+Israel,Palestine|Palestine (British mandate)|1920|1947
+Israel|State of Israel|1948|1949
+Jordan|Transjordan (British mandate)|1921|1945
+Jordan|Kingdom of Jordan|1946|1948
+Kuwait|Kuwait (British protection)|1899|1960
+Kuwait|@|1961
+Laos|Laos (French)|1893|1940
+Laos|Laos (French)|1946|1952
+Laos|Kingdom of Laos|1953|1956
+Lebanon|Lebanon (French mandate)|1920|1942
+Lebanon|Lebanon|1943|1946
+Myanmar|Burma (British)|1886|1941
+Myanmar|Burma (British)|1945|1947
+Philippines|@|1946
+Qatar|Qatar (British protection)|1916|1970
+Qatar|State of Qatar|1971|1973
+United Arab Emirates|United Arab Emirates|1971|1973
+Singapore|Singapore (British)|1819|1941
+Singapore|Singapore (British)|1945|1962
+Singapore|@|1965
+Sri Lanka|Ceylon (British)|1815|1947
+Syria|Syria (French mandate)|1920|1945
+Syria|Syria (civil war)|2012|2024
+Timor-Leste|Portuguese Timor|1860|1941
+Timor-Leste|Portuguese Timor|1945|1974
+Timor-Leste|East Timor (UN administration)|1999|2001
+Timor-Leste|East Timor|2002|2006
+Hong Kong|Hong Kong (British)|1898|1941
+Hong Kong|Hong Kong (British)|1945|1996
+Hong Kong|People's Republic of China|1997|2000
+Macao|Macau (Portuguese)|1557|1998
+Macao|People's Republic of China|1999|2001
+Kazakhstan|Kazakhstan|1991|1991
+Malta|Malta (British)|1800|1963
+Malta|Malta|1964|2024
+Montenegro|@|2006
+Kosovo|Kosovo|2008|2024
+Bahamas|The Bahamas (British)|1718|1972
+Bahamas|The Bahamas|1973|2024
+Barbados|Barbados (British)|1627|1965
+Barbados|Barbados|1966|2024
+Belize|British Honduras|1862|1980
+Belize|@|1981
+Cuba|Cuba (US occupation)|1899|1901
+Cuba|Republic of Cuba|1902|1910
+Dominica|Dominica (British)|1763|1977
+Dominica|Dominica|1978|2024
+Grenada|Grenada (British)|1763|1973
+Grenada|Grenada|1974|2024
+Guyana|British Guiana|1814|1965
+Guyana|@|1966
+Jamaica|Jamaica (British)|1655|1961
+Jamaica|@|1962
+Panama|@|1903
+Puerto Rico|Puerto Rico (US)|1898|2024
+Saint Lucia|Saint Lucia (British)|1814|1978
+Saint Lucia|Saint Lucia|1979|2024
+St. Vin. and Gren.|Saint Vincent (British)|1763|1978
+St. Vin. and Gren.|Saint Vincent and the Grenadines|1979|2024
+Antigua and Barb.|Antigua (British)|1632|1980
+Antigua and Barb.|Antigua and Barbuda|1981|2024
+St. Kitts and Nevis|Saint Kitts and Nevis (British)|1713|1982
+St. Kitts and Nevis|Saint Kitts and Nevis|1983|2024
+Suriname|Suriname (Dutch)|1816|1974
+Suriname|@|1975
+Trinidad and Tobago|Trinidad and Tobago (British)|1802|1961
+Trinidad and Tobago|Trinidad and Tobago|1962|2024
+Fiji|Fiji (British)|1874|1969
+Fiji|@|1970
+Papua New Guinea|@|1975
+Solomon Is.|Solomon Islands (British)|1893|1941
+Solomon Is.|Solomon Islands (British)|1944|1977
+Solomon Is.|Solomon Islands|1978|2024
+Vanuatu|New Hebrides (British and French)|1906|1979
+Vanuatu|Vanuatu|1980|2024
+New Caledonia|New Caledonia (French)|1853|2024
+Fr. Polynesia|French Polynesia|1881|2024
+Nauru|Nauru|1968|2024
+Greenland|Greenland (Danish)|1921|2024

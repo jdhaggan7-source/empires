@@ -1,0 +1,170 @@
+power_number,power,label,from_year,to_year
+111,Spain,Spanish Empire,1516,1808
+111,Spain,Spanish Empire,1580,1771
+111,Spain,Spanish Empire,1595,1768
+112,Britain,British Colonial Empire,1706,1956
+112,Britain,House of Khalifa,1783,1894
+112,Britain,(Bahrain),1783,1956
+112,Britain,Freetown Colony,1788,1796
+112,Britain,British Cape Colony,1796,1884
+112,Britain,British Ceylon,1796,1814
+112,Britain,British Empire,1803,1956
+112,Britain,Trucial States,1820,1956
+112,Britain,Bahrain,1820,1956
+112,Britain,British Raj,1859,1947
+112,Britain,British Gold Coast,1873,1956
+112,Britain,British Africa,1885,1956
+112,Britain,Qatar,1916,1956
+112,Britain,Emirate of Kuwait,1922,1956
+113,France,French India,1791,1814
+113,France,French Algeria,1830,1847
+113,France,French Algeria,1895,1956
+113,France,French Algeria,1902,1956
+113,France,French Africa,1846,1956
+113,France,French Indochina,1860,1955
+113,France,French Mandate for Syria and Lebanon,1920,1939
+114,Portugal,Portuguese Empire,1502,1641
+114,Portugal,Portuguese Ceylon,1507,1641
+114,Portugal,Portuguese Ceylon,1597,1641
+114,Portugal,Portuguese Africa,1507,1581
+114,Portugal,Portuguese Colonies,1564,1641
+120,Dutch Republic,Dutch East India Company,1600,1713
+120,Dutch Republic,Dutch Cape Colony,1653,1713
+120,Dutch Republic,Dutch Gold Coast,1653,1713
+120,Dutch Republic,Dutch Ceylon,1658,1713
+120,Dutch Republic,Dutch Ceylon,1659,1713
+114,Portugal,Swahili coast (Portuguese sway),1506,1641
+114,Portugal,Portuguese Angola,1575,1641
+112,Britain,Egypt (British protectorate),1915,1922
+113,France,French West Africa (military territories),1895,1910
+113,France,French Equatorial Africa,1891,1910
+112,Britain,British East and Central Africa,1890,1910
+112,Britain,Rhodesia (British South Africa Company),1890,1923
+137,Germany,German East Africa,1885,1918
+137,Germany,German East Africa,1891,1915
+137,Germany,German South West Africa,1884,1915
+114,Portugal,Portuguese Mozambique,1505,1641
+168,Italy,Italian Eritrea and Somaliland,1889,1941
+112,Britain,British Somaliland,1884,1956
+112,Britain,British North Borneo,1881,1956
+137,Germany,German New Guinea and Papua,1884,1919
+112,Britain,New Zealand (British colony),1840,1907
+137,Germany,German Samoa,1900,1914
+139,United States,Northern Mariana Islands (US),1986,2024
+111,Spain,Guam (Spain),1668,1808
+139,United States,Guam (US),1899,2024
+112,Britain,Gilbert and Ellice Islands (UK),1892,1956
+112,Britain,Solomon Islands (UK),1893,1956
+112,Britain,Fiji (UK),1874,1956
+113,France,French Polynesia,1843,1956
+113,France,French Polynesia,1881,1956
+114,Portugal,Cape Verde (Portugal),1462,1641
+114,Portugal,São Tomé and Príncipe (Portugal),1485,1641
+112,Britain,Saint Helena (UK),1659,1956
+112,Britain,Falkland Islands (UK),1833,1956
+112,Britain,Saint Kitts and Nevis (UK),1624,1956
+112,Britain,British Caribbean territories,1650,1956
+112,Britain,Bermuda (UK),1612,1956
+112,Britain,Hong Kong (UK),1841,1956
+114,Portugal,Macau (Portugal),1557,1641
+112,Britain,Singapore (UK),1819,1956
+112,Britain,Tanganyika (British mandate),1919,1956
+112,Britain,Iraq (British mandate),1915,1931
+112,Britain,Iraq (British mandate),1920,1931
+112,Britain,British Nigeria,1900,1956
+137,Germany,German Kamerun,1884,1915
+112,Britain,Ellice Islands (UK),1892,1956
+114,Portugal,Portuguese Empire (under Spain's king),1582,1639
+112,Britain,Ceylon (British),1796,1814
+112,Britain,Ceylon (British),1815,1947
+113,France,Santo Domingo (French),1795,1808
+113,France,Saint-Domingue (French),1792,1803
+112,Britain,New Zealand (British),1840,1906
+113,France,Dahomey (French),1895,1956
+112,Britain,Bechuanaland (British),1885,1956
+113,France,Upper Volta (French),1897,1956
+137,Germany,Burundi (German),1897,1915
+137,Germany,Rwanda (German),1897,1915
+137,Germany,Kamerun (German),1902,1915
+113,France,Cameroon (French),1916,1956
+113,France,Ubangi-Shari (French),1899,1956
+113,France,Chad (French),1900,1956
+113,France,Comoros (French),1886,1956
+113,France,Middle Congo (French),1885,1956
+113,France,Ivory Coast (French),1893,1956
+113,France,French Somaliland,1888,1956
+112,Britain,Egypt (British),1882,1921
+168,Italy,Eritrea (Italian),1890,1940
+168,Italy,Italian East Africa (Italian),1936,1940
+113,France,Gabon (French),1886,1956
+112,Britain,The Gambia (British),1889,1956
+112,Britain,Gold Coast (British),1902,1956
+113,France,Guinea (French),1891,1956
+112,Britain,Kenya (British),1895,1956
+112,Britain,Basutoland (British),1868,1956
+168,Italy,Libya (Italian),1912,1942
+113,France,Madagascar (French),1896,1956
+112,Britain,Nyasaland (British),1891,1956
+113,France,French Sudan,1892,1956
+113,France,Mauritania (French),1903,1956
+112,Britain,Mauritius (British),1810,1956
+113,France,Morocco (French and Spanish protectorates),1912,1955
+137,Germany,South West Africa (German),1890,1914
+113,France,Niger (French),1905,1956
+112,Britain,Nigeria (British),1901,1956
+114,Portugal,São Tomé (Portuguese),1470,1641
+113,France,Senegal (French),1895,1956
+112,Britain,Seychelles (British),1811,1956
+112,Britain,Sierra Leone (British),1896,1956
+168,Italy,Somalia (Italian),1908,1940
+112,Britain,Swaziland (British),1903,1956
+112,Britain,Tanganyika (British),1916,1956
+137,Germany,Togoland (German),1884,1913
+113,France,Togo (French),1914,1956
+113,France,Tunisia (French),1881,1942
+113,France,Tunisia (French),1944,1955
+112,Britain,Uganda (British),1896,1956
+112,Britain,Northern Rhodesia (British),1895,1956
+112,Britain,Southern Rhodesia (British),1890,1956
+114,Portugal,Cape Verde (Portuguese),1462,1641
+112,Britain,Bahrain (British protection),1880,1956
+112,Britain,Brunei (British),1888,1941
+112,Britain,Brunei (British),1945,1956
+113,France,Cambodia (French),1863,1940
+113,France,Cambodia (French),1946,1952
+112,Britain,Cyprus (British),1878,1956
+112,Britain,Palestine (British mandate),1920,1947
+112,Britain,Transjordan (British mandate),1921,1945
+112,Britain,Kuwait (British protection),1899,1956
+113,France,Laos (French),1893,1940
+113,France,Laos (French),1946,1952
+113,France,Lebanon (French mandate),1920,1942
+112,Britain,Burma (British),1886,1941
+112,Britain,Burma (British),1945,1947
+112,Britain,Qatar (British protection),1916,1956
+112,Britain,Singapore (British),1819,1941
+112,Britain,Singapore (British),1945,1956
+113,France,Syria (French mandate),1920,1945
+112,Britain,Hong Kong (British),1898,1941
+112,Britain,Hong Kong (British),1945,1956
+114,Portugal,Macau (Portuguese),1557,1641
+112,Britain,Malta (British),1800,1956
+112,Britain,The Bahamas (British),1718,1956
+112,Britain,Barbados (British),1627,1956
+112,Britain,British Honduras,1862,1956
+112,Britain,Dominica (British),1763,1956
+112,Britain,Grenada (British),1763,1956
+112,Britain,British Guiana,1814,1956
+112,Britain,Jamaica (British),1655,1956
+139,United States,Puerto Rico (US),1898,2024
+112,Britain,Saint Lucia (British),1814,1956
+112,Britain,Saint Vincent (British),1763,1956
+112,Britain,Antigua (British),1632,1956
+112,Britain,Saint Kitts and Nevis (British),1713,1956
+112,Britain,Trinidad and Tobago (British),1802,1956
+112,Britain,Fiji (British),1874,1956
+112,Britain,Solomon Islands (British),1893,1941
+112,Britain,Solomon Islands (British),1944,1956
+112,Britain,New Hebrides (British and French),1906,1956
+113,France,New Caledonia (French),1853,1956
+112,Britain,British East India Company,1757,1858

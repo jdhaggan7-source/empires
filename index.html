@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rise and fall of empires</title>
+<meta name="description" content="An animated world map from 3400 BCE to 2024. Watch states rise and fall, with 169 great powers highlighted.">
+<meta property="og:title" content="Rise and fall of empires">
+<meta property="og:description" content="An animated world map from 3400 BCE to 2024. Watch states rise and fall, with 169 great powers highlighted.">
+<meta property="og:image" content="https://jdhaggan7-source.github.io/empires/preview.png">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Rise and fall of empires</h1>
+  <div class="find">
+    <label for="q" class="hid">Find a power or state</label>
+    <input id="q" type="search" placeholder="Find a power or state" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <ul id="hits" role="listbox" hidden></ul>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="World map">
+    <canvas id="map"></canvas>
+    <div id="when"><output id="year"></output><p id="news"></p></div>
+    <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="home">World</button></div>
+    <p id="tip" hidden></p>
+    <div id="load"><p>Unrolling 5,400 years of borders</p><progress id="bar" max="100" value="0"></progress></div>
+  </section>
+  <aside>
+    <article id="card" hidden></article>
+    <h2 id="count">Great powers</h2>
+    <div id="filt">
+      <label>Type <select id="type"><option value="">All types</option></select></label>
+      <label>Region <select id="region"><option value="">All regions</option></select></label>
+      <label class="chk"><input type="checkbox" id="ppl" checked> Name the peoples of land with no mapped state</label>
+    </div>
+    <ol id="list"></ol>
+  </aside>
+  <section id="time" aria-label="Timeline">
+    <div id="ctl">
+      <button id="play" class="go">Play from the start</button>
+      <button id="first" aria-label="Back to 3400 BCE" title="Back to 3400 BCE"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h2.5v12H4zM16.5 4v12L7.5 10z"/></svg></button>
+      <button id="back" aria-label="Back 10 years">−10</button>
+      <button id="fwd" aria-label="Forward 10 years">+10</button>
+      <form id="jumpf"><label for="jump">Year</label> <input id="jump" inputmode="text" autocomplete="off" aria-label="Jump to a year, for example 323 BCE" title="Type a year, for example 323 BCE"></form>
+      <label><b>Speed</b> <select id="speed"><option value=".4">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></label>
+      <span id="hint">Each bar is one great power. Drag to travel in time.</span>
+    </div>
+    <canvas id="lanes" tabindex="0" role="slider" aria-label="Year" aria-valuemin="-3400" aria-valuemax="2024"></canvas>
+  </section>
+</main>
+<footer>
+  <div>
+    <h2>Reading the map</h2>
+    <ul id="key">
+      <li><i class="k1"></i>A great power at its peak</li>
+      <li><i class="k2"></i>The same power on the way up or down</li>
+      <li><i class="k3"></i>Its vassals and protectorates, or what was left after its great days</li>
+      <li><i class="k4"></i>Every other state</li>
+      <li><i class="k5"></i>Land with no mapped state. The names in italics are peoples, not states.</li>
+      <li><i class="k6"></i>A small but powerful state ◆, or one too small to see at this zoom</li>
+      <li><i class="k7"></i>Dashed borders are approximate: everything before 1500, and later ones drawn by hand</li>
+      <li><i class="k9"></i>Dotted borders were loose even then: steppe empires, sea empires and leagues</li>
+      <li><i class="k8"></i>Dashes on the timeline mark years that sources disagree about</li>
+    </ul>
+  </div>
+  <div>
+    <h2>How sure is it?</h2>
+    <p>Borders before about 1500 are approximate, and steppe empires were never drawn with firm lines. Most dates before 500 BCE are good to within decades at best. Sizes are estimates from the borders shown.</p>
+    <p>Borders: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> (Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), simplified, corrected in about 200 places and extended with about 630 states and territories. Coastlines and lakes: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

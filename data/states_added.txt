@@ -1,0 +1,668 @@
+# name|from|to|shape|source   (S = state missing from Cliopatria; shapes are approximate, drawn for this project)
+# shape: P polygon lon lat,... ; C lon,lat,km ; N country names ; X source polity@year (reuse Cliopatria shape) ; several joined with +
+# source: W = Wikipedia lists of states by age ; H = historical-basemaps atlas ; G = general knowledge, to be checked
+## Africa
+Kerma|-2500|-1501|P 30 22,32.5 22,34 19.5,32 17.8,30 18.5|WH
+Punt (location debated)|-2500|-981|P 36.5 18.5,38.5 17.5,43 12,41 10,38 12,36.5 15|W
+Dʿmt|-980|-400|C 39,14.2,150|W
+Garamantes|-500|700|P 10 28,16 28.5,17 25,14 24,10 24.5|W
+Cyrene|-631|-525|C 21.8,32.5,120|W
+Mauro-Roman kingdoms|430|700|P -5 35.5,3 36.7,8 35.8,8 34,0 33.5,-5 33.5|W
+Midrarid Sijilmasa|757|976|C -4.3,31.3,200|W
+Khurasanid Tunis and local emirates|1066|1159|P 8 37.3,11.2 37.2,11.2 33.5,8 33.5|W
+Banu Khattab Fezzan|918|1177|C 15,26.3,300|W
+Fezzan (Awlad Muhammad)|1550|1812|C 14.5,26.5,320|W
+Sultanate of Agadez (Aïr)|1404|1906|P 5.5 20,10.5 20,11 16,8 15.5,5.5 16.5|WH
+Gao|850|1324|C 0,16.5,220|W
+Kanem|700|1071|P 13 16,18 16,18 12.8,14 12.5,13 13.5|WH
+Hausa states|900|1804|P 4.5 13.5,9.5 13.7,10.5 11.5,9 9.8,6 10,4.5 11.5|WH
+Kebbi|1516|1808|C 4.2,12.5,110|W
+Nupe|1531|1835|C 5.8,9.1,110|W
+Kwararafa (Jukun)|1500|1840|P 8.5 9,11.5 9.5,11.5 7.2,9 7|W
+Borgu|1400|1894|P 1.5 11.5,4.2 11.2,4 8.8,2 9|H
+Kingdom of Benin|1180|1897|P 4.5 7.2,6.6 7.3,6.6 5.2,5.2 5.3,3.8 6.3|WH
+Ife|1200|1420|C 4.6,7.5,90|W
+Oyo|1300|1608|C 3.8,8.6,120|H
+Nri|948|1911|C 7,6.1,60|W
+Igala|1507|1900|C 7.2,7.2,80|W
+Allada|1440|1723|C 2.2,6.7,45|W
+Dahomey|1600|1894|P 1.7 8,2.6 8,2.6 6.4,1.7 6.3|WH
+Mossi kingdoms|1450|1896|P -3 14,0.5 13.3,1 11.5,-1 11,-3 12|WH
+Dagbon|1400|1896|P -2 10.3,0.4 10.5,0.4 8.8,-1.5 8.8|W
+Gonja|1495|1897|P -2.7 9.6,-0.3 8.8,-0.3 8,-2.7 8.3|W
+Bono|1100|1723|C -2,7.6,80|W
+Denkyira|1500|1701|P -2.7 6.7,-1.2 6.6,-1.2 5.2,-2.5 5.2|W
+Akwamu|1560|1733|C -0.2,6.1,60|W
+Fante states|1693|1873|P -1.7 5.7,-0.4 5.8,-0.5 5.3,-1.7 5|W
+Gyaman|1650|1895|C -2.8,8.1,80|W
+Kong Empire|1710|1894|P -6 10.8,-2.8 10.8,-2.8 8.2,-6 8.5|WH
+Kénédougou|1650|1898|C -5.7,11.3,110|W
+Wassoulou Empire|1878|1898|P -11 11.5,-7 12.3,-6.5 9.5,-9.5 8.8,-11 10|W
+Toucouleur Empire|1852|1893|P -12 15,-6 15.5,-4 14.8,-5.5 12.8,-9 12.5,-12 13.5|W
+Futa Jallon|1725|1896|P -13.7 12.3,-10.8 12,-10.8 10,-13 10.2|W
+Great Fulo (Futa Toro)|1490|1775|P -15.5 16.7,-12 15.2,-12.2 14.3,-15 15.6|W
+Futa Toro|1776|1877|P -15.5 16.7,-12 15.2,-12.2 14.3,-15 15.6|H
+Jolof Empire|1350|1549|P -17.6 16,-14 16,-13.3 14,-16.8 13.8|W
+Wolof and Serer kingdoms|1550|1889|P -17.6 16.2,-15 16.2,-14.8 13.7,-16.8 13.6|W
+Kaabu|1537|1867|P -16.8 13.3,-13 13.3,-13.2 11.6,-16.5 11.8|W
+Takrur|800|1039|C -13.5,16,150|WH
+Ghana Empire|700|792|X Ghana Empire@793|W
+Songhai (Gao)|1430|1462|C 0.2,16,250|W
+Pashalik of Timbuktu|1592|1833|P -5 17.5,1 17.8,1 15.5,-4.5 14.8|W
+Kaarta|1633|1854|C -9.5,14.8,150|W
+Bundu|1690|1858|C -12.6,14.2,80|W
+Trarza and Brakna|1640|1902|P -16.5 19,-12 18.5,-12 16.5,-16.3 16.7|W
+Emirate of Adrar|1800|1909|C -13,20.5,200|W
+Bagirmi|1522|1897|C 16.5,11.3,170|H
+Damagaram|1731|1899|C 9,13.9,130|WH
+Daju kingdom|1100|1399|C 24.5,12.5,200|W
+Tunjur kingdom|1400|1635|P 19 15,26 15,26 11.5,20 11.5|W
+Sao city-states|-500|1500|C 15,12,130|W
+Mandara|1500|1902|C 14.2,11,60|W
+Bamum|1394|1916|C 10.9,5.7,60|W
+Azande kingdoms|1750|1905|P 23 6.5,28.5 6,29 4,23 4|W
+Shilluk Kingdom|1490|1865|C 32,9.8,130|W
+Kitara (semi-legendary)|1000|1449|C 31.2,1.2,170|W
+Bunyoro|1450|1899|C 31.3,1.6,130|W
+Buganda|1400|1893|C 32.2,0.4,90|WH
+Ankole|1478|1901|C 30.6,-0.6,60|W
+Kingdom of Rwanda|1450|1897|N Rwanda|WH
+Kingdom of Burundi|1675|1890|N Burundi|W
+Karagwe|1450|1890|C 31.1,-1.8,70|W
+Mirambo's empire (Nyamwezi)|1860|1884|C 32.3,-4.8,180|H
+Swahili city-states|900|1505|P 45.5 2.4,46 1.8,41.5 -2.3,40.2 -5,39.9 -9,41 -14.5,40 -15,39 -9.5,38.8 -5,40.5 -1.5|W
+Swahili coast (Portuguese sway)|1506|1697|P 45.5 2.4,46 1.8,41.5 -2.3,40.2 -5,39.9 -9,41 -14.5,40 -15,39 -9.5,38.8 -5,40.5 -1.5|W
+Swahili coast (Omani sway)|1698|1813|P 45.5 2.4,46 1.8,41.5 -2.3,40.2 -5,39.9 -9,40.8 -10.7,39.5 -10.7,39 -9.5,38.8 -5,40.5 -1.5|H
+Sultanate of Mogadishu|1000|1500|C 45.3,2,60|W
+Ajuran Sultanate|1250|1700|P 42 5,46.5 5.5,46.5 3,43 -0.5,41.5 2|W
+Geledi Sultanate|1701|1908|P 43.5 3.5,46 3,44 0.5,43 1|W
+Warsangali Sultanate|1613|1884|C 48,10.7,110|W
+Harla|501|1500|C 42,9.5,130|W
+Sultanate of Shewa (Makhzumi)|896|1285|C 40,9.5,110|W
+Damot|960|1317|C 37,9.5,120|W
+Beta Israel (Simien)|350|1625|C 38,13.4,60|W
+Hadiya|1200|1680|C 38,7.5,70|W
+Dahlak|960|1557|C 40.1,15.7,50|W
+Medri Bahri|1137|1879|C 38.9,15.2,100|W
+Harar|1647|1887|C 42.2,9.3,80|H
+Aussa|1577|1936|C 41.3,11.6,110|W
+Ennarea|1300|1710|C 36.8,8.1,50|W
+Kaffa|1390|1897|C 36.2,7.3,80|W
+Jimma and the Gibe kingdoms|1790|1897|C 36.9,7.8,60|W
+Wolayta|1251|1896|C 37.8,6.8,50|W
+Ethiopia (Age of Princes)|1769|1879|X Ethiopian Empire@1765|W
+Sakalava|1650|1896|P 44 -15,47.5 -14.5,46 -17.5,44.8 -21,43 -21.5,43.5 -18|W
+Betsimisaraka|1710|1817|P 49 -15.5,50.5 -16,48.5 -20.5,47.8 -20|W
+Merina|1540|1791|C 47.5,-18.9,90|W
+Kingdom of Kongo|1390|1439|C 14.5,-6,130|W
+Kingdom of Kongo|1670|1914|C 14.6,-6.3,140|W
+Loango and Kakongo|1550|1883|P 10.5 -3,12.8 -3,12.8 -5.2,12 -5.2|WH
+Tio (Anziku)|1350|1880|P 14 -1.5,16.3 -1.5,16.3 -4,14 -3.8|W
+Luba Empire|1585|1889|C 26,-7.8,220|W
+Lunda|1600|1886|C 22.8,-9.3,230|W
+Kuba Kingdom|1625|1884|C 21.5,-4.9,110|W
+Kazembe|1740|1899|C 29,-9.5,130|W
+Yeke (Msiri)|1856|1891|C 27,-10.5,200|G
+Ndongo|1515|1671|P 13.5 -8.5,16 -8.5,16 -10.5,13.6 -10.5|WH
+Matamba|1550|1744|C 16.3,-8.4,110|W
+Kasanje|1620|1911|C 17.5,-9.8,100|W
+Portuguese Angola|1575|1884|P 13 -8.3,14.5 -8.6,14.5 -9.8,13 -9.6+C 13.6,-12.6,60|H
+Ovimbundu kingdoms|1700|1902|P 13.8 -11.2,17.5 -11.5,17.5 -14,14 -14|H
+Lozi (Barotseland)|1600|1890|C 23,-15.3,180|W
+Maravi|1430|1865|P 31.5 -12.5,35 -13,35.5 -16.5,33 -15.5|W
+Mapungubwe|1075|1220|C 29.4,-22.2,110|W
+Great Zimbabwe|1050|1450|P 28 -18.5,32 -18,33 -20.5,31.5 -22,28.5 -21.8|W
+Butua (Torwa)|1450|1683|C 28.5,-20.2,150|W
+Mutapa|1430|1760|P 29 -16,33.5 -16.3,35 -18,32 -19,29.5 -18|W
+Rozvi|1684|1866|P 27.5 -18,32 -18,32 -21.8,27.5 -21.5|W
+Ndebele (Matabeleland)|1838|1894|C 28.5,-20,200|W
+Gaza Empire|1824|1895|P 32.5 -18.5,35.5 -19,35.5 -24.5,32.5 -25|W
+Zulu Kingdom|1816|1819|C 31.3,-28.3,60|H
+Swazi Kingdom|1745|1884|C 31.4,-26.5,90|W
+Lesotho (Basotho)|1822|1884|N Lesotho|W
+Pedi|1650|1879|C 30,-24.6,90|W
+Tswana kingdoms|1700|1885|P 22 -21,28 -21,27 -25.5,23.5 -25.5|H
+Xhosa|1600|1879|P 26 -33.9,29 -31,30.2 -31.2,27.8 -33.5|H
+Griqualand|1813|1880|C 23.6,-28.8,110|H
+Comoros sultanates|1500|1886|N Comoros|W
+## Western and Central Asia
+Ebla|-3000|-1600|C 36.8,35.8,80|W
+Mari|-2900|-1759|C 40.9,34.5,90|W
+Nagar|-2600|-2300|C 41,36.8,80|W
+Urkesh and the Hurrian states|-2250|-1501|C 41,37,110|W
+Yamhad|-1810|-1525|P 36 37,39 37,39 35.5,36 35.5|W
+Qatna|-2000|-1340|C 36.9,34.8,60|W
+Third Dynasty of Ur|-2112|-2004|P 43 35,45 34.3,48 31.5,47.5 30,45 31,43.3 33.5|W
+Assur (merchant city)|-2025|-1801|C 43.3,35.5,70|W
+Eshnuna|-2000|-1762|C 44.7,33.5,60|W
+Elam|-2700|-2201|X Elam@-2800|W
+Marhashi|-2900|-1900|C 57.5,28.7,180|W
+Dilmun|-2600|-675|P 48 28.5,51 27,51.5 25,49.5 24.5|W
+Magan|-2200|-550|P 55.5 26.5,60 23,58.5 21,55 23.5|W
+Hatti|-2700|-1901|C 34,39.8,170|W
+Kussara and Kanesh|-1900|-1651|C 35,39.2,170|W
+Arzawa|-1700|-1300|P 26.5 39.3,30 39,30 37,27.5 36.8|W
+Seha River and Mira|-1299|-1200|P 26.5 39.3,30 39,30 37,27.5 36.8|W
+Troy (Wilusa)|-2000|-1180|C 26.6,39.8,60|W
+Lukka|-2000|-1183|C 29.8,36.6,90|W
+Lycia|-1182|-546|C 29.8,36.6,80|W
+Caria and Ionia|-1070|-545|P 26 39,28.5 38.7,28.7 36.7,27 36.5|W
+Kizzuwatna|-1600|-1220|C 35.5,37.2,110|W
+Hayasa-Azzi|-1500|-1190|C 40,39.8,120|W
+Alashiya|-1450|-1050|N Cyprus,N. Cyprus|W
+Cypriot kingdoms|-1049|-295|N Cyprus,N. Cyprus|W
+Ugarit|-2500|-1190|C 35.9,35.6,35|W
+Canaanite city-states|-2000|-1150|P 34.2 31.2,35 33,36 33.3,35.7 31,34.8 30.8|W
+Phoenician cities|-1800|-1151|C 35.5,33.8,50|W
+Aram-Damascus|-1100|-732|C 36.6,33.6,110|W
+Ammon, Moab and Edom|-1200|-586|P 35.5 32.2,36.5 32.2,36 30,35.2 29.6|W
+Babylonia|-1220|-1201|X Babylonia@-1230|W
+Babylonia|-1150|-1101|X Babylonia@-1160|W
+Nairi|-1190|-861|C 43,38.6,150|W
+Mannea|-850|-616|C 46.3,36.7,110|W
+Media|-678|-616|P 47 36.5,51.5 36,52 33.5,48 33.5|W
+Lydia|-675|-631|X Lydia@-630|W
+Qedar|-870|-400|P 36 32,42 31.5,42 28.5,37 29|W
+Dadan and Lihyan|-600|-100|C 38,26.7,150|W
+Gerrha|-650|300|C 49.5,25.5,130|W
+Characene|-127|222|C 47.8,30.7,90|W
+Elymais|-147|224|C 49.5,31.5,110|W
+Kinda|450|528|P 42 26,47 26,47 20,43 20|W
+Mecca, Yathrib and the Hejaz towns|400|621|P 37.5 25.5,40 25,41.5 20.5,39 20.8|H
+Muhammad's state at Medina|622|632|P 37.5 26.5,42 25.5,43 20,39 20|W
+Caliphate of Ibn al-Zubayr|682|692|X Umayyad Caliphate@681 & P 25 12,72 12,72 37.2,36 37.2,33 32,25 32|W
+Imamate of Oman|751|1168|P 55.5 26.5,60 22.5,57.5 18.5,55 22|W
+Nabhani Oman|1507|1625|X Nabhani Dynasty@1500|W
+Hormuz|1100|1622|C 56.4,27.1,110|W
+Yufirids|847|997|C 44.2,15.6,120|W
+Zaydi imamate of Yemen|897|1635|C 43.8,16.7,110|W
+Kathiri Hadhramaut|1395|1967|C 49,16,180|WH
+Mahra Sultanate|1432|1967|C 51.5,16.5,150|H
+Sharifate of Mecca|967|1916|C 39.9,21.8,170|W
+Ukhaydhirids of Yamama|867|1051|C 46.5,24.2,170|W
+Najdi town emirates|1450|1744|C 46,24.7,250|H
+Mihrabanids of Sistan|1236|1537|C 61.5,31,170|W
+Chagatai ulus (Qaraunas)|1352|1374|X Chagatai Khanate@1350|W
+Zunbils|680|870|P 63 33,68.5 33.5,68 30.5,63 30|W
+Tokharistan (Yabghus)|625|758|C 69,36.5,180|W
+Sogdian city-states|400|722|P 63.5 41,69.5 40.5,69 38.5,64 38.7|W
+Khwarazm (Afrighids)|305|995|C 60.5,42,130|WH
+Khwarazm|-180|304|C 60.5,42,130|W
+Kangju|-280|554|P 62 46,71 46,71 41.5,66 41.5|W
+Ferghana|51|590|C 71.3,40.6,110|W
+Nezak Huns|484|665|C 68.5,33.8,170|W
+Karluks|756|849|P 70 48,82 48,82 42,70 42|W
+Second Turkic Khaganate|682|744|P 88 52,120 51,118 41.5,100 40.5,88 44|W
+Xueyantuo|633|646|P 88 52,118 51,116 43,98 42,88 46|W
+Northern Xiongnu|-66|91|P 88 50,118 50,116 43,104 41.5,92 44|H
+Xiongnu|-110|-93|X Xiongnu@-111|W
+Naimans|1000|1204|C 92,48,250|W
+Keraites|1000|1203|C 103,47.5,230|W
+Khamag Mongol|1120|1206|C 110,48.5,230|W
+Tatars|900|1202|C 117,47.5,200|W
+Merkits|1050|1206|C 106,51,170|W
+White Horde|1385|1427|X White Horde@1380|W
+Uzbek Khanate|1428|1467|P 56 53,72 53,72 45,58 45.5|W
+Oasis kingdoms of the Tarim|-200|750|P 75 41.5,90 42,91 39,80 36.5,75 38|W
+Gaochang (Turpan)|-100|640|C 89.2,43,120|W
+Kashgaria (Yaqub Beg)|1865|1877|P 74 41.5,90 43.5,91 39.5,78 36.5|G
+Alania|880|1240|C 43.5,43.2,130|WH
+Sarir|453|1100|C 46.7,42.6,60|W
+Circassia|1400|1864|P 37.2 45.2,43 44,43 43.3,39.5 43.5|W
+Shamkhalate of Tarki|1443|1867|C 47,43,60|W
+Avar Khanate|1240|1864|C 46.5,42.4,50|W
+## South Asia
+Vedic kingdoms (Kuru, Panchala, Videha)|-1200|-601|P 73 33,78 30.5,86.5 27,86 25,76 26,73 30|W
+Anuradhapura|-377|-292|N Sri Lanka|W
+Andhra Ikshvakus|225|325|C 79.8,16.2,110|W
+Vishnukundina|420|624|C 81,16.9,130|W
+Eastern Chalukyas|624|1129|C 81.3,16.9,130|W
+Western Gangas|350|1000|C 76.8,12.7,120|W
+Later Guptas of Magadha|490|750|C 85,25.2,130|W
+Kalachuris|550|625|C 75.5,22,170|W
+Kalachuris of Tripuri|675|1212|C 80,23.2,150|W
+Shailodbhavas|550|736|C 85.3,19.8,80|W
+Bhauma-Karas|737|945|C 86,20.8,110|W
+Somavamshis|882|1110|C 84,20.7,120|W
+Panduvamshis of South Kosala|600|800|C 82.2,21.3,120|W
+Chindaka Nagas|1023|1324|C 81.6,19.2,110|W
+Licchavi Nepal|400|750|C 85.3,27.7,80|W
+Khasa Kingdom|1000|1400|P 80.5 30.3,83.5 29.3,83 28.3,80.8 29|W
+Baise and Chaubisi principalities|1401|1786|P 80.3 30,84.8 28.5,84.5 27.6,80.3 28.8|W
+Kumaon|700|1791|C 79.6,29.5,60|W
+Garhwal|888|1803|C 78.7,30.4,60|W
+Himalayan hill states (Kangra, Chamba)|650|1809|C 76.5,32,80|W
+Sikkim|1642|1975|C 88.5,27.5,45|W
+Rai Sindh|489|631|P 66.5 28.5,70.5 28.5,71 24.2,67.3 24|W
+Brahman Sindh|632|712|P 66.5 28.5,70.5 28.5,71 24.2,67.3 24|W
+Emirate of Multan|855|1010|C 71.5,30.2,110|W
+Soomra Sindh|1026|1351|P 66.8 27.5,70.5 28,71 24.2,67.3 24|W
+Arghun and Tarkhan Sindh|1520|1591|P 66.5 28.5,70.5 28.5,71 24.2,67.3 24|W
+Hindu Shahis|875|1026|P 69 35.5,73.5 35,75 32.5,72 32|W
+Patola Shahis (Gilgit)|550|750|C 74.5,35.9,80|W
+Langah Sultanate|1445|1540|C 71.5,30.2,110|W
+Khanate of Kalat|1666|1947|P 62 29.5,67.5 30,67 25.3,62 25|W
+Vaghelas of Gujarat|1244|1304|P 69 24.5,74 24.5,73.5 21,70.5 20.8,69 22.3|W
+Gujarat Sultanate|1394|1573|P 69 24.5,74 24.5,73.5 20.5,70.5 20.8,69 22.3|W
+Malwa Sultanate|1392|1562|P 74.3 25,79 24.7,78.5 22,74.5 22|W
+Khandesh Sultanate|1382|1601|C 75.9,21.1,90|W
+Rajput kingdoms (Mewar, Marwar, Amber)|1236|1818|P 70.5 28,77 28,77 25.5,73.5 23.8,70 25.2|W
+Gond kingdoms|1400|1751|P 78 23.5,82.5 23.5,81.5 19,78.5 19.5|W
+Gajapati Empire|1434|1541|P 83 20.5,87.3 21.8,86.5 19.7,80.3 14.5,79.5 15.5|W
+Musunuri Nayakas|1335|1368|C 79.6,17.5,130|W
+Reddi Kingdom|1325|1448|C 80.5,16.2,110|W
+Madurai Sultanate|1335|1378|C 78.4,9.8,110|W
+Karnats and Oiniwars of Mithila|1097|1526|C 85.9,26.2,90|W
+Devas of Bengal|1200|1300|C 91,23.6,90|W
+Lakhnauti (Bengal)|1204|1343|C 88.5,24.5,150|W
+Karrani Bengal|1564|1575|C 88.5,24.5,190|W
+Baro-Bhuyans of Bengal|1577|1612|C 90.3,23.8,100|W
+Nagvanshis of Chota Nagpur|1000|1817|C 85,23.1,90|W
+Chera Perumals of Kerala|800|1124|P 75 12.5,76.5 11.5,77.4 8.1,76 9|W
+Malabar kingdoms (Calicut, Cochin, Kannur, Venad)|1125|1766|P 75 12.5,76.5 11.5,77.4 8.1,76 9|W
+Travancore|1729|1949|C 76.9,8.8,60|W
+Nayakas of Keladi|1499|1763|C 75,13.9,90|W
+Mysore|1399|1571|C 76.6,12.3,60|W
+Kandy|1469|1815|C 80.7,7.3,85|W
+Sultanate of the Maldives|1153|1965|N Maldives|W
+Kashmir|1236|1343|X Kashmir@1230|W
+Rohilkhand|1721|1774|C 79.3,28.5,90|W
+Bundela kingdoms|1531|1802|C 79.2,24.9,90|W
+Kamata Kingdom|1257|1498|C 89.8,26.2,110|W
+Koch Kingdom|1515|1773|C 89.8,26.3,110|W
+Ahom Kingdom|1228|1826|P 93 27.2,96 28,95.8 26.8,93 26.2|W
+Chutia Kingdom|1300|1524|C 95.6,27.7,60|W
+Dimasa Kingdom|1200|1832|C 93,25.4,70|W
+Jaintia Kingdom|1500|1835|C 92.3,25.3,35|W
+Manipur|1110|1891|C 93.9,24.7,60|W
+Tripura|1400|1949|C 91.6,23.7,60|W
+## East and Southeast Asia
+Shu and Ba|-1046|-316|P 103 32.5,109.5 32,109 28.5,103 28.7|W
+Dian|-300|-109|C 102.7,24.7,150|W
+Yelang|-300|-27|C 105.5,26.3,130|W
+Cuan and the Six Zhao|338|737|P 100 27,105 27,105 23.5,99.5 24|W
+Dachanghe and Dayihe (Yunnan)|911|946|X Nanzhao@905|W
+Rival warlords after Xin|23|29|X Xin Dynasty@22|W
+Guiyi Circuit (Dunhuang)|851|1036|C 95,40.1,170|W
+Tsongkha|997|1104|C 101.8,36.6,130|W
+Zhangzhung|-500|625|P 79 34,86 34,86 29.5,80 30.5|W
+Yarlung (early Tibet)|100|622|C 91.8,29.2,130|W
+Guge|910|1630|C 79.8,31.4,180|W
+Maryul (Ladakh)|930|1842|C 77.8,34.2,160|W
+Maqpon Baltistan|1190|1840|C 75.6,35.3,80|W
+Mu'ege|300|1698|C 106,27,90|W
+Buyeo|-189|494|C 126.5,44.8,200|W
+Eastern Xia|1215|1233|P 126 46,132 46,131 42,126 41.5|W
+Northern Yuan (Naghachu)|1375|1387|P 118 48,127 48,127 42,119 42|W
+Republic of China (warlord era)|1917|1929|X Republic of China@1915|G
+Gojoseon|-700|-198|C 125.5,39.8,190|W
+Yamatai|180|260|C 131,33.3,130|W
+Yamato (Kofun Japan)|300|539|P 129.8 34,131.5 34.8,136 35.9,139.8 37,140.9 35.5,137 34.3,134 33.2,131.5 31,130 31.3|W
+Ryukyu Kingdom|1521|1571|X Ryukyu Kingdom@1515|W
+Ryukyu Kingdom (Satsuma vassal)|1600|1879|X Ryukyu Kingdom@1590|W
+Văn Lang|-700|-257|C 105.6,21.2,140|W
+Pyu city-states|-200|83|C 95.7,20.5,170|W
+Thaton (Mon)|500|1057|C 97.2,17.2,100|W
+Arakan (Dhanyawadi and Waithali)|370|1018|C 93.3,20.7,90|H
+Arakan (Launggyet)|1019|1428|C 93.3,20.7,90|H
+Dvaravati|550|1000|P 99.2 16.3,102 16,101.8 13,99.5 13|WH
+Tambralinga and Nakhon Si Thammarat|600|1468|C 99.9,8.5,90|W
+Langkasuka|100|1516|C 101.3,6.6,70|W
+Kedah|330|1138|C 100.6,5.9,60|W
+Patani|1400|1571|C 101.3,6.6,60|W
+Patani|1691|1902|C 101.3,6.6,60|W
+Ngoenyang|638|1292|C 100,20,90|W
+Sipsongpanna|1180|1894|C 100.8,22,90|W
+Möng Mao|1335|1444|C 98,24.3,130|W
+Sip Song Chau Tai|1400|1888|C 103.5,21.6,110|W
+Muang Phuan|1350|1893|C 103.2,19.5,80|W
+Kutai|399|1647|C 117,-0.4,80|W
+Melayu Kingdom|600|1347|C 103.4,-1.6,90|W
+Pagaruyung (Minangkabau)|1347|1833|C 100.6,-0.7,110|W
+Aru|1225|1613|C 98.7,3.6,70|W
+Kalingga|550|673|C 110.6,-6.9,80|W
+Ternate, Tidore and Jailolo|1257|1914|P 126.5 2.8,129 2.8,129 -1.8,126.5 -1.8|W
+Luwu|1300|1905|C 120.5,-2.8,110|W
+Gowa and Makassar|1670|1905|C 119.6,-5.2,60|W
+Buton|1332|1911|C 122.8,-5.2,80|W
+Negara Dipa and Daha|1387|1525|C 115,-2.5,90|W
+Wehali (Timor)|1400|1642|C 124.8,-9.4,90|W
+Po-ni (Brunei)|977|1362|C 114.8,4.7,110|W
+Butuan|1001|1597|C 125.5,8.9,60|W
+Ma-i|971|1339|C 121,13,70|W
+Caboloan|1225|1576|C 120.4,16,50|W
+Madja-as|1200|1569|C 122.5,11,80|W
+Kingdom of Middag|1540|1732|C 120.6,24.2,35|W
+## Europe
+Minoan Crete|-1900|-1601|P 23.3 35.8,26.5 35.5,26.4 34.8,23.3 35|W
+Etruscan cities|-900|-751|C 11.7,42.7,90|W
+Tartessos|-1000|-500|C -6,37.3,120|W
+Athens|-800|-323|C 23.8,38.05,42|W
+Sparta|-900|-192|C 22.4,36.9,62|W
+Thebes and Boeotia|-600|-335|C 23.1,38.4,35|W
+Delian League (Athenian empire)|-478|-404|P 23 38.8,24.7 38,25.2 36.5,26.5 36.6,27.9 36.4,27.6 38.2,26.4 40.2,24.4 40.8,23.4 40.3|W
+Rhodes|-408|-189|C 28,36.2,38|W
+Syracuse|-485|-212|C 14.9,37.2,70|G
+Samnium|-600|-290|C 14.4,41.5,80|W
+Epirus|-370|-168|C 20.6,39.6,60|W
+Macedon|-808|-676|C 22.2,40.5,60|W
+Illyrian kingdoms|-400|-168|P 18.8 42.7,20.5 42.2,20.3 40.5,19.2 40.6|W
+Dardania|-400|-28|C 21,42.6,60|W
+Odrysian Thrace|-460|46|P 24 43.3,28.2 43,27.7 41,25 41|W
+Dacia|-168|106|P 21 47.5,27.5 48,29 45.3,23 43.9,21 45|WH
+Noricum|-200|-15|C 14.3,47.2,130|W
+Marcomanni|-9|400|C 14.5,50,130|W
+Iazyges|20|370|P 18.9 47.8,21.5 47.6,21 45.5,19 45.6|W
+Saxons|300|804|C 9.3,52.5,150|W
+Sub-Roman Britain|410|438|P -5.7 50,1.7 51.2,1.7 53,-0.5 54.5,-2 55,-3.4 54.9,-4.5 53.3,-5.2 51.8|W
+Picts|300|843|P -6 58.7,-2 58.7,-1.8 57.2,-3 56.3,-5 56.6|W
+Gaelic kingdoms of Ireland|400|1541|N Ireland+P -8.2 54.3,-5.4 54,-5.4 55.4,-7.3 55.4|W
+Antes|400|602|P 26 50,34 50,33 47,28 47.5|W
+Kutrigurs and Utigurs|460|560|P 30 48.3,42 48.3,42 45,31 46|W
+Rus' Khaganate|830|881|C 31.3,59,200|H
+Pechenegs|880|1055|P 27 47.8,46 49.5,46 46.5,38 47,29.5 45.8|W
+Polans|850|961|C 17.3,52.4,110|H
+Great Perm|1323|1505|C 56,60.3,170|W
+League of Lezhë|1444|1479|C 20,41.7,60|W
+Montenegro (Zeta and the prince-bishops)|1356|1852|C 19.1,42.6,45|W
+Knights of Rhodes|1310|1522|C 28,36.3,45|W
+Knights of Malta|1530|1798|N Malta|W
+## Americas
+Caral (Norte Chico)|-3400|-1800|C -77.5,-10.9,90|W
+Casma–Sechín|-1800|-900|C -78.3,-9.4,70|W
+Chavín|-900|-200|C -77.2,-9.6,200|WH
+Paracas|-800|-100|C -75.9,-14,90|WH
+Nazca|-100|650|C -75,-14.8,110|WH
+Moche|100|800|P -80.7 -5,-79 -5.5,-77.8 -9.8,-78.6 -9.9,-80.4 -6.5|WH
+Lima culture|100|650|C -76.9,-11.8,60|W
+Wari|500|1000|P -79.8 -7,-77.5 -7.5,-73.5 -12.8,-71.5 -13.2,-71.2 -14.3,-74.5 -16,-77 -12.5,-79 -9|WH
+Tiwanaku|400|1000|P -70.5 -14.5,-67.5 -15.5,-67 -19,-69 -20.5,-71.5 -17.6|WH
+Sicán (Lambayeque)|750|1375|C -79.8,-6.6,65|W
+Chimor|900|1187|C -78.9,-8,80|WH
+Chachapoya|800|1470|C -77.7,-6.6,90|W
+Chincha|900|1470|C -75.9,-13.6,80|W
+Aymara kingdoms|1000|1477|P -71 -14.5,-68 -15,-66.5 -20,-69 -21,-70.7 -17.5|WH
+Chanka|1000|1438|C -73.5,-13.7,80|W
+Cusco|1200|1293|C -72,-13.5,50|W
+Cañari|500|1533|C -78.9,-2.6,70|W
+Quitu-Cara|1000|1480|C -78.4,0,90|W
+Manteño|850|1532|C -80.4,-1.3,80|W
+Muisca|800|1540|C -73.7,5.3,100|W
+Tairona|200|1600|C -73.8,11,65|W
+Zenú|-200|1500|C -75.2,8.6,90|W
+San Agustín|1|900|C -76.2,1.9,60|W
+Marajoara|400|1400|C -49.6,-0.9,110|W
+Mapuche (Wallmapu)|1550|1883|P -74 -37,-71 -37,-71 -40.5,-74 -40.5|H
+Olmec centers|-1200|-651|C -94.5,17.9,130|W
+Epi-Olmec|-300|250|C -95,18,120|W
+Early Maya cities|-1000|-248|P -91.5 18.5,-88.5 18.5,-88.5 15.5,-92.2 14.6|W
+Teuchitlán|-300|500|C -103.8,20.7,90|W
+Toltecs (Tula)|900|1187|P -100.8 21,-98 20.8,-98 19.3,-100.8 19.3|W
+Mixtec kingdoms|900|1521|C -97.6,17.4,95|W
+Huastec|-1000|1500|C -98.3,21.9,110|W
+Totonac (Cempoala)|1200|1519|C -97,20,75|W
+Azcapotzalco|995|1428|C -99.4,19.6,55|W
+Tlaxcala|1348|1520|C -98.2,19.4,30|W
+Kʼicheʼ (Qʼumarkaj)|1225|1524|C -91.3,15,75|W
+Pipil (Cuzcatlán)|1200|1528|C -89.2,13.7,65|W
+Miskito Kingdom|1638|1852|P -83 15.9,-84.5 14.8,-84.3 12,-83.3 12|WH
+Poverty Point|-1700|-700|C -91.4,32.6,150|WH
+Adena|-1000|-201|C -82.5,39.3,230|WH
+Hopewell|-200|500|C -84,39.8,330|WH
+Cahokia and Mississippian chiefdoms|1050|1540|P -94 39.5,-88 39.5,-83 35.5,-83 32.5,-91 32,-95 34.5|W
+Hohokam|1|1450|C -112,33.2,160|WH
+Ancestral Pueblo|500|849|C -108.8,36.8,200|W
+Paquimé (Casas Grandes)|1130|1450|C -107.9,30.4,120|W
+Rio Grande and Hopi pueblos|1305|1598|C -107.5,35.6,190|W
+Taíno chiefdoms|700|1515|N Haiti,Dominican Rep.,Puerto Rico,Cuba,Jamaica,Bahamas|W
+Wendat (Huron)|1450|1649|C -79.8,44.5,70|H
+Powhatan|1570|1646|C -76.8,37.6,65|W
+Comanche|1706|1875|P -104.5 38,-98.5 37.5,-98 31,-101 30,-104 32|H
+Creek Confederacy|1690|1836|P -88 34.3,-83.5 34.3,-83 31.5,-87.5 31|H
+Cherokee|1700|1838|C -84,35.4,120|H
+Choctaw and Chickasaw|1700|1832|P -90.5 35.2,-87.5 35.2,-88 31.3,-90.5 31.5|H
+Lakota and Dakota (Sioux)|1700|1877|P -104.5 47.5,-96 47,-96 43.5,-104.5 42.5|H
+## Oceania
+Tuʻi Tonga|950|1799|N Tonga,Samoa,Wallis and Futuna Is.|WH
+Tonga (civil wars, then united)|1800|2024|N Tonga|W
+Saudeleur Pohnpei|1100|1628|C 158.2,6.9,40|W
+Hawaiian kingdoms|1200|1790|P -160.6 22.5,-154.5 22.5,-154.5 18.6,-160.6 18.6|WH
+Tahiti (Pōmare)|1788|1880|C -149.5,-17.6,90|W
+Bau and the Fijian kingdoms|1760|1870|N Fiji|W
+## Blank years inside covered countries, since 1500
+Mexico (revolution)|1913|1919|X Mexico@1912|G
+French-occupied Mexico|1864|1864|X Second Federal Republic of Mexico@1862|G
+El Salvador|1979|1991|X Republic of El Salvador@1978|W
+Canada|1932|2024|N Canada|G
+United States|1959|2024|N United States of America|G
+Soviet Union|1922|1991|N Russia|G
+Russia|1992|2024|N Russia|G
+Kazakhstan|1992|2024|N Kazakhstan|G
+Russian Civil War territories|1918|1921|X Russian Empire@1914|G
+Outer Mongolia (Chinese occupation)|1920|1921|X Great Mongol State@1915|G
+Manchuria (Soviet occupation, then civil war)|1946|1949|P 116 49.8,121 53.5,126 53,131 48,135 48.5,131 42.5,126 40.2,121 38.7,120 41,116 43.5|G
+Italian Social Republic|1944|1945|P 6.6 44,7 46.2,12 47,14 46.4,13.6 44.5,12.5 43.5,10 43.8|G
+Papua and New Guinea (war zone)|1943|1945|N Papua New Guinea|G
+Indonesia (end of Japanese occupation)|1945|1945|N Indonesia|G
+Transjordan|1920|1946|N Jordan|G
+Indian Rebellion territories|1857|1858|P 75 30.5,79.5 29.5,84.5 27,84 24.8,79 23.5,75.5 25.5|G
+Western Sahara (disputed)|1976|2024|N W. Sahara+P -17.1 21,-13 21.3,-13 23,-12 23.4,-12 26,-8.7 26,-8.7 27.7,-13.2 27.7|G
+Argentina (independence wars)|1814|1819|X Río de la Plata@1812|G
+United States territories|1848|1889|P -124.5 49,-104 49,-94 49,-94 36.5,-103 36.5,-106.5 31.8,-114.8 32.5,-117.2 32.5,-124.5 40|G
+Second Saudi state and rival emirates|1815|1925|P 38 30,46 30,50 26,51 23,46 20.5,41.5 21,38 26|G
+Asir (Ottoman, then Idrisid)|1873|1925|P 41 20.5,44 20.5,44 17,42.5 16.2|G
+Ottoman Yemen|1849|1918|P 42.7 16.5,44.5 16.5,45 13.6,43.2 12.7|G
+Egypt (Muhammad Ali's dynasty)|1805|1914|N Egypt|G
+Egypt (British protectorate)|1915|1922|N Egypt|G
+Libya (Ottoman, then Sanusi and Italian)|1840|1943|N Libya|G
+French West Africa (military territories)|1895|1910|N Mali,Niger,Burkina Faso,Mauritania,Benin,Guinea,Côte d'Ivoire|G
+French Equatorial Africa|1891|1910|N Gabon,Congo,Central African Rep.,Chad|G
+Congo Free State|1885|1908|N Dem. Rep. Congo|W
+British East and Central Africa|1890|1910|N Kenya,Uganda,Zambia,Malawi|G
+Rhodesia (British South Africa Company)|1890|1923|N Zimbabwe|G
+German East Africa|1885|1918|N Tanzania|G
+German South West Africa|1884|1915|N Namibia|G
+Portuguese Mozambique|1505|1975|P 40.5 -10.5,41 -15,37 -18.5,35.3 -21,35.5 -24,32.8 -26.8,32.8 -25.5,34.2 -22,34.2 -19,36 -17,39.5 -14.5,39.8 -10.7|H
+Portuguese Mozambique|1890|1975|N Mozambique|G
+Portuguese Angola|1885|1975|N Angola|G
+Italian Eritrea and Somaliland|1889|1941|N Eritrea,Somalia|G
+British Somaliland|1884|1960|N Somaliland|G
+Anglo-Egyptian Sudan|1899|1955|N Sudan,S. Sudan|G
+British North Borneo|1881|1963|P 115.5 5,117 7.3,119.5 5.3,118 4.1,115.6 4.3|G
+German New Guinea and Papua|1884|1919|N Papua New Guinea|G
+Australian Papua and New Guinea|1920|1975|N Papua New Guinea|G
+Australian colonies|1860|1900|N Australia|G
+Australia|1901|2024|N Australia|G
+New Zealand (British colony)|1840|1907|N New Zealand|G
+New Zealand|1908|2024|N New Zealand|G
+Russian America|1799|1867|P -169 66,-141 60.5,-130 55,-133 55,-141 59.5,-152 57,-160 54.5,-168 53,-166 62|G
+Greenland (Denmark)|1734|2024|N Greenland|W
+Japan (Allied occupation)|1946|1952|N Japan|G
+Korea (Allied occupation)|1945|1947|N North Korea,South Korea|G
+Cuba (US occupation)|1899|1910|N Cuba|G
+## Small island states and territories absent from Cliopatria
+Samoan chiefdoms|1800|1899|N Samoa,American Samoa|W
+German Samoa|1900|1914|N Samoa|G
+Samoa (New Zealand rule)|1915|1961|N Samoa|G
+Samoa|1962|2024|N Samoa|H
+American Samoa|1900|2024|N American Samoa|G
+Micronesia (Spanish, German, Japanese, then US rule)|1886|1985|N Micronesia,Marshall Is.,Palau,N. Mariana Is.|G
+Federated States of Micronesia|1986|2024|N Micronesia|G
+Marshall Islands (US trust territory)|1945|1985|N Marshall Is.|G
+Marshall Islands|1986|2024|N Marshall Is.|G
+Northern Mariana Islands (US)|1986|2024|N N. Mariana Is.|G
+Guam (Spain)|1668|1898|N Guam,N. Mariana Is.|G
+Guam (US)|1899|2024|N Guam|G
+Nauru (German, then Australian rule)|1888|1967|N Nauru|G
+Nauru|1968|2024|N Nauru|G
+Gilbert and Ellice Islands (UK)|1892|1978|N Kiribati|G
+Kiribati|1979|2024|N Kiribati|G
+Solomon Islands (UK)|1893|1977|N Solomon Is.|G
+Solomon Islands|1978|2024|N Solomon Is.|G
+Fiji (UK)|1874|1969|N Fiji|G
+Fiji|1970|2024|N Fiji|G
+New Hebrides|1887|1979|N Vanuatu|G
+Vanuatu|1980|2024|N Vanuatu|G
+New Caledonia (France)|1853|2024|N New Caledonia|G
+French Polynesia|1843|2024|N Fr. Polynesia|G
+Wallis and Futuna (France)|1887|2024|N Wallis and Futuna Is.|G
+Cook Islands and Niue|1888|2024|N Cook Is.,Niue|G
+Maldives|1966|2024|N Maldives|G
+Seychelles (France, then UK)|1756|1975|N Seychelles|G
+Seychelles|1976|2024|N Seychelles|G
+Mauritius (Dutch, French, then British)|1638|1967|N Mauritius|G
+Mauritius|1968|2024|N Mauritius|G
+Comoros (France)|1887|1974|N Comoros|G
+Comoros|1975|2024|N Comoros|G
+Cape Verde (Portugal)|1462|1974|N Cabo Verde|G
+Cape Verde|1975|2024|N Cabo Verde|G
+São Tomé and Príncipe (Portugal)|1485|1974|N São Tomé and Principe|G
+São Tomé and Príncipe|1975|2024|N São Tomé and Principe|G
+Saint Helena (UK)|1659|2024|N Saint Helena|G
+Falkland Islands (UK)|1833|2024|N Falkland Is.|G
+Saint Kitts and Nevis (UK)|1624|1982|N St. Kitts and Nevis|G
+Saint Kitts and Nevis|1983|2024|N St. Kitts and Nevis|G
+British Caribbean territories|1650|2024|N Cayman Is.,British Virgin Is.,Turks and Caicos Is.,Montserrat,Anguilla|G
+Bermuda (UK)|1612|2024|N Bermuda|G
+Saint Pierre and Miquelon (France)|1763|2024|N St. Pierre and Miquelon|G
+Saint-Barthélemy and Saint-Martin|1648|2024|N St-Barthélemy,St-Martin|G
+US Virgin Islands (Denmark)|1672|1916|N U.S. Virgin Is.|G
+US Virgin Islands|1917|2024|N U.S. Virgin Is.|G
+San Marino|1291|2024|N San Marino|W
+Liechtenstein|1815|2024|N Liechtenstein|G
+Monaco|1297|2024|N Monaco|G
+Vatican City|1929|2024|N Vatican|G
+Andorra|1278|2024|N Andorra|G
+Channel Islands|1204|2024|N Jersey,Guernsey|G
+Isle of Man|1404|2024|N Isle of Man|G
+Faroe Islands|800|2024|N Faeroe Is.|G
+Åland|1157|2024|N Åland|G
+Hong Kong (UK)|1841|1997|N Hong Kong|G
+Macau (Portugal)|1557|1999|N Macao|G
+Singapore (UK)|1819|1966|N Singapore|G
+Bahrain|1783|2024|N Bahrain|G
+Svalbard|1920|2024|P 10 81,34 81,28 76,15 76|G
+French Algeria|1895|1961|N Algeria|G
+Canada|1870|1931|N Canada|G
+Ethiopian Empire|1898|1935|N Ethiopia|G
+Indonesia|1946|2024|N Indonesia|G
+Papua New Guinea|1976|2024|N Papua New Guinea|G
+Oman (Muscat and the interior imamate)|1856|2024|N Oman|G
+Tanganyika (British mandate)|1919|1960|N Tanzania|G
+Tanzania|1961|2024|N Tanzania|G
+Mozambique|1976|2024|N Mozambique|G
+Iraq (British mandate)|1915|1931|N Iraq|G
+Saudi Arabia|1926|2024|N Saudi Arabia|G
+United States|1867|1958|N United States of America|G
+British Nigeria|1900|1959|N Nigeria|G
+German Kamerun|1884|1915|N Cameroon|G
+Ellice Islands (UK)|1892|1977|N Tuvalu|G
+Tuvalu|1978|2024|N Tuvalu|G
+## Shapes for highlighted powers that Cliopatria lacks, draws late or hides inside another state
+Carthage|-814|-651|C 10.3,36.8,50|W
+Samanids|819|885|C 66,39.9,220|W
+Florence|1115|1259|C 11.25,43.8,40|G
+Kilwa|957|1505|C 39.5,-8.96,45|W
+Hanseatic League|1241|1494|C 10.7,53.87,28+C 10,53.55,20+C 8.8,53.08,18+C 18.3,57.63,25+C 18.65,54.35,18+C 24.1,56.95,18+C 24.75,59.43,18+C 13.1,54.3,18+C 12.1,54.1,18+C 6.95,50.94,18+C 7.6,51.96,15+C 7.47,51.5,15+C 10.5,52.27,15+C 5.32,60.39,15+C 14.5,53.4,15+C 18.6,53.0,15|W
+Regency of Algiers|1516|1705|P -2 36,8.3 37.3,8 35,3 34.5,-2 34.8|W
+Maratha state (Shivaji and successors)|1674|1720|C 73.8,18,120|W
+East India Company ports|1612|1802|C 80.27,13.08,22+C 72.87,19,22+C 88.35,22.57,22+C 72.83,21.17,15|G
+Tikal|90|830|C -89.62,17.22,55|W
+Calakmul|520|695|C -89.81,18.1,75|W
+Ilkhanate|1256|1293|X Ilkhanate@1294|W
+Golden Horde|1242|1293|X Golden Horde@1294|W
+Yuan China|1271|1293|X Yuan Dynasty@1294|W
+Chagatai Khanate|1260|1293|X Chagatai Khanate@1294|W
+Great Khanate (Kublai)|1261|1270|X Yuan Dynasty@1294|W
+Dali and Southern Song remnant|1260|1279|X Southern Song@1278|G
+## Founding years and mislabelled stretches of highlighted powers
+Old Kingdom of Egypt|-2200|-2182|X Old Kingdom of Egypt@-2201|G
+Akkadian Empire|-2340|-2301|C 44.42,32.8,110|W
+Middle Kingdom of Egypt|-2040|-2001|X Middle Kingdom of Egypt@-2000|W
+Babylonia|-1894|-1801|C 44.42,32.54,45|W
+New Kingdom of Egypt|-1570|-1551|C 32.4,25.9,130|W
+New Kingdom of Egypt|-1550|-1501|X New Kingdom of Egypt@-1500|W
+Hittites|-1650|-1601|C 34.6,40,120|W
+Zhou Dynasty|-1100|-1046|P 106.6 33.95,109.4 34.05,109.4 35,108 35.4,106.6 35.1|W
+Zhou Dynasty|-1045|-1001|X Zhou Dynasty@-1000 + P 106.6 33.95,110.4 34.05,110.4 35.2,108 35.5,106.6 35.1|W
+Zhou Dynasty|-1000|-771|P 106.6 33.95,110.4 34.05,110.4 35.2,108 35.5,106.6 35.1|W
+Qin|-770|-678|C 106,34.55,95|W
+Qin|-677|-316|P 104.8 34.1,107 33.9,109.3 34.1,109.3 34.9,108 35.3,105.2 35.2|W
+Twenty-sixth Dynasty of Egypt|-655|-616|P 28.5 31.6,32.5 31.6,33 29.5,33.8 26,33.3 24,31.5 23.9,30.5 27,29 29|W
+Kingdom of Kush|-1070|-1001|C 31.8,18.6,170|W
+Kingdom of Kush|-1000|350|C 30.4,19.2,120|W
+Makuria|347|1414|C 30.4,19.2,120|W
+Neo-Babylonian Empire|-626|-616|P 43.5 33.4,45 33.4,48 31,47.5 30,45.5 30.6,43.8 32|W
+Seleucid Empire|-312|-309|C 44.42,32.54,170|W
+Parthian Empire|-247|-241|C 56.5,37.8,140|W
+Nabataeans|-168|-165|C 35.44,30.33,110|W
+Nabataeans|-25|-20|X Nabataeans@-19|W
+Palmyrene Empire|270|271|X Palmyrene Empire@269|W
+Gupta Empire|320|323|C 85.14,25.6,120|W
+Teotihuacan|-100|-51|C -98.84,19.69,35|W
+Hunnic Empire|370|377|X Hunnic Empire@378|W
+Göktürk Khaganate|552|554|C 92,47.5,380|W
+Uyghur Khaganate|745|749|X Uyghur Khaganate@750|W
+Türgesh|699|704|C 75.5,42.9,280|W
+Srivijaya|671|673|C 104.75,-2.99,70|W
+Emirate of Córdoba|756|756|C -4.78,37.89,150|W
+Kingdom of England|1042|1045|X Kingdom of England@1046|W
+Almoravid Dynasty|1050|1055|C -13,20.5,280|W
+Great Jin|1115|1125|C 126.99,45.54,260|W
+Almohad Caliphate|1121|1146|C -8.2,30.9,55|W
+Ayyubid Sultanate|1171|1176|X Fatimid Caliphate@1168|W
+Mamluk Dynasty|1206|1209|C 76.3,29.5,260|W
+Teutonic Order|1230|1235|C 18.6,52.95,35|W
+Teutonic Order|1276|1313|C 19.3,54.1,45|W
+Mali Empire|1235|1235|C -8.4,11.4,160|W
+Vijayanagara Empire|1336|1343|C 76.46,15.33,75|W
+Ming Dynasty|1368|1374|X Ming Dynasty@1375|W
+Timurid Empire|1370|1374|C 66.97,39.65,260|W
+Ottoman Empire|1299|1304|C 30,40,35|W
+Republic of Genoa|1528|1563|P 7.5 43.75,8.2 43.9,8.9 44.3,9.9 44.0,10 44.3,9.3 44.7,8.3 44.5,7.6 44.1|W
+Habsburg Monarchy|1529|1555|X Habsburg Monarchy@1556 & P 9 45,17.2 45,17.2 49,19 49,19 52.5,9 52.5|W
+Kingdom of Sweden|1523|1525|X Kingdom of Sweden@1526|W
+Kingdom of Prussia|1807|1808|X Confederation of the Rhine@1809|W
+Kingdom of Prussia|1815|1865|X Confederation of the Rhine@1809 + P 15.8 53,15.7 51.7,18 51.2,18.6 52,18.3 53 + P 10.9 53,12.3 52.8,13.4 51.7,13 51.3,12.1 51,11.2 50.9,10.2 51.2,9.95 51.5,10.6 51.9,11 52.2 + P 5.95 51.9,6 50.7,6.1 50,6.5 49.4,7.4 49.4,7.6 50,8 50.7,8.5 51,9.4 51.6,9.4 52.4,8.8 52.3,7.9 52.5,7 52.2|W
+Kingdom of Prussia|1866|1870|X North German Confederation@1868 ~ P 11.4 50.2,14.9 50.2,15.1 51.3,13 51.5,12.2 51,11.4 50.9 ~ P 10.6 53.3,14.3 53.3,13.3 54.6,10.9 54|W
+Austrian Empire|1805|1805|X Austrian Empire@1806|W
+Austrian Empire|1809|1810|X Austrian Empire@1811|W
+First French Empire|1814|1814|N France|W
+French Third Republic|1871|1872|X French Third Republic@1873|W
+Germany (Allied occupation)|1945|1948|N Germany|W
+Austria (Allied occupation)|1945|1949|N Austria|W
+Empire of Kanem|1072|1385|P 13.5 15.5,17.5 15.5,18 12.8,14 12.5,13 13.5|W
+Zagwe Dynasty|1137|1270|P 37.5 10.8,40 10.8,40 15,37.5 15|W
+Principality of Kiev|882|899|C 30.52,50.45,130|G
+## Interior gaps found by the second full scan (same place had a state before and after)
+Principality of Smolensk|1241|1293|X Principality of Smolensk@1294|W
+Kingdom of Galicia-Volhynia|1241|1293|X Kingdom of Galicia-Volhynia@1294|W
+Principality of Pinsk|1241|1293|X Principality of Pinsk@1294|W
+Principality of Turov|1241|1293|X Principality of Turov@1294|W
+Principality of Beloozero|1241|1293|X Principality of Beloozero@1294|W
+Novgorod Republic|1241|1313|X Novgorod Republic@1314|W
+Khanate of Sibir|1582|1598|X Khanate of Sibir@1580|W
+Western Göktürks|640|657|X Western Göktürks@640|W
+Western Turks (Ten Arrows, under Tang)|658|698|P 62 43,70 47,82 47.5,83 44,76 41.5,68 42|W
+Türgesh|699|766|P 62 43,70 47,82 47.5,83 44,76 41.5,68 42|W
+Kimek and Kipchak tribes|658|749|P 62 48,75 47.5,85 48.5,84 54,70 55,60 52|W
+Oghuz Yabgu state|750|1055|P 52 44,62 43.5,68 44.5,66 48,54 49|W
+Yenisei Kyrgyz|763|849|X Yenisei Kyrgyz@760|W
+Onogur, Kutrigur and Utigur Bulgars|469|560|P 28 46,33 46.3,38 47,40 45.2,47 45,47 48,40 50,30 49|W
+Kingdom of the Gepids|454|509|P 20 45.2,22 44.7,26 45.5,26 47.5,22 48.2,20 47.5|W
+Maurya Empire|-225|-185|P 72 23,72 29,78 30.5,85 27.5,89 26,89 22,82 22,76 21.5|W
+Shunga Empire|-184|-171|P 74 23,77 29,80 28.5,85 27,88 25.5,87 22.5,80 22|W
+Achaemenid Empire|-404|-331|X Achaemenid Empire@-410 & P 56 25,62 25,62 30,56 30|W
+Nagas of Padmavati|210|345|C 78.5,26,180|W
+Emirate of Asir|1801|1872|P 41 20,44 20.3,44 17.2,42.4 16.6|W
+Xianbei|91|105|X Xianbei@106|W
+Barghawata Confederacy|744|1058|C -8,33,120|W
+Emirate of Nekor|710|1019|C -3.8,35,45|W
+Maghrawa of Fez|987|1070|P -7 34.8,-2.5 34.8,-3 32.5,-7 31.5|W
+Banu Ifran of Tlemcen|757|790|C -1,34.6,180|W
+Fezzan (Karamanli, then Awlad Suleiman)|1813|1842|C 14.5,26.5,320|W
+Toucouleur Empire|1862|1892|P -11.5 15,-6 16,-2 16.5,-3 13.2,-8 12.5,-11.5 13|W
+Chen Dynasty|561|588|P 106 21.8,110 21.8,110 26,107 26|W
+Qing Dynasty|1864|1876|X Qing Dynasty@1863|W
+Jurchens (Ming Nurgan commission)|1375|1639|P 124 42,131 42.5,135.5 48,131 48.5,126 50,122 46|W
+Nogai Horde|1502|1551|P 40 46.3,46 45.5,48 49,44 50.3,39 49|W

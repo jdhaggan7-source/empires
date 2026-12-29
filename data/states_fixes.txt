@@ -1,0 +1,196 @@
+# Drawn ABOVE Cliopatria: years or places where the city-by-city reading showed the wrong ruler or none.
+# name|from|to|shape|source (same format as states_added.txt)
+## Europe
+Kingdom of Odoacer (Italy)|476|492|X Ostrogothic Kingdom@500|W
+Ostrogothic Kingdom|493|499|X Ostrogothic Kingdom@500|W
+Kingdom of the Franks|661|673|X Kingdom of the Franks@660 ~ P -2 42,4.5 42,4.5 45.5,2 47,-2 47|W
+Kingdom of Sicily|1279|1281|X Kingdom of Sicily@1278|W
+Crown of Aragon|1282|1284|N Italy & P 12 36.5,15.7 36.5,15.7 38.4,12 38.4|W
+Kingdom of Naples|1282|1284|X Kingdom of Naples@1285|W
+Kingdom of Italy|1944|1944|P 11 41.2,13 42.3,14.6 42.6,19 41,18.5 39.5,16 37.5,15.5 36,12 36.5,12 38.5,8 38.5,8 41.3|W
+Kingdom of Scotland|1603|1651|X Kingdom of Scotland@1600|W
+Kingdom of Scotland|1661|1706|X Kingdom of Scotland@1600|W
+County of Barcelona|1028|1039|X County of Barcelona@1040|W
+Nazi Germany|1933|1935|X Weimar Republic@1934|W
+Federal Republic of Germany|1949|1949|X Federal Republic of Germany@1950|W
+Free City of Hamburg|1806|1810|C 10,53.55,18|W
+First French Empire|1811|1813|C 10,53.55,45|W
+Austrian Empire|1866|1867|X Austria-Hungary@1868|W
+Czechoslovakia|1945|1946|N Czechia,Slovakia|W
+Czechoslovakia|1969|1992|N Czechia,Slovakia|W
+Hungary|1945|1946|N Hungary|W
+Polish People's Republic|1945|1952|N Poland|W
+Kingdom of Romania|1945|1946|N Romania|W
+Kingdom of Bulgaria|1945|1945|N Bulgaria|W
+People's Republic of Bulgaria|1946|1946|N Bulgaria|W
+Duchy of Warsaw|1807|1808|X Duchy of Warsaw@1809 ~ P 19.5 49,24.5 49,24.5 51.5,21.5 51.6,19.5 50.2|W
+Kingdom of Denmark|1042|1055|X Kingdom of Denmark@1056|W
+Old Kingdom of Norway|1046|1055|X Old Kingdom of Norway@1056|W
+Denmark-Norway|1523|1525|X Denmark-Norway@1526|W
+Cossack Hetmanate|1649|1667|P 27.5 50.6,28.5 48.4,30.5 48.3,33.5 48.6,34.6 49.7,34.6 51,33.3 52.2,31.4 52.3,30.5 51.2|W
+Cossack Hetmanate|1668|1764|P 30.35 50.25,31.2 49.4,33.4 48.9,34.6 49.8,34.6 51,33.3 52.2,31.4 52.3,30.6 51.2|W
+Principality of Vladimir-Suzdal|1241|1293|X Principality of Vladimir-Suzdal@1294|W
+Novgorod Republic|1241|1284|X Novgorod Republic@1285|W
+Cumania (Kipchak steppe)|1060|1240|P 26.8 44.4,28 46.2,30.5 47.4,34 48.3,38 49.6,46 50.8,52 50.5,51 47.5,47 45.2,41 45.8,38 47,35 45.3,33 45.2,30 45.4|W
+Bosporan Kingdom|-480|341|C 36.6,45.3,115|W
+Macedon|-674|-551|C 22.3,40.6,75|W
+Byzantine Empire|1261|1278|P 22.5 40.2,24.5 40.4,26.5 40.6,28 40.9,29 39.2,31.5 39.5,31.6 41.2,29.2 41.3,28 42.2,25.5 41.8,23 41.4|W
+Constantinople (Allied occupation)|1919|1923|C 28.95,41.1,45|W
+Golden Horde (Nogai)|1261|1299|P 22.8 44,25.5 43.7,28.8 44.2,29.8 45.4,28.2 47.5,25 45.6|W
+Principality of Wallachia|1300|1313|P 22.8 44,25.5 43.7,28 44.2,27.5 45.4,25 45.4,22.9 45.2|W
+Kingdom of Hanover (Electorate until 1814)|1803|1803|X Kingdom of Hanover@1804|W
+## Africa
+Carthage|-814|-651|C 10.3,36.8,50|W
+Kingdom of Kush|-727|-656|P 28.5 31.6,32.5 31.6,33 29.5,33.8 26,33.3 21.8,31 21.8,30.5 27,29 29|W
+New Kingdom of Egypt|-1500|-1070|P 31.8 25.5,33.8 25.5,34.5 22,33.8 19.5,32.6 18.2,30.2 18.4,29.8 19.8,31 22|W
+Ottoman Empire|1517|1518|X Ottoman Empire@1519|W
+Ethiopian Empire|1880|1889|X Ethiopian Empire@1890|W
+Ethiopia|1941|1951|N Ethiopia|W
+Harar|1579|1646|C 42.12,9.31,60|W
+Kingdom of Kongo|1440|1669|X Kingdom of Kongo@1500|W
+Bamana Empire|1713|1851|C -7,13,190|W
+Kangaba (Mali's heirs)|1612|1712|C -8.3,12.2,110|W
+Bamana Empire|1822|1861|C -6.3,13.4,130|W
+Lagos (Eko)|1600|1860|C 3.4,6.5,28|W
+Portuguese Empire (under Spain's king)|1582|1639|X Portuguese Empire@1640|W
+## Western and Central Asia
+Kingdom of Urartu|-860|-591|P 41.5 38,43 37.4,45.2 37.3,46 38.5,45.5 40.6,43.5 40.8,41.2 40|W
+Yamhad|-1810|-1525|P 36 37,39 37,39 35.5,36 35.5|W
+Babylonia|-1000|-901|X Babylonia@-1001|W
+Babylonia|-900|-692|X Babylonia@-901 & P 43 33.6,46.5 33.6,48.5 31.5,48.2 29.8,46 30,43 31.5|W
+Assyria|-1000|-913|C 43.2,36,120|W
+Judea|-164|-145|C 35.15,31.8,45|W
+Mamluk Sultanate|1261|1271|X Mamluk Sultanate@1272|W
+Ayyubid Sultanate|1188|1228|C 35.27,31.78,28|W
+Ayyubid Sultanate|1244|1250|C 35.27,31.78,28|W
+Mamluk Sultanate|1251|1271|C 35.27,31.78,28|W
+Caucasian Albania|287|386|X Caucasian Albania@390|W
+Sultanate of Lahej|1728|1838|C 44.95,13.05,50|W
+Pahlavi Dynasty|1942|1946|N Iran|W
+Injuids and Muzaffarids|1335|1392|P 50 33,53.5 32.7,58.5 31.5,59 28.5,57 27.2,52.5 27.6,50.4 29.9|W
+Maurya Empire|-303|-200|P 64.5 33.2,69 35.2,71.5 35.2,71.5 32,68 29.5,64.5 30.3|W
+Greco-Bactrian Kingdom|-190|-127|P 64.5 33.2,69 35.2,71.5 35.2,71.5 32,68 29.5,64.5 30.3|W
+Arghuns of Kandahar|1479|1522|C 65.7,31.6,170|W
+Mughal Empire (Kamran's Kabul)|1530|1546|P 64.8 32.5,68 35.2,70.8 35,71 33,67 30.8,65 30.9|W
+Democratic Republic of Afghanistan|1978|1991|N Afghanistan|W
+Afghanistan|2002|2020|N Afghanistan|W
+Afghanistan (Taliban)|2021|2024|N Afghanistan|W
+Western Göktürks|592|625|X Karkota Dynasty@600|G
+Khwarazm|-326|-181|C 60.5,42,150|W
+Sogdian city-states|666|704|C 69.3,41.3,90|W
+Xinjiang (Sheng Shicai, Soviet-aligned)|1934|1943|P 73.5 39.5,75 36.5,79 34.5,90 36,96 39,96 43,91 46,87.5 49.2,80 45,80 42|W
+Turpan Khanate|1487|1680|P 86 42.3,91.5 41.5,95 42.5,93.5 44,88 43.9|W
+Kingdom of Iraq|1941|1946|N Iraq|W
+## South Asia
+Gurjara-Pratihara Dynasty|836|1018|P 76.8 29.2,79 30,81.5 27.8,84 25.8,82 24.4,78 25|W
+Tomaras of Delhi|736|1151|C 77,28.7,95|W
+Chauhan Dynasty|1152|1191|C 76.7,28.6,120|W
+Pushyabhutis of Thanesar|500|611|C 76.8,29.9,115|W
+Tughlaq Dynasty|1352|1392|P 69 21,74 20.8,79.5 23,84.5 25,84.5 27.5,78 29.5,74.5 26,70 24.5|W
+Lodi Dynasty|1482|1525|P 79 28.5,85 27,85.5 25,82 24.5,78.5 26|W
+Mughal Empire|1556|1578|P 70 31.5,75 32.5,84.5 27,84.5 25,78 25.5,74 28.5,70.5 28.8|W
+Sayyid Dynasty and the Khokhars|1414|1450|C 73.2,31,200|W
+Multan (Arab governors)|714|854|C 71.5,30.2,130|W
+Paramara Dynasty|1294|1304|C 75.5,22.8,130|W
+Somavamshis of Kosala and Odisha|882|1055|C 84.8,20.6,150|W
+Bhoi and Mukunda Deva (Odisha)|1542|1571|C 85.6,20.3,120|W
+Nawabs of Bengal|1744|1751|C 85.7,20.6,140|W
+Malabar kingdoms (Calicut, Cochin, Kannur, Venad)|1344|1765|P 75 12.5,76.2 11.7,77.2 8.2,76.3 8.6,75.4 11|W
+Kingdom of Mysore|1766|1791|C 75.9,11.6,85|W
+Kingdom of Kotte|1469|1596|P 79.6 8.2,80.3 7.6,80.5 6.6,80.6 5.8,79.7 6|W
+Portuguese Ceylon|1597|1657|P 79.6 9,80.1 8,80.3 7.2,80.4 6.7,80.6 5.8,79.6 6|W
+Dutch Ceylon|1658|1795|P 79.6 9.9,80.4 9.9,80.1 8.3,80.3 7.2,80.4 6.7,81.4 6.2,80.6 5.7,79.6 6|W
+Ceylon (British)|1796|1814|P 79.6 9.9,80.4 9.9,80.1 8.3,80.3 7.2,80.4 6.7,81.4 6.2,80.6 5.7,79.6 6|W
+Kamarupa Kingdom|1139|1256|C 91.7,26.2,120|W
+Koch Kingdom|1515|1660|C 90.4,26.3,120|W
+Ahom Kingdom|1616|1821|P 91.4 26,92.5 26.8,96 28,95.8 26.8,93 25.9|W
+Nepal (Licchavi and Thakuri kings)|751|1200|C 85.3,27.7,65|W
+People's Republic of China|1951|1952|X Tibet@1950|W
+## East and Southeast Asia
+Shang Dynasty|-1500|-1046|P 111.5 34.3,113 33.2,115.6 33.6,116.6 34.8,114.5 35.6,111.5 35.1|W
+Eastern Zhou (royal domain)|-450|-256|C 112.45,34.65,35|W
+Yan|-404|-223|P 115.4 38.8,117 38.7,119.8 39.8,119.6 40.8,117 40.8,115.4 40.3|W
+Chu|-400|-223|C 112.6,28.6,200|W
+Dai (Tuoba)|310|376|C 112.4,40.2,200|W
+Xi dynasty (Zhang Xianzhong)|1644|1647|C 104.2,30.7,230|W
+Yuan loyalists in Yunnan|1368|1381|C 102,25,230|W
+Ming Dynasty|1382|1384|C 102,25,230|W
+Ming Dynasty|1375|1401|C 103.5,36.3,200|W
+Balhae|698|740|C 126.5,43,280|W
+Goryeo|1259|1362|X Goryeo@1250|W
+Joseon|1595|1597|X Joseon@1590 ~ P 126 34,129.8 34,129.8 35.8,126 35.3|W
+Joseon|1598|1599|X Joseon@1590|W
+Joseon|1636|1639|X Joseon@1630|W
+Ryukyu Kingdom|1521|1571|X Ryukyu Kingdom@1500|W
+Ryukyu Kingdom|1600|1878|X Ryukyu Kingdom@1500|W
+Maynila|1500|1570|C 121,14.6,35|W
+Japan (Allied occupation)|1945|1951|N Japan|W
+Korea (Allied occupation)|1945|1947|N North Korea,South Korea|W
+Lamuri|1200|1515|C 95.5,5.4,55|W
+Republic of Vietnam|1955|1974|X Republic of Vietnam@1973|W
+Democratic Republic of Vietnam|1954|1955|X Democratic Republic of Vietnam@1956|W
+Kuomintang (Canton government)|1923|1926|C 113.2,23.3,170|W
+Dungan Revolt (contested Qing land)|1864|1876|P 106.5 34.3,109.5 34.2,109.8 36.2,106.5 38.8,103 38.5,99.5 39.7,97 41,94 40,97 38,101 36.5,104 35|W
+Qing Dynasty|1864|1876|X Qing Dynasty@1863 ~ P 73 35,80 33.8,90 36,97 38,101 36.5,104 34.8,106.5 34.2,109.5 34.2,109.8 36.2,106.5 38.8,103 38.5,97 41.5,95 45,87.5 49.5,79 46|W
+## Americas
+Teotihuacan|1|550|C -98.95,19.6,55|W
+Kaqchikel and Kʼicheʼ kingdoms|1200|1524|C -90.9,14.8,70|W
+Ychsma and Chancay|1000|1470|C -76.8,-11.8,75|W
+Aymara kingdoms|1478|1496|C -68.5,-16.8,160|W
+Spanish Empire|1595|1768|C -57.6,-25.3,45|W
+Santo Domingo (French)|1795|1808|N Dominican Rep.|W
+Saint-Domingue (French)|1792|1803|N Haiti|W
+Empire of Haiti|1804|1806|N Haiti|W
+Haiti (US occupation)|1915|1934|N Haiti|W
+Dominican Republic (US occupation)|1916|1924|N Dominican Rep.|W
+Venezuela|1830|1833|X Venezuela@1834|W
+Republic of Ecuador|1830|1833|X Republic of Ecuador@1834|W
+Republic of New Granada|1831|1833|X Republic of New Granada@1834|W
+Pueblos (after the revolt of 1680)|1680|1695|C -106.3,35.7,140|W
+Spanish Empire|1580|1771|P -66 -24,-64.2 -24.2,-62.3 -31,-59.8 -31.5,-57.6 -34.6,-58.5 -35.6,-61 -34.5,-65.5 -33.2,-69.5 -33.4,-68.8 -31.3,-67 -28|W
+Dominion of Canada|1867|1869|P -83 42,-79 42.8,-74.6 45,-71.3 45.1,-67.5 45.5,-64 43.2,-59.8 46,-64.5 48.9,-65 50,-72 49,-80 47.5,-85 48,-89 48.3,-84 46.4|W
+Dominion of Canada|1870|1931|N Canada ~ P -67.8 54.9,-63.5 60.5,-52 53,-52 46.5,-59.6 47.2,-59 51,-64 51.9|W
+Commonwealth of Australia|1901|1904|N Australia|W
+New Zealand (British)|1840|1906|N New Zealand|W
+New Zealand|1907|1947|N New Zealand|W
+Grand Principality of Moscow|1263|1293|X Grand Principality of Moscow@1294|W
+Dungan Revolt (contested Qing land)|1864|1876|P 80 43,84 43.5,90 42.3,95 42.5,94 44,86 45,81 44.8|W
+Tio (Anziku)|1500|1884|P 14 -1.5,16.3 -1.5,16.3 -4.9,14.8 -4.7,14 -3.8|W
+Qing Dynasty|1856|1856|X Qing Dynasty@1855|W
+## Founding years and gaps of the powers added to the highlighted list
+Jin|-1042|-751|C 111.4,35.6,75|W
+Chu|-1030|-751|C 111.6,31.2,95|W
+Magadha - Haryanka Dynasty|-544|-501|C 85.3,25.2,120|W
+Scythia|-223|-201|C 34,46.5,200|W
+Cao Wei|220|223|X Cao Wei@224|W
+Northern Wei|386|386|X Northern Wei@387|W
+Vandal Kingdom|435|438|C 7.2,36.4,150|W
+Harsha's Empire|606|611|X Harsha's Empire@612|W
+Buyid Dynasty|934|935|C 52.5,30,200|W
+Khwarezmid Dynasty|1077|1093|C 60,42.2,200|W
+Sultanate of Bengal|1534|1576|X Sultanate of Bengal@1500|W
+Saadi Sultanate|1510|1555|P -9.8 31.5,-8.5 31.8,-6 30.6,-6 29.3,-10 29.3|W
+Ethiopian Empire|1270|1271|X Ethiopian Empire@1272|W
+Đại Việt|968|969|X Đại Việt@970|W
+Babylonia|-1531|-1501|P 43 33.8,45.5 33.8,48 31,47.5 30,45 31,43 32.6|W
+Assyria|-1363|-1301|P 42 36.8,43.8 36.9,44.3 35.6,43.3 34.9,42 35.6|W
+Elam|-1210|-1100|P 47.2 33,49.5 32.6,51.5 31.5,53.5 30.2,53 29,50.8 29.5,48.8 30.6,47.4 31.8|W
+Northern Wei|386|534|C 113.3,39.9,140|W
+Harsha's Empire|647|647|X Harsha's Empire@640|W
+Macedonian Empire|-332|-332|X Ptolemaic Kingdom@-330 & P 26 42,44 42,44 29.5,32.6 29.5,31 32.5,26 34|W
+Macedonian Empire|-331|-331|X Ptolemaic Kingdom@-330+X Achaemenid Empire@-330 & P 36 38,45 38,46.8 34.6,49.8 32.9,49.8 29.5,36 29.5|W
+Macedonian Empire|-330|-330|X Ptolemaic Kingdom@-330+X Achaemenid Empire@-330 & P 36 40,56 40,63.2 37.2,63.2 25,36 25|W
+Macedonian Empire|-329|-327|X Ptolemaic Kingdom@-330+X Achaemenid Empire@-330|W
+Macedonian Empire|-323|-319|X Laomedon@-322+X Perdiccas@-322|W
+Buyid Dynasty|1056|1062|P 50 30.5,51 31.8,54 31.8,55.5 29,54.5 26.8,51.5 27.5|W
+Inca Empire|1471|1479|X Inca Empire@1490 ~ P -83 2,-76 2,-76 -1.6,-83 -1.6|W
+Inca Empire|1480|1492|X Inca Empire@1500 ~ P -83 3,-74 3,-74 -1.6,-83 -1.6|W
+Inca Empire|1493|1496|X Inca Empire@1500|W
+Bornu Empire|1386|1486|P 11 13.9,13.3 13.9,14 13,14 11.6,11.5 11.4,10.6 12.6|W
+Oyo|1609|1679|C 4.1,8.6,75|W
+Oyo Empire|1680|1729|P 2.6 9,3.4 9.4,4.6 9.4,5.1 8.7,4.9 8,4.3 7.6,4 7.1,3.2 7,2.9 6.4,2.6 6.4|W
+Oyo Empire|1730|1790|X Oyo Empire@1780+P 2.6 9,3.4 9.4,4.6 9.4,5.1 8.7,4.9 8,4.3 7.6,4 7.1,3.2 7,2.9 6.4,2.6 6.4|W
+Khalji Dynasty|1305|1313|X Khalji Dynasty@1316|W
+Khalji Dynasty|1314|1319|X Khalji Dynasty@1316+X Yadava Dynasty@1316|W
+Tughlaq Dynasty|1320|1325|X Khalji Dynasty@1316+X Yadava Dynasty@1316|W
+Chola Empire|1260|1279|X Chola Empire@1255|G

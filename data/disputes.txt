@@ -1,0 +1,24 @@
+# number|start or end|other date|note shown on the map. One line per other date. Used by merge.py
+9|end|-1595|Babylon lived on after Hammurabi's gains were lost, so the end depends on the source.
+17|start|-780|Kush's start is put anywhere from 1070 to about 780 BCE.
+19|end|-500|Older accounts end Saba's great days about 500 BCE. A UNESCO evaluation has it leading South Arabia until the 3rd century CE. Himyar held its land from about 19 BCE to 153 CE.
+40|start|270|Palmyra broke openly with Rome only in 270.
+48|start|330|Some lists start the Rouran about 330.
+54|start|450|Wari's start is put anywhere from 450 to 600, and some scholars doubt that it was an empire.
+54|start|600|
+60|start|400|Ghana's start is put anywhere from about 400 to 830.
+60|start|830|
+84|start|1100|The start in 950 rests on tradition.
+84|end|1500|Tonga's widest reach ended about 1500. Archaeologists date its decline to the mid-1800s.
+91|start|1225|Some lists start the Golden Horde in 1225, when Jochi's lands were set apart.
+119|end|1700|A Cambridge history has the golden age of Algiers lasting to the late 1600s.
+142|start|-1595|The Kassite start shifts between about 1595 and 1475 BCE with the chronology used.
+142|start|-1475|
+148|start|-445|Scholars differ by up to a century on Magadha's early kings.
+160|start|1100|Other sources have Chimor flourishing only from the 12th century.
+161|start|772|Kanem's start is put anywhere from 700 to the late 700s.
+161|end|1893|Bornu lasted to the late 1800s, long after its great days.
+60|end|1070|Some accounts end Ghana about 1070, after Almoravid attacks. Newer ones have it lasting to about 1180.
+57|start|790|The border data has Khazaria large from about 650, Taagepera only from about 790.
+72|end|1055|The border data has Kievan Rus' breaking up from 1055.
+99|end|1458|The border data keeps Majapahit large until 1458, long after its great days.

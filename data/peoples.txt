@@ -1,0 +1,156 @@
+# region|polygon lon lat,...|start label ; start label ; ...   (first match wins; anything left goes to the nearest region)
+Falklands and South Georgia|-62 -50.5,-57 -50.5,-25 -53,-25 -60,-45 -62,-62 -53|-3400 Uninhabited
+Azores, Madeira and Cape Verde|-32 40.5,-24 40.5,-16 33.5,-16.2 32,-22 14,-26 14|-3400 Uninhabited
+Canary Islands|-18.5 29.6,-13.3 29.6,-13.3 27.5,-18.5 27.5|-3400 Uninhabited;-500 Guanches
+South Atlantic islands|-15 -7,-5 -7,-5 -41,-15 -41|-3400 Uninhabited
+Bermuda|-65.5 33,-64 33,-64 31.5,-65.5 31.5|-3400 Uninhabited
+Arctic Canada|-141 69.5,-128 69.5,-115 67,-95 62,-94 58.5,-78 58.5,-70 58,-60 54,-55 60,-60 84,-141 84|-3400 Paleo-Inuit (Arctic Small Tool) peoples;-500 Dorset culture;1200 Thule Inuit;1600 Inuit
+Labrador and Newfoundland|-65 60,-55 60,-52 46,-60 46.5,-68 50,-68 56|-3400 Maritime Archaic peoples;-1200 Ancestral Innu and Beothuk;1000 Innu and Beothuk;1830 Innu
+Alaska coast|-168.5 72,-141 72,-141 69,-150 67,-153 62,-151 58,-165 50,-180 50,-180 60,-172 64.5,-168.5 65.5|-3400 Ocean Bay and Arctic Small Tool peoples;-1000 Norton peoples and early Unangax̂;900 Thule, Yupik and Unangax̂;1600 Iñupiat, Yupik and Unangax̂
+Alaska interior and Yukon|-153 69,-130 69,-124 60,-137 60,-153 60|-3400 Northern Archaic peoples;500 Dene (Athabaskan) peoples
+Northwest Coast|-140 61,-129 58,-121 50,-121 45,-122.5 42,-126 42,-136 53,-142 59|-3400 Northwest Coast fishing peoples;500 Tlingit, Haida, Salish and Chinookan peoples
+Subarctic Canada west|-130 70,-94 62,-94 58,-101 55,-120 55,-130 58|-3400 Northern Archaic peoples;500 Dene peoples
+Plateau and Great Basin|-121 55,-114 55,-110 45,-109 37,-114 36,-119 36,-121 42|-3400 Desert Archaic peoples;1 Fremont and Plateau peoples;1300 Shoshone, Paiute, Ute and Salish peoples
+California|-125 42,-119.5 42,-119 36,-114.3 35,-114.5 32.5,-118 32|-3400 California Archaic peoples;500 Chumash, Yokuts, Pomo and neighbors
+Southwest|-114.5 37,-103 37.5,-103 30,-107 28,-115 31|-3400 Southwestern Archaic peoples;-1200 Early maize farmers (Basketmaker);500 Ancestral Pueblo, Mogollon and Hohokam;1450 Pueblo, Oʼodham, Navajo and Apache
+Great Plains|-114 55,-101 55,-96 49,-95.5 36,-98 29,-103 30,-103 37,-109 37,-110 45|-3400 Plains Archaic bison hunters;1 Plains Woodland peoples;1000 Plains Village farmers and bison hunters;1600 Lakota, Blackfoot, Cheyenne, Pawnee and neighbors
+Boreal shield (Cree and Anishinaabe)|-101 58.5,-78 58.5,-65 58,-68 48,-79 46,-84 46.5,-96 48.5,-101 52|-3400 Shield Archaic peoples;-200 Laurel and Point Peninsula peoples;900 Ancestral Cree and Anishinaabe;1500 Cree, Innu and Anishinaabe
+Northeast|-84 46.5,-79 46.5,-60 50,-59 44,-75 38.5,-80 39.5,-84 42|-3400 Laurentian Archaic peoples;-1000 Early and Middle Woodland peoples;1000 Iroquoian and Algonquian peoples
+Midwest and Ohio Valley|-96 49,-84 46.5,-84 42,-80 39.5,-80 37,-89 36.5,-95.5 36.5|-3400 Archaic peoples;-1000 Adena and early Woodland peoples;-200 Hopewell exchange network;500 Late Woodland peoples;1000 Mississippian, Oneota and Fort Ancient peoples;1650 Shawnee, Miami, Illinois, Dakota and neighbors
+Southeast|-95.5 36.5,-75 38.5,-75 34,-79 24,-83 24,-90 28.5,-97.5 27,-98 30|-3400 Southeastern Archaic mound builders;-1000 Woodland peoples;800 Mississippian chiefdoms;1600 Creek, Choctaw, Cherokee, Caddo and neighbors
+Northern Mexico|-118 33,-107 31,-97 28,-97 22.5,-104 22.5,-106 23,-111 22|-3400 Desert Archaic peoples;600 Aridoamerican peoples and Paquimé trade world;1450 Chichimec, Tepehuán, Yaqui and Rarámuri
+West Mexico|-106.5 23,-101.5 22.5,-101 17,-106 18.5|-3400 Archaic foragers and early farmers;-1500 Shaft tomb cultures;900 Aztatlán and Tarascan peoples
+Central Mexico|-101.5 22.5,-97 22.5,-95.5 18.7,-97 18.2,-101 17.2|-3400 Early maize farmers;-1200 Tlatilco, Cuicuilco and Cholula;900 Nahua, Otomi and Totonac peoples
+Oaxaca and Guerrero|-101.5 18.4,-97 18.3,-94.2 17.3,-94.2 15.8,-101 16.5|-3400 Early maize farmers;-1500 Early Zapotec and Mixtec villages;500 Mixtec, Zapotec and Tlapanec peoples
+Gulf lowlands and Isthmus|-97 20,-95 19,-92 18.8,-92 17,-95 17|-3400 Archaic coastal peoples;-1600 Olmec and Mixe-Zoque peoples;250 Mixe, Zoque and Popoluca peoples
+Maya region|-93.5 22,-86.5 22,-87.5 15.2,-90 14,-93 15|-3400 Archaic foragers and farmers;-2000 Early Maya villages;-1000 Maya peoples
+Central America|-92.5 15,-87.5 16.2,-83 16,-82.5 9,-86 9,-90 13|-3400 Archaic foragers and farmers;-500 Lenca, Chorotega and Chibchan peoples;1200 Lenca, Pipil, Nicarao and Chibchan chiefdoms
+Panama and Costa Rica|-86 11,-83 11,-77 9,-77 7,-83 7|-3400 Early farmers and potters (Monagrillo);-300 Chiriquí, Diquís and Coclé chiefdoms;1530 Guaymí, Bribri and Guna
+Caribbean|-85.5 28,-73 28,-60 19,-58.5 10.7,-62 9.9,-67.5 12,-80 17,-85.5 21|-3400 Archaic Caribbean foragers;-500 Saladoid farmers and Archaic foragers;600 Ostionoid peoples;1000 Taíno and Kalinago
+Northern Andes (Colombia)|-79.5 9,-76 12,-71 12.7,-72 7,-74 2,-77 0.5,-79.5 1.5|-3400 Early farmers and potters;-800 Calima, San Agustín and Zenú cultures;800 Muisca, Tairona, Quimbaya and Cauca chiefdoms;1550 Páez, Kogi and Wayuu
+Ecuador|-81.5 1.5,-77.5 1,-77.5 -4,-81.5 -4|-3400 Valdivia culture;-1800 Machalilla and Chorrera;-300 La Tolita, Bahía and Jama-Coaque;800 Manteño, Cañari and Quitu-Cara
+Northern Peru|-81.7 -4,-77.5 -4,-76 -10.5,-78.5 -10.5|-3400 Early coastal farmers;-1500 Cupisnique and Kotosh;-200 Salinar, Gallinazo and Recuay;800 Cajamarca and Lambayeque peoples
+Southern Peru|-78.5 -10.5,-75.5 -10.5,-69.5 -13.5,-69.5 -17.7,-72 -18|-3400 Coastal fishers and highland herders;-1400 Marcavalle, Chanapata and coastal farmers;1000 Quechua, Chanka and coastal señoríos
+Altiplano|-70 -13.7,-67 -15,-65 -18,-65.5 -23,-69.5 -22,-70.5 -17.5|-3400 Andean hunters and herders;-1400 Chiripa and Wankarani cultures;-200 Pukara and early Tiwanaku;1000 Aymara and Uru peoples
+Atacama and northern Chile|-72 -17.5,-69 -17.5,-67 -23,-68.5 -30,-73 -30|-3400 Chinchorro culture;-1000 Alto Ramírez and early Atacameños;400 Atacameño and Diaguita
+Central and southern Chile|-76 -30,-69.5 -30,-71 -40,-73 -47,-76 -47|-3400 Coastal foragers;300 Pitrén and Llolleo cultures;1000 Mapuche peoples
+Patagonia|-76 -47,-71 -40,-71 -37,-64 -39,-62 -41,-62 -56,-76 -56|-3400 Patagonian hunters;1000 Tehuelche, Selkʼnam and Yahgan
+Pampas|-71 -36.5,-66 -31,-60 -29.5,-53 -33,-56 -39,-65 -41|-3400 Pampas hunters;1000 Het, Querandí and Charrúa;1700 Mapuche, Ranquel and Pampas peoples
+Northwest Argentina and Chaco|-69.5 -30,-66 -22,-62 -18,-57 -19,-57 -29.5,-66 -31.5|-3400 Chaco and Andean foragers;-500 Tafí and Condorhuasi cultures;600 Aguada and Santa María cultures, Chaco peoples;1000 Diaguita, Wichí and Guaycuru peoples
+Guianas and Orinoco|-73 9.5,-60 10.5,-50 5,-50 1.5,-60 1.5,-67 2.5,-73 4|-3400 Archaic coastal foragers;-1000 Saladoid and Barrancoid farmers;500 Arauquinoid, Arawak and Carib peoples
+Western Amazon|-79 0.5,-67 2.5,-62 -4,-62 -12,-66 -15,-72 -13.5,-77 -8|-3400 Amazonian foragers and early farmers;-1000 Barrancoid and early Amazonian farmers;500 Polychrome-tradition Tupi, Arawak and Panoan peoples
+Eastern Amazon|-62 1.5,-50 1.5,-45 -1.5,-48 -9,-62 -11|-3400 Amazonian foragers and early potters;-1000 Pocó-Açutuba farmers;1000 Santarém, Tupi and Carib peoples
+Upper Madeira and Xingu|-66 -11,-50 -9,-52 -17,-62 -18,-66 -15|-3400 Archaic foragers and mound dwellers;500 Llanos de Moxos earthwork builders and Xingu villages;1500 Moxos, Chiquitano and Xingu peoples
+Brazilian highlands|-50 -9,-41 -4,-39 -12,-41 -18,-48 -21,-54 -19|-3400 Cerrado foragers;-1000 Una and early Jê farmers;800 Aratu, Uru and Jê peoples
+Brazil coast|-45 -1,-34 -4,-34 -10,-39 -23,-49 -29,-50 -25,-41 -18,-39 -12,-41 -4|-3400 Sambaqui shell-mound builders;500 Tupi-Guarani and Jê peoples;1000 Tupinambá, Tupiniquim and Aimoré
+Paraná and southern Brazil|-57.5 -19.5,-54 -19,-48 -21,-49 -29,-53 -34,-58.5 -34|-3400 Umbu and Humaitá foragers;1 Taquara-Itararé and Guarani farmers;1000 Guarani and Kaingang
+Greenland|-74 84,-10 84,-10 70,-42 59,-52 60,-60 76|-3400 Uninhabited;-2500 Saqqaq and Independence peoples;-800 Dorset peoples;1 Uninhabited, except the far north;1200 Thule Inuit;1500 Kalaallit (Inuit)
+Iceland|-25 67,-13 67,-13 63,-25 63|-3400 Uninhabited;874 Norse settlers
+Faroes and Atlantic isles|-8 62.5,-6 62.5,-6 61.3,-8 61.3|-3400 Uninhabited;600 Early hermits and Norse settlers
+Svalbard and Russian Arctic islands|5 84,180 84,180 77,105 77,60 70.8,50 70.6,5 74|-3400 Uninhabited
+Ireland|-11 56,-5.4 55.5,-5.7 51.3,-11 51|-3400 Neolithic farmers;-2400 Bronze Age peoples;-600 Gaelic Iron Age peoples
+Britain|-9 61,0 61,2.2 52,1.5 50.8,-7 49.5,-5.5 54,-8.5 56.5|-3400 Neolithic farmers;-2400 Bell Beaker and Bronze Age peoples;-700 Celtic Britons;450 Britons, Picts and Saxons
+Iberia|-10 44,-1.5 43.6,3.6 42.5,4.8 39,-1 36,-10 36|-3400 Los Millares and megalith builders;-2200 El Argar and Bronze Age peoples;-800 Iberians, Celtiberians and Lusitanians;420 Hispano-Romans and Suebi
+Gaul|-5.5 48.8,1.5 51.2,6 51,8 48,7.5 43.5,3.2 42.4,-2 43.3|-3400 Neolithic farmers;-2300 Bronze Age peoples;-800 Hallstatt and La Tène Celts;-450 Gauls (Celtic peoples)
+Low Countries and northwest Germany|2.5 51.2,2.5 54,12 55,12 51.5,6 50.5|-3400 Funnelbeaker culture;-2300 Bronze Age peoples;-600 Germanic peoples (Frisians, Chauci, Saxons)
+Alps and southern Germany|6 50.5,12 51.2,17 48.5,16.5 46.4,7 45.9,7 48|-3400 Pfyn and Altheim lake dwellers;-2300 Unetice and Bronze Age peoples;-800 Hallstatt and La Tène Celts;10 Suebi, Alemanni and neighbors;500 Bavarians, Alemanni and Alpine Slavs
+Scandinavia south|4 63,20 63,19.5 55.2,8 54.8|-3400 Funnelbeaker culture;-2800 Battle Axe culture;-1700 Nordic Bronze Age peoples;-500 Germanic Iron Age peoples;500 Norse, Danes, Geats and Svear
+Sápmi|10 71.5,42 71,42 66,30 63.5,14 62.5|-3400 Comb Ceramic and Arctic foragers;-1000 Early Sámi peoples;500 Sámi
+Finland and Karelia|20 65,38 65,38 60.5,20 59.7|-3400 Comb Ceramic culture;-1500 Kiukainen and Bronze Age peoples;-500 Finnic peoples;800 Finns, Karelians and Sámi
+Baltic coast|18.5 54.2,21 59.7,28.5 59.6,28 55.5,24 53.8|-3400 Narva and Globular Amphora cultures;-1500 Early Balts and Finnic peoples;1 Balts and Estonians (Aesti);900 Prussians, Lithuanians, Latgalians and Estonians
+Poland and Bohemia|12 54.8,18.8 54.8,24 53.5,24 50,19 49,12 48.8|-3400 Funnelbeaker culture;-2300 Unetice culture;-1300 Lusatian culture;-400 Celts (Boii) and Pomeranian culture;-100 Przeworsk culture and Germanic peoples;520 West Slavs
+Carpathian Basin|16 48.8,24 49,26.5 46,22 44.6,16 45.6|-3400 Baden culture;-2200 Bronze Age tell peoples;-800 Pannonians, Thracians and Scythian-era peoples;-350 Celts, Pannonians and Dacians;450 Gepids, Lombards and Slavs
+Lower Danube and Moldavia|22 48.5,30 48.5,30 45,28.8 43.6,22 43.6|-3400 Cucuteni–Trypillia and Usatove cultures;-3000 Yamnaya and early Bronze Age peoples;-1200 Thracian peoples;-500 Getae and Dacians;275 Goths and Carpi;500 Slavs and Vlachs
+Balkans|13 45.7,22 45.5,28.8 43.6,28.5 41,20 39.5,18 42|-3400 Vučedol and early Bronze Age peoples;-1200 Illyrians, Thracians and Paeonians;550 South Slavs, Albanians and Vlachs
+Greece and Aegean|19.3 41,26.8 41,28.5 36,26.5 34.5,20 35.5|-3400 Early Helladic and Cycladic peoples;-2000 Middle Helladic peoples and Minoans;-1100 Greek communities
+Italy|6.5 46.5,13.8 46.6,18.7 40,15.5 36.4,11.8 35.4,8 38.5,8 43.8|-3400 Remedello and Copper Age peoples;-2200 Bronze Age and Nuragic peoples;-1000 Italic peoples, Villanovans and Sardinians;-500 Italic peoples, Ligurians and Gauls
+Western Ukraine and Belarus|24 56,32 56,33 50,30 48.3,24 48.5|-3400 Trypillia and Globular Amphora cultures;-2300 Corded Ware peoples;-1200 Early Slavs and Balts;-500 Milograd, Zarubintsy and Scythian farmers;300 Chernyakhov and Kiev cultures;500 East Slavs
+Upper Volga|28 62,50 62,50 56,40 53,32 52.5|-3400 Volosovo and Comb Ceramic foragers;-2800 Fatyanovo culture;-800 Dyakovo and Volga Finnic peoples;850 Volga Finns and East Slavs
+Middle Volga and Urals south|40 57,62 58,62 52,46 50.5,40 52|-3400 Samara and Volosovo peoples;-2100 Abashevo and Sintashta cultures;-800 Ananyino and Sarmatian peoples;700 Mordvins, Mari, Bulgars and Bashkirs
+Northern Urals and Pechora|40 69,68 69,68 58,50 58,40 62|-3400 Taiga foragers;-800 Ananyino and Permic peoples;900 Komi, Udmurt, Nenets and Mansi
+Pontic steppe|29.5 48.5,40 51.5,47 50.5,47 45.5,38 45,33 44,29.5 45.3|-3400 Yamnaya and Sredny Stog peoples;-2500 Catacomb culture;-1800 Srubnaya culture;-900 Cimmerians;-650 Scythians;-220 Sarmatians and Late Scythians;100 Sarmatians and Alans;370 Huns, Alans and Bulgars;650 Khazar-era steppe peoples;900 Pechenegs;1060 Cumans (Kipchaks);1500 Nogais and Cossacks
+Caucasus|37 45.5,48.7 45,50.5 40,48 38.4,41 38.8,41 42,37 44|-3400 Maykop and Kura-Araxes cultures;-2200 Trialeti culture;-1300 Colchian, Koban and early Iberian peoples;-300 Zygii, Alans, Albanians and Vainakh;900 Circassians, Vainakh, Lezgins and Avars
+Anatolia|26 42,41.5 41.6,43.5 37.2,36 36,27 36|-3400 Early Bronze Age Anatolians;-2300 Hattians, Luwians and Hurrians;-1180 Luwians, Phrygians, Mushki and Kaska;-600 Anatolian peoples
+Levant|34 37,38.5 37,38.5 32,35 29.3,34.2 31|-3400 Levantine towns;-2000 Amorites and Canaanites;-1150 Arameans, Phoenicians and Hebrews
+Mesopotamia|38.5 37.5,43.5 37.5,48.5 31,48.3 29.5,44 30.5,38.5 34|-3400 Ubaid and Uruk-era villages;-2300 Amorites and Hurrians;-1100 Arameans and Chaldeans;-500 Babylonians, Assyrians and Arabs
+Zagros and western Iran|43.5 39.5,49 38.3,52 35.5,52 30,48.5 30,45 34|-3400 Kura-Araxes, Godin and Susiana peoples;-2400 Lullubi, Gutians and Hurrians;-1600 Kassites and Lullubi;-900 Medes, Mannaeans and Persians
+Iranian plateau|49 38.5,61 37.5,62 31,60 25,52 27.5,51.5 31|-3400 Proto-Elamite towns (Sialk, Yahya, Shahr-i Sokhta);-1800 Bronze Age Iranian peoples;-1000 Medes, Persians and Parthians;650 Iranian peoples
+Syrian and northern Arabian Desert|37 34,42 34,47.5 29.5,48 26,40 25,35 27.5|-3400 Desert herders;-1800 Amorite and early Arab nomads;-900 Arab tribes (Qedar, Thamud);650 Bedouin tribes
+Hejaz and central Arabia|35 28,40 25,48 26.5,50 22,46 19.5,40 18.5|-3400 Desert herders and oasis farmers;-900 Arab oasis towns and tribes;650 Bedouin tribes and oasis towns
+Yemen and southern Arabia|41 19.8,46 19.8,53 19.5,54 16,44 12,42 14|-3400 Highland farmers and herders;-1200 Early South Arabian towns;600 Yemeni tribes
+Eastern Arabia and Oman|48 27,56.6 26.8,60 23,58 18,53 17,50 21|-3400 Umm an-Nar and Hafit peoples;-1300 Iron Age oasis peoples;100 Azd and other Arab tribes
+Egypt and Nubian Nile|25 32,34.5 31.5,36 23.5,35 17,29 17,29.5 24,25 26|-3400 Naqada and A-Group peoples;-2300 C-Group, Kerma and Medjay peoples;-500 Blemmyes, Noba and Egyptians;700 Beja, Nubians and Arabs
+Horn highlands|35 17.5,40.5 17.5,43 12,42 8.5,38 5,35 6|-3400 Early herders and farmers;-1000 Cushitic and early Ethiosemitic peoples;900 Amhara, Tigray, Agaw, Sidama and Beja;1550 Oromo, Amhara, Sidama and Afar
+Somali peninsula|42.5 12,51.7 12.2,48 4,42 -2,40 2,41.5 8|-3400 Herders and foragers;-500 Cushitic herders and Red Sea ports;900 Somali clans
+Southern Sudan and upper Nile|24 13,36 13,36 5,31 3.6,24 5|-3400 Khartoum Neolithic herders;-1000 Nilotic and Nuba peoples;1000 Dinka, Nuer, Shilluk and Nuba
+East African interior|29 4,42 4.5,40.5 -2,38 -7,33 -9,29 -4|-3400 Pastoral Neolithic herders and foragers;-500 Southern Cushitic, Nilotic and Bantu farmers;1000 Bantu and Nilotic peoples (Great Lakes);1700 Maasai, Kikuyu, Sukuma, Hehe and neighbors
+East African coast and Mozambique|40.5 -1,42 -2,41 -15.5,35.5 -24.5,33 -22,35 -16,38 -7|-3400 Coastal foragers;200 Early Bantu farmers;900 Makua, Yao, Swahili and Tsonga
+Madagascar|42.5 -11.5,51 -11.5,51 -26,42.5 -26|-3400 Uninhabited, or visited by foragers;500 Austronesian settlers;1100 Malagasy peoples
+Indian Ocean islands|52 0,64 0,64 -22,52 -22|-3400 Uninhabited
+Maldives and Chagos|71 8,74.5 8,74.5 -8,71 -8|-3400 Uninhabited;-300 Maldivian islanders
+Libya and eastern Sahara|10 33.5,25 33,29.5 23.5,24.5 14.5,16 17,10 23|-3400 Green Sahara herders;-2000 Tehenu, Libu and Saharan herders;-500 Garamantes, Nasamones and Tubu;750 Berber, Tubu and Arab tribes
+Maghreb|-10 36,11.5 37.7,11 32,2 32,-10 28.5|-3400 Capsian-tradition herders;-1200 Early Berber (Numidian and Mauri) peoples;500 Berber (Amazigh) peoples;1100 Berber and Arab tribes
+Western and central Sahara|-17.5 28.5,10.5 32,10.5 23,16 17,10 17,-17.5 17|-3400 Green Sahara herders and fishers;-2000 Tichitt and Saharan herders;-300 Saharan Berber nomads;700 Sanhaja and Tuareg;1500 Tuareg and Hassaniya Moors
+Western Sahel|-17.8 17,-1 17,-1 11.5,-17 11.5|-3400 Sahelian herders and foragers;-1600 Tichitt and early Mande farmers;-300 Djenné-Djenno and early Mande and Serer towns;1000 Mande, Fulani, Serer and Wolof peoples
+Central Sahel and Chad|-1 17,24 15,24 10.5,14 9,-1 11|-3400 Sahelian herders and foragers;-1500 Nok, Gajiganna and Sahelian farmers;500 Hausa, Kanuri, Songhai and Sara peoples
+Upper Guinea coast|-17.5 11.5,-6 11.5,-6 4,-11 4|-3400 Forest foragers;-500 Early West Atlantic and Mande farmers;1000 Temne, Kissi, Kru and Mande peoples
+Lower Guinea and Nigeria|-6 11.5,14 9.5,10 4,4 4,-6 4|-3400 Punpun and Kintampo-era farmers;-1500 Nok and Kintampo cultures;300 Early Akan, Yoruba, Igbo and Gur peoples;1000 Akan, Ewe, Yoruba, Igbo, Edo and Ibibio
+Cameroon and Ubangi|9 9.5,24.5 10.5,31 4,20 2.5,9 2|-3400 Early Bantu and Ubangian foragers and farmers;-1000 Bantu and Ubangian farmers;1000 Banda, Gbaya, Fang and Beti peoples
+Congo Basin|9 2.5,29 4,29 -7,20 -7,12 -6,8.8 -1|-3400 Rainforest foragers (Twa, Mbuti);-500 Bantu farmers and forest foragers;1000 Mongo, Teke, Kongo and forest peoples
+Southern Congo and Angola|11.5 -6,20 -7,29.5 -7,30 -14,22 -17,11.5 -17|-3400 Late Stone Age foragers;-100 Early Bantu farmers;1000 Luba, Lunda, Chokwe, Mbundu and Ovimbundu
+Zambezi and Zimbabwe|22 -14.5,30 -13,35.5 -10,36 -17,33 -22.5,25 -22,21 -18|-3400 Late Stone Age foragers;100 Early Bantu farmers;900 Shona, Tonga, Chewa and Bemba peoples
+Namib and Kalahari|11.5 -17,22 -17,26 -21,24 -27,20 -29,14.5 -29|-3400 San foragers;1 San and Khoekhoe;1550 San, Nama, Herero and Tswana
+Southern Africa|14.5 -29,24 -27,26 -21.5,33 -22,36 -25,32 -30,20 -35.5|-3400 San foragers;1 San and Khoekhoe herders;500 Khoekhoe, San and early Bantu farmers;1200 Khoekhoe, San, Nguni and Sotho-Tswana
+Kazakh steppe west|46 52,65 55,65 44,52 41.5,47 46|-3400 Botai and steppe foragers;-1900 Andronovo culture;-700 Sarmatian and Massagetae nomads;400 Huns, Oghurs and Turks;800 Oghuz and Kipchaks;1400 Nogais and Kazakhs
+Kazakh steppe east|65 55,86 53,86 44,70 42.5,65 44|-3400 Botai culture;-3000 Afanasievo culture;-1900 Andronovo culture;-800 Saka (Scythian) nomads;200 Saka, Huns and Kangju;550 Turkic tribes;1400 Kazakhs
+Transoxiana and Khorasan|52 42,65 44,75 42.5,75 37,66 35.5,58 36|-3400 Namazga and Sarazm towns;-2300 Oxus civilization (Bactria–Margiana);-1500 Yaz culture and early Iranians;-700 Bactrians, Sogdians and Khwarazmians;700 Sogdians, Turks and Tajiks;1500 Uzbeks, Turkmens and Tajiks
+Afghanistan and Baluchistan|61 35.5,75 37,72 33,67.5 28,62 25,61 31|-3400 Mundigak and Nal cultures;-1800 Bronze Age and early Iranian peoples;-600 Arachosians, Gandharans and Paropamisadae;700 Pashtuns, Baluch and Tajiks
+Indus and Punjab|66.5 23.5,70 31,75.5 33,77 29.5,72 24|-3400 Early Harappan villages;-1900 Late Harappan and Cemetery H cultures;-1300 Vedic tribes;-500 Punjab and Sindh republics and tribes;700 Jats, Sindhis and Punjabis
+Ganges plain|76 31,82 28.5,89 26.8,89 23,82 23.5,76 26|-3400 Neolithic villages;-2000 Ochre Coloured Pottery culture;-1200 Vedic and Painted Grey Ware peoples;600 North Indian kingdoms and chiefs
+Rajasthan and western India|68 24.5,72 28.5,77.5 27,78 21,72.5 20,68.5 22|-3400 Neolithic villages and Ahar culture;-1900 Malwa and Jorwe cultures;-600 Malavas, Abhiras and Bhils;600 Rajput, Gurjara and Bhil clans
+Deccan and eastern India|72.5 21,78 23,87.5 23,87.5 21,80 13.5,74 14.5|-3400 Neolithic herders;-1200 Deccan megalith builders;-300 Andhras, Kalingas and forest peoples;600 Gonds, Khonds and Deccan chiefs
+South India|74 14.5,80.5 14,80.5 8,76 8|-3400 Foragers and Neolithic herders;-1200 Megalithic Tamil peoples;-300 Tamil chiefdoms
+Sri Lanka|79.5 10,82 10,82 5.8,79.5 5.8|-3400 Vedda foragers;-900 Iron Age farmers;-500 Sinhalese and Vedda peoples
+Himalaya and Nepal|75.5 33.5,81 30.8,92 28.3,92 26.8,81 28.2,77 30.5|-3400 Himalayan Neolithic peoples;-800 Kirati, Khasa and Tibeto-Burman peoples;700 Gurung, Tamang, Newar, Lepcha and Monpa
+Bengal and Assam|88 27,97 28.5,95 23,92 20.7,88 21.5|-3400 Austroasiatic and Tibeto-Burman farmers;-300 Vanga, Pundra and hill peoples;700 Bengali, Bodo, Naga, Mizo and Khasi peoples
+Tibetan Plateau|75 36.5,92 37.5,102 38,102 28,92 28,80 30|-3400 Majiayao and Karuo peoples;-1500 Qiang and early Tibetan peoples;600 Tibetan clans;850 Tibetan principalities
+Tarim and Dzungaria|73.5 41,80 46,91 47.5,96 42,92 37.5,78 36|-3400 Steppe and oasis foragers;-2100 Tarim oasis (Xiaohe) and Chemurchek peoples;-900 Saka, Tocharian and Wusun peoples;650 Turks and Tocharian oasis towns;850 Uyghurs and Karluks
+Mongolian Plateau|88 53,120 53,120 42,105 41,95 43,88 47.5|-3400 Neolithic herders and foragers;-3000 Afanasievo and Ulaanzuukh herders;-1400 Deer Stone and Slab Grave cultures;-300 Xiongnu tribes;90 Xianbei tribes;350 Rouran, Tiele and Khitan tribes;850 Kyrgyz, Tatar and Mongol tribes;1370 Mongol and Oirat tribes
+Manchuria|119 53.5,135 53.5,135 43,130.5 42,125 40.5,119 42|-3400 Hongshan-era and Amur peoples;-1000 Donghu, Sushen and Yemaek;-100 Yilou, Buyeo and Xianbei;500 Mohe, Shiwei and Khitan;950 Jurchen tribes;1640 Manchu and Tungusic peoples
+Korea|124 42,130.7 42.5,130 34,125 33|-3400 Jeulmun culture;-1500 Mumun culture;-300 Yemaek and Han peoples;300 Korean and Malgal peoples
+Japan main islands|129 35,136.5 37.5,142 41.5,142 35,131 30.5,129 32|-3400 Jōmon culture;-800 Yayoi and Jōmon peoples;250 Yamato-era clans and Emishi;700 Emishi and Hayato
+Hokkaido, Sakhalin and Kurils|139 46,142 55,145 54.5,157 51,146 42.5,139.5 41.3|-3400 Jōmon and Sakhalin foragers;600 Okhotsk and Satsumon cultures;1200 Ainu, Nivkh and Orok
+Ryukyu Islands|122.8 28.5,131 30,131 26,122.8 24|-3400 Shellmidden peoples;1100 Gusuku chiefs
+Taiwan|119.3 25.4,122.2 25.4,122 21.8,120 21.8|-3400 Dapenkeng culture;-2500 Austronesian peoples of Taiwan
+North China|102 41.5,119 42,122.5 37,120 34,104 33.5|-3400 Yangshao culture;-3000 Longshan culture;-1900 Erlitou-era peoples;-1000 Rong and Di peoples;300 Northern Chinese and frontier peoples
+Yangtze|102 33.5,122 34,122 28,102 27.5|-3400 Liangzhu, Qujialing and Daxi cultures;-2300 Shijiahe and Sanxingdui cultures;-1000 Yi, Yue and Shu peoples;-200 Chinese and Man peoples
+South China|97.5 28,120.5 28.5,117 22.5,108 18,105.5 22.8,97.5 24|-3400 Neolithic coastal and hill peoples;-1500 Baiyue and Yi peoples;200 Li, Lao, Yi and Tai peoples;1000 Zhuang, Yi, Miao and Li peoples
+Vietnam and Annamites|102 23.3,108 22,110 11,105 8.3,105.5 17|-3400 Da But and coastal foragers;-2000 Phùng Nguyên and Đông Sơn cultures;-200 Lạc Việt, Sa Huỳnh and Mon-Khmer peoples;1000 Hill peoples (Montagnard)
+Mekong and Chao Phraya|97.5 20.5,102 21.5,105.5 17,106.5 10,99 11,98 16|-3400 Foragers and early farmers;-1500 Ban Chiang and Non Nok Tha cultures;-300 Mon and Khmer peoples;1000 Mon, Khmer, Tai and Lao peoples
+Burma|92 21,97.5 28.5,101.5 21.5,98 16,98.5 10,93.5 15.5|-3400 Anyathian foragers and early farmers;-1500 Bronze Age farmers;-200 Pyu and Mon peoples;1000 Chin, Kachin, Karen and Shan
+Malay Peninsula|98 11.5,102.5 11,104.5 1.2,103 1.2,98 8|-3400 Hoabinhian foragers;-1800 Orang Asli and early farmers;-300 Malay and Mon trading ports;1000 Malay and Orang Asli peoples
+Sumatra|95 6,99 4,106.5 -3,106 -6.2,100 -4,95 3|-3400 Foragers;-1500 Austronesian settlers;-300 Pasemah megalith builders;500 Batak, Minangkabau and Malay peoples
+Java and Bali|105 -5.7,116 -5.7,116 -9,105 -8|-3400 Foragers;-1500 Austronesian farmers;-200 Buni and early Javanese chiefdoms;700 Javanese, Sundanese and Balinese
+Borneo|108.5 7.5,119.5 7.5,119.5 1,116.5 -4.5,108.5 -3.5|-3400 Foragers;-1500 Austronesian settlers;500 Dayak peoples
+Sulawesi, Maluku and Timor|116 1.5,130 3,131.5 -9,119 -11,116 -9.2|-3400 Toalean foragers;-1500 Austronesian settlers;500 Bugis, Toraja, Moluccan and Timorese peoples
+Philippines|116.5 21.5,127 21.5,127 5,119.5 4.5,116.5 8|-3400 Foragers;-2000 Austronesian settlers;500 Visayan, Tagalog, Ilocano and Lumad peoples
+New Guinea|129.5 0.8,148 0,156 -5,155 -12,141 -9.5,131 -8.5|-3400 Highland farmers and coastal foragers;-1300 Papuan peoples and Lapita settlers;500 Papuan and Melanesian peoples
+Solomons, Vanuatu and New Caledonia|154 -4,170 -8,171 -23,163 -23,154 -11|-3400 Foragers in the northern Solomons only;-1100 Lapita settlers;500 Melanesian peoples
+Micronesia|130 22,173 20,177 0,160 0,130 5|-3400 Uninhabited;-1500 Chamorro ancestors in the Marianas;1 Micronesian settlers;800 Micronesian islanders
+Fiji and Tonga west|172 -5,180 -5,180 -23,172 -23|-3400 Uninhabited;-900 Lapita settlers;-200 Ancestral Polynesians;1000 Tongan, Samoan and Fijian peoples
+Polynesia west|-180 -5,-168 -5,-168 -23,-180 -23|-3400 Uninhabited;-900 Lapita settlers;-200 Ancestral Polynesians;1000 Tongan, Samoan and Fijian peoples
+Polynesia east|-168 10,-105 0,-105 -30,-168 -30|-3400 Uninhabited;1000 Polynesian voyagers;1300 Tahitian, Marquesan, Tuamotuan and Rapa Nui peoples
+Hawaii|-162 24,-154 24,-154 18,-162 18|-3400 Uninhabited;1000 Polynesian voyagers;1200 Hawaiians
+New Zealand|165 -33,179.9 -33,179.9 -48,165 -48|-3400 Uninhabited;1280 Māori
+Northern Australia|113 -11,143 -10,146 -19,129 -19,121 -20,113 -18|-3400 Aboriginal peoples of the north (such as Yolngu and Larrakia)
+Central and western Australia|112 -20,138 -19,138 -31,130 -32,115 -36,112 -30|-3400 Aboriginal peoples of the desert and west (such as Arrernte, Martu and Noongar)
+Eastern Australia|138 -18,146 -18,154.5 -25,151 -38,138 -39,138 -31|-3400 Aboriginal peoples of the east (such as Wiradjuri, Kamilaroi and Yorta Yorta)
+Tasmania|143.5 -39.3,149 -39.3,149 -44,143.5 -44|-3400 Aboriginal Tasmanians (Palawa)
+Western Siberia|62 67,86 67,86 53,62 54|-3400 Taiga foragers and fishers;-1000 Itkul and Kulayka cultures;500 Khanty, Mansi and Selkup;1200 Khanty, Mansi, Selkup and Siberian Tatars
+Yenisei and Altai|80 57,102 57,98 49.5,84 49|-3400 Afanasievo culture;-2500 Okunevo culture;-1700 Andronovo and Karasuk cultures;-800 Tagar and Pazyryk cultures;-100 Tashtyk culture;550 Yenisei Kyrgyz and Altai Turks;1300 Khakas, Altai and Tuvan peoples
+Baikal|98 57,120 58,120 50,98 50|-3400 Kitoi and Serovo foragers;-1300 Slab Grave culture;500 Kurykans and Bayegu;1000 Buryats and Evenks
+Taymyr and northern Yenisei|66 78,112 78,112 57.5,86 57.5,66 67|-3400 Arctic and taiga foragers;-500 Early Samoyedic and Yeniseian peoples;1000 Nenets, Enets, Nganasan, Ket and Evenk
+Yakutia|110 78,160 75,155 62,135 55,112 57.5|-3400 Belkachi and Ymyyakhtakh cultures;-1000 Paleo-Siberian foragers;500 Tungusic and Yukaghir peoples;1300 Sakha (Yakuts), Evenks and Yukaghirs
+Amur and Okhotsk|119 58,145 62,142 46,131 42.5,120 53|-3400 Lower Amur Neolithic peoples;-1000 Uril and Poltsevo cultures;500 Mohe, Nivkh and Tungusic peoples;1200 Jurchen, Nanai, Nivkh and Evenk
+Chukotka and Kamchatka|150 72,180 72,180 60,163 50,155 50,150 60|-3400 Tarya and Arctic foragers;-1000 Old Bering Sea and Paleo-Siberian peoples;1000 Chukchi, Koryak, Itelmen and Yupik
+Chukotka east|-180 72,-168.5 72,-168.5 62,-180 62|-3400 Arctic foragers;-1000 Old Bering Sea and Paleo-Siberian peoples;1000 Chukchi and Yupik
