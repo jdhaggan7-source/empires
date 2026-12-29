@@ -320,7 +320,7 @@ function choose(c, fromList) {
       el('p', {}, el('b', { textContent: 'Peak: ' }), pk), el('p', {}, el('b', { textContent: 'Why it counts: ' }), p.tests.map(t => TYPES[t] || t).join(', ')), el('p', { textContent: p.why }), ...story(p),
       p.note ? el('p', { className: 'warn', textContent: p.note }) : null, spark(p),
       el('p', { className: 'cap' }, el('span', { textContent: say(p.a) }), el('span', { textContent: `Largest: about ${big(p.max[1])}` }), el('span', { textContent: say(p.b) })),
-      el('div', { className: 'go2' }, jump('Founding', p.a), jump('Peak', p.peak[0][0]), jump('Last year', p.b)),
+      el('div', { className: 'go2' }, jump('Founding', p.a), jump('Peak, ' + say(p.max[2]), p.max[2]), jump('Last year', p.b)),
       el('p', { className: 'src', textContent: 'Borders: ' + ['documented.', 'approximate.', 'loose. This was a region of influence more than a state with fixed edges.', 'an estimate drawn by hand, because no published border data covers most of its span.'][p.est] + (p.bnote ? ' ' + p.bnote : '') }), src, el('p', { className: 'src', textContent: STATUS[p.status] || '' })];
   } else if (c.e) {
     const e = c.e, i = extra.events.indexOf(e), src = el('p', { className: 'src' }, 'Source: '); k.style.setProperty('--c', '#ffc857');
@@ -412,7 +412,7 @@ function search() {
 }
 function take(i) {
   const f = found[i]; if (!f) return; stop(); started = true; $('hits').hidden = true; $('q').value = ''; $('q').blur();
-  if (f.p) { if (!passes(f.p)) { filt.type = $('type').value = ''; setRegion(''); } setYear(f.p.peak[0][0]); choose({ p: f.p }); focusOn(f.p); }
+  if (f.p) { if (!passes(f.p)) { filt.type = $('type').value = ''; setRegion(''); } setYear(f.p.max[2]); choose({ p: f.p }); focusOn(f.p); }
   else { const s = f.a.sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]))[0]; setYear(s[1]); const q = path(s[3]); choose({ name: f.name, s }); go((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, clamp(Math.min(W / (q.x1 - q.x0), H / (q.y1 - q.y0)) * .45, homeK, homeK * 8), true); }
 }
 $('q').addEventListener('input', search); $('q').addEventListener('focus', search);
@@ -561,8 +561,10 @@ $('dview').onclick = () => { const P = [], n = 5; const c = [[0, 0], [W, 0], [W,
 try { for (const [n, c] of JSON.parse(localStorage.getItem('empires-regions') || '[]')) { const r = typeof n === 'string' && makeRegion(n, String(c)); if (r) regions.push(r); } } catch (e) { }
 
 // ---------- load ----------
+// the public page asks for files by version, so that an update never mixes old and new ones
+const V = document.currentScript && document.currentScript.src.includes('?') ? '?' + document.currentScript.src.split('?')[1] : '';
 async function get(f, on) {
-  const r = await fetch(f); if (!r.ok) throw Error(f); if (!on || !r.body) return r.json();
+  const r = await fetch(f + V); if (!r.ok) throw Error(f); if (!on || !r.body) return r.json();
   const rd = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; on(n); }
   return JSON.parse(await new Blob(parts).text());
 }
