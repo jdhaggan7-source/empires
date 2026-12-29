@@ -137,7 +137,13 @@ function draw() {
   }
   o.setLineDash([]); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'destination-in'; o.drawImage(mask, 0, 0); o.globalCompositeOperation = 'source-over';
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(base, 0, 0); if (F === D) g.drawImage(over, 0, 0); else g.drawImage(over, 0, 0, map.width, map.height);
-  tr(g); g.strokeStyle = rgb(css.ink); g.lineWidth = 2.2 / k; g.lineJoin = 'round'; for (const p of outline) g.stroke(p); shadeRegion();
+  tr(g); g.strokeStyle = rgb(css.ink); g.lineWidth = 2.2 / k; g.lineJoin = 'round'; if (outline.length === 1) g.stroke(outline[0]);
+  else if (outline.length) { // several pieces: stroke them all, then cut out the inside so that no seams show
+    o.clearRect(0, 0, over.width, over.height); tr(o, F); o.strokeStyle = rgb(css.ink); o.lineWidth = 5 / k; for (const p of outline) o.stroke(p);
+    o.globalCompositeOperation = 'destination-out'; o.lineWidth = 1.2 / k; for (const p of outline) { o.fill(p, 'evenodd'); o.stroke(p); }
+    o.globalCompositeOperation = 'source-over'; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(over, 0, 0, map.width, map.height); tr(g);
+  }
+  shadeRegion();
   g.setTransform(D, 0, 0, D, 0, 0); marks();
   if (fast) { cost += (performance.now() - t0 - cost) * .1; if (cost > 14) coarse = true; }
 }
