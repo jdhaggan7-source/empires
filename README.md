@@ -1,6 +1,6 @@
 # Rise and fall of empires
 
-An animated world map from 3400 BCE to 2024. Every state is on it, and 169 great powers are highlighted from their founding to the end of their power, brightest at their peak.
+An animated world map from 3400 BC to 2024. Every state is on it, and 169 great powers are highlighted from their founding to the end of their power, brightest at their peak.
 
 **[Open the map](https://jdhaggan7-source.github.io/empires/)**
 
@@ -8,8 +8,11 @@ An animated world map from 3400 BCE to 2024. Every state is on it, and 169 great
 
 ## What you can do
 
-- Press play, drag the timeline, or type a year such as `323 BCE`.
+- Press play, drag the timeline, or type a year such as `323 BC`.
 - Select a power for its dates, peak, summary, sources and how certain its borders are.
+- Take one of five guided tours: the first empires, Persia to Rome, Rome, the Mongols and the colonial age.
+- Select a gold mark on the timeline to read about one of 69 turning points.
+- See how a power ended and who came before and after it, and move from one to the next.
 - Search for any state, and filter the powers by type or region.
 - Press **Copy link** to share the year and power you are looking at, for example [Mali in 1300](https://jdhaggan7-source.github.io/empires/#1300/mali).
 
@@ -18,7 +21,7 @@ Small but powerful states, such as Venice and Athens, have a glowing marker. Nam
 ## How sure is it?
 
 - Borders before about 1500 are approximate. 21 powers have borders estimated by hand, because no published border data covers most of their span.
-- Most dates before 500 BCE are good to within decades at best.
+- Most dates before 500 BC are good to within decades at best.
 - Where sources disagree about a date, the map says so and shows the other date as a dashed line on the timeline.
 - `source_status` in `data/powers.csv` says whether each power was checked against a second source.
 
@@ -29,6 +32,7 @@ The page is plain HTML, CSS and JavaScript with no build step. To run it on your
 | File | What it holds |
 | --- | --- |
 | `index.html`, `style.css`, `app.js` | The page |
+| `extras.json` | Guided tours, turning points, how powers ended and who followed whom, with sources |
 | `powers.json`, `names.json`, `spans.json`, `shapes.json`, `land.json` | The data the page loads, generated from the sources below |
 | `data/powers.csv` | The 169 powers: dates, peaks, reasons, sources and certainty |
 | `data/states_added.txt`, `data/states_fixes.txt` | States missing from the border data, and corrections to it |

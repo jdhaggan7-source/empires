@@ -61,6 +61,29 @@ h2{font-size:21px}
 #card .go2 button{padding:0 4px;font-size:15px}
 #card .src{font-size:15px;color:var(--soft)}
 
+#card h4{margin:14px 0 0;font-size:16px}
+.kin{display:grid;gap:6px;margin-top:6px}
+.kin button{display:flex;gap:10px;align-items:stretch;text-align:left;padding:7px 10px 7px 7px;line-height:1.2}
+.kin button:hover{background:var(--line)}
+.kin i{flex:none;width:6px;border-radius:3px}
+.kin small,.kin b,#tours small,#tours b{display:block}
+.kin small{color:var(--soft);font-size:15px;margin-top:2px}
+#card .kin .plain{margin:0;padding:4px 10px 4px 23px;line-height:1.2}
+#card .go2.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+button:disabled{opacity:.45;cursor:default}
+.cite{font-size:15px;color:var(--soft)}
+#tours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
+#tours h2{grid-column:1/-1}
+#tours button{text-align:left;padding:9px 10px;line-height:1.2;display:flex;flex-direction:column;justify-content:flex-start}
+#tours button:hover{background:var(--line)}
+#tours small{color:var(--soft);font-size:14px;margin-top:3px}
+#tours .tp{grid-column:1/-1}
+#card:not([hidden])~#tours{display:none}
+#tour{position:absolute;left:14px;right:14px;bottom:14px;max-width:600px;padding:13px 16px 14px;background:var(--deep);color:var(--deepink);border-radius:5px;box-shadow:0 6px 26px #0005;z-index:2}
+#tour p{margin:0}#tn{color:var(--deepsoft);font-size:15px}#tour h3{font-size:24px;margin:3px 0 5px}#tour .cite{color:var(--deepsoft)}
+#tb{display:flex;gap:7px;margin-top:11px}
+#tb button{background:#ffffff14;border-color:#ffffff2e;color:var(--deepink)}#tb #tnext{background:#d8371f;border-color:#d8371f;color:#fff;font-weight:700}#tb #tend{margin-left:auto}
+.touring #when{top:8px;left:10px;bottom:auto;padding:0 10px 2px;border-radius:5px;background:light-dark(#ffffffd9,#0e2c2fd9)}.touring #news{display:none}
 #time{grid-column:1/-1;background:var(--deep);color:var(--deepink);padding:8px 16px max(8px,env(safe-area-inset-bottom,0px))}
 #ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 #ctl button,#ctl select{background:#ffffff14;border-color:#ffffff2e;color:var(--deepink)}
@@ -83,6 +106,7 @@ footer p{max-width:64ch;margin:10px 0 0}
 #key .k6{width:14px;height:14px;margin-inline:10px;border-radius:50%;background:#fff;border:4px solid #c02f4f;box-shadow:0 0 0 5px #c02f4f55}
 
 #key .k8{height:5px;background:repeating-linear-gradient(90deg,#e0708a 0 4px,transparent 4px 8px)}
+#key .k10{width:13px;height:13px;margin-inline:11px 10px;border-radius:1px;background:#ffc857;transform:rotate(45deg)}
 #key .k7{background:none;height:0;border-top:3px dashed var(--deepsoft);border-radius:0}
 #key .k9{background:none;height:0;border-top:3px dotted var(--deepsoft);border-radius:0}
 #card .warn{padding:8px 10px;background:light-dark(#fdeae4,#4a2720);border-radius:3px;font-size:16px}
@@ -96,4 +120,4 @@ footer p{max-width:64ch;margin:10px 0 0}
   main{display:flex;flex-direction:column}#time{order:1}aside{order:2}
   footer{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:480px){.find{flex-basis:100%}#ctl button{padding:0 11px}#ctl .go{flex:1}#ctl label b,#jumpf label{display:none}}
+@media(max-width:480px){#tour{left:8px;right:8px;bottom:8px;padding:10px 12px 11px;line-height:1.35}#tour h3{font-size:21px}#tb button{padding:0 11px}.find{flex-basis:100%}#ctl button{padding:0 11px}#ctl .go{flex:1}#ctl label b,#jumpf label{display:none}}

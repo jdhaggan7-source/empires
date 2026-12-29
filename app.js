@@ -18,10 +18,11 @@ const T0 = -3400, T1 = 2024;
 const MARK = [[-3400, 0], [-1000, .16], [1, .33], [1000, .55], [1500, .72], [1800, .86], [2024, 1]];
 function lerpMark(v, a, b) { let i = 1; while (i < MARK.length - 1 && v > MARK[i][a]) i++; const p = MARK[i - 1], q = MARK[i]; return p[b] + (v - p[a]) / (q[a] - p[a]) * (q[b] - p[b]); }
 const posOf = y => lerpMark(y, 0, 1), yearOf = p => { const y = Math.round(lerpMark(clamp(p, 0, 1), 1, 0)); return y === 0 ? 1 : y; };
-const say = y => y < 0 ? -y + ' BCE' : y < 1000 ? y + ' CE' : String(y);
-const span = (a, b) => a < 0 && b < 0 ? `${-a}–${-b} BCE` : b >= T1 ? `${say(a)} to today` : a < 0 ? `${say(a)} – ${say(b)}` : `${a}–${b}${b < 1000 ? ' CE' : ''}`;
+const say = y => y < 0 ? -y + ' BC' : y < 1000 ? y + ' AD' : String(y);
+const span = (a, b) => a < 0 && b < 0 ? `${-a}–${-b} BC` : b >= T1 ? `${say(a)} to today` : a < 0 ? `${say(a)} – ${say(b)}` : `${a}–${b}${b < 1000 ? ' AD' : ''}`;
 const step = (y, d) => { let z = clamp(y + d, T0, T1); if ((y < 0) !== (z < 0) && d) z += d < 0 ? -1 : 1; return z === 0 ? (d < 0 ? -1 : 1) : clamp(z, T0, T1); };
 
+let extra = { ends: {}, links: [], events: [], tours: [] };
 let shapes, spans, names, powers = [], byN = {}, landRings;
 let year = 117, pos = posOf(117), playing = false, started = false, sel = null, active = [], news = [];
 const level = {}, born = {}, lab = {}, filt = { type: '', region: '' };
@@ -115,7 +116,7 @@ function backdrop(tr, F) {
 // on slower machines the borders are drawn at single resolution while things move, and sharpen when they stop
 let cost = 0, coarse = matchMedia('(pointer: coarse)').matches;
 function draw() {
-  const t0 = performance.now(), { k, x, y } = view, tr = (c, F = D) => c.setTransform(F * k, 0, 0, F * k, F * x, F * y), fast = playing || pts.size || fly, get = fast && k * D < 900 ? quick : path;
+  const t0 = performance.now(), { k, x, y } = view, tr = (c, F = D) => c.setTransform(F * k, 0, 0, F * k, F * x, F * y), fast = playing || pts.size || fly || (tour && tour.k < 1), get = fast && k * D < 900 ? quick : path;
   const F = fast && coarse ? 1 : D, fw = Math.round(W * F), fh = Math.round(H * F);
   if (over.width !== fw || over.height !== fh) { over.width = fw; over.height = fh; }
   backdrop(tr, F);
@@ -131,7 +132,7 @@ function draw() {
     const e = p && s[5] === 0 && t > .3 ? p.est : 1;
     o.setLineDash(e === 2 ? [1.5 / k, 3.5 / k] : e === 3 || year < 1500 || (year < 1800 && s[6] !== 1 && s[6] !== 2 && s[6] !== 3) ? [4 / k, 2.6 / k] : []);
     o.strokeStyle = rgb(css.edge); o.globalAlpha = t > .3 ? .9 : .7; o.lineWidth = (t > .3 ? 1.1 : .7) / k; o.stroke(q.p); o.globalAlpha = 1;
-    if (sel && (sel.p ? s[4] === sel.p.n && s[5] === 0 : s[0] === sel.name)) outline.push(q.p);
+    if (sel && (sel.p ? s[4] === sel.p.n && s[5] === 0 : sel.name != null && s[0] === sel.name)) outline.push(q.p);
   }
   o.setLineDash([]); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'destination-in'; o.drawImage(mask, 0, 0); o.globalCompositeOperation = 'source-over';
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(base, 0, 0); if (F === D) g.drawImage(over, 0, 0); else g.drawImage(over, 0, 0, map.width, map.height);
@@ -144,7 +145,7 @@ let dots = [];
 function halo(text, x, y, font, colour, w) { g.font = font; g.lineJoin = 'round'; g.lineWidth = w || 3.5; g.strokeStyle = 'rgba(12,28,32,.78)'; g.strokeText(text, x, y); g.fillStyle = colour; g.fillText(text, x, y); }
 const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 function marks() {
-  const now = performance.now(), L = [], c0 = map.getBoundingClientRect(), used = ['when', 'zoom'].map(i => { const r = $(i).getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top, r.right - c0.left, r.bottom - c0.top]; }); dots = [];
+  const now = performance.now(), L = [], c0 = map.getBoundingClientRect(), used = ['when', 'zoom', 'tour'].filter(i => $(i).offsetWidth).map(i => { const r = $(i).getBoundingClientRect(); return [r.left - c0.left, r.top - c0.top, r.right - c0.left, r.bottom - c0.top]; }); dots = [];
   g.textBaseline = 'middle'; g.textAlign = 'center';
   for (const p of powers) {
     const v = level[p.n]; if (!v || v < .04) continue;
@@ -177,6 +178,11 @@ function marks() {
     }
   }
   if (sel && sel.at && !sel.p) { const [u, w] = proj(...sel.at); g.strokeStyle = rgb(css.red); g.lineWidth = 3; g.beginPath(); g.arc(u * view.k + view.x, w * view.k + view.y, 8, 0, 7); g.stroke(); }
+  if (tour && tour.k >= 1) for (const [name, lon, lat] of tour.t.s[tour.i].m) { // places the story names that have no highlight of their own
+    const [u, w] = proj(lon, lat), x = u * view.k + view.x, y = w * view.k + view.y, font = '700 17px "Alegreya Sans",sans-serif'; g.font = font; const t = g.measureText(name).width;
+    g.fillStyle = '#fff'; g.strokeStyle = rgb(css.red); g.lineWidth = 2.6; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.stroke();
+    const side = x + t + 14 < W - (y < 175 ? 64 : 0) ? 1 : -1; halo(name, x + side * (t / 2 + 11), y, font, '#fff'); used.push([x - 7, y - 11, x + side * (t + 14), y + 11].map((v, i, a) => i % 2 ? v : i ? Math.max(a[0], a[2]) : Math.min(a[0], a[2])));
+  }
   people(used);
 }
 // Peoples are written across the land in spaced italics with no line round them: they are not borders.
@@ -220,18 +226,18 @@ function layout() {
 }
 const still2 = document.createElement('canvas'); let barsKey = '';
 function drawLanes() {
-  const key = [lanes.width, lanes.height, filt.type, filt.region, sel && sel.p ? sel.p.n : 0, document.fonts ? document.fonts.status : ''].join();
+  const key = [lanes.width, lanes.height, filt.type, filt.region, sel && sel.p ? sel.p.n : 0, sel && sel.e ? sel.e.t : '', extra.events.length, document.fonts ? document.fonts.status : ''].join();
   if (key !== barsKey) { barsKey = key; drawBars(); still2.width = lanes.width; still2.height = lanes.height; still2.getContext('2d').drawImage(lanes, 0, 0); }
   else { l.setTransform(1, 0, 0, 1, 0, 0); l.clearRect(0, 0, lanes.width, lanes.height); l.drawImage(still2, 0, 0); }
   l.setTransform(D, 0, 0, D, 0, 0); const w = lanes.width / D, base = lanes.height / D - 20;
   const x = clamp(pos * w, 1, w - 1); l.globalAlpha = 1; l.fillStyle = '#ff5a3c'; l.fillRect(x - 1, 0, 2.5, base + 2); l.beginPath(); l.arc(x, base + 3, 6, 0, 7); l.fill();
 }
 function drawBars() {
-  const w = lanes.width / D, h = lanes.height / D, base = h - 20, rh = (base - 2) / rowsN; l.setTransform(D, 0, 0, D, 0, 0); l.clearRect(0, 0, w, h);
+  const w = lanes.width / D, h = lanes.height / D, base = h - 20, rh = (base - 2 - strip()) / rowsN; l.setTransform(D, 0, 0, D, 0, 0); l.clearRect(0, 0, w, h);
   l.font = '500 13px "Alegreya Sans",sans-serif'; l.textBaseline = 'alphabetic'; let edge = -99;
   for (const y of [-3000, -2000, -1000, 1, 500, 1000, 1500, 1800, 1900, 2000]) { const x = posOf(y) * w; l.fillStyle = '#ffffff1c'; l.fillRect(x, 0, 1, base); const t = say(y), m = l.measureText(t).width; const tx = clamp(x - m / 2, 0, w - m); if (tx > edge + 8) { l.fillStyle = '#9cc6c1'; l.fillText(t, tx, h - 4); edge = tx + m; } }
   for (const b of bars) {
-    const on = passes(b.p), y = 1 + b.r * rh, bh = Math.max(rh - 1, 1.5), s = sel && sel.p === b.p;
+    const on = passes(b.p), y = 1 + strip() + b.r * rh, bh = Math.max(rh - 1, 1.5), s = sel && sel.p === b.p;
     l.globalAlpha = on ? .5 : .1; l.fillStyle = PIG[b.p.col]; l.fillRect(b.x0 * w, y, Math.max((b.x1 - b.x0) * w, 2), bh);
     l.globalAlpha = on ? 1 : .15; l.fillStyle = rgb(mix(RGB[b.p.col], [255, 255, 255], .22));
     for (const [a, z] of b.p.peak) { const x0 = posOf(a) * w; l.fillRect(x0, y, Math.max(posOf(z) * w - x0, 2), bh); }
@@ -242,7 +248,11 @@ function drawBars() {
     if (s) { l.globalAlpha = 1; l.strokeStyle = '#fff'; l.lineWidth = 2; l.strokeRect(b.x0 * w - 1, y - 1, Math.max((b.x1 - b.x0) * w, 2) + 2, bh + 2); }
   }
   l.globalAlpha = 1;
+  for (const e of marked()) { const x = clamp(posOf(e.y) * w, 5, w - 5), on = sel && sel.e === e, r = on ? 5.5 : e.m ? 2.6 : 4; l.fillStyle = on ? '#fff' : '#ffc857'; l.beginPath(); l.moveTo(x, 6 - r); l.lineTo(x + r, 6); l.lineTo(x, 6 + r); l.lineTo(x - r, 6); l.fill(); }
 }
+// lesser events have small marks, and none on a narrow screen unless chosen
+const marked = () => extra.events.filter(e => !e.m || wide.matches || (sel && sel.e === e)).sort((x, y) => (y.m - x.m) + 9 * ((sel && sel.e === x) - (sel && sel.e === y)));
+const strip = () => extra.events.length ? 14 : 0;
 
 // ---------- side panel ----------
 const areaNow = p => p.area[Math.round((year - p.a) / Math.max(p.b - p.a, 1) * (p.area.length - 1))] || 0;
@@ -262,7 +272,8 @@ function panel(force) {
     if (f) { const b = $('list').querySelector(`[data-n="${f}"]`); if (b) b.focus({ preventScroll: true }); }
   }
   const ev = powers.filter(passes).flatMap(p => [[p.a, p, 1], [p.b + 1, p, 0]]).filter(e => e[0] <= year && posOf(e[0]) > pos - .02 && e[0] <= T1).sort((a, b) => b[0] - a[0]).slice(0, 2);
-  $('news').textContent = ev.map(([y, p, up]) => `${up ? 'Rising' : 'Fading'}: ${short(p)}, ${say(up ? y : p.b)}`).join(' · ');
+  const tp = extra.events.filter(e => e.y <= year && (posOf(e.y) > pos - .012 || (e.z && year <= e.z))).pop();
+  $('news').textContent = tp ? `${when(tp)}: ${tp.t}` : ev.map(([y, p, up]) => `${up ? 'Rising' : 'Fading'}: ${short(p)}, ${say(up ? y : p.b)}`).join(' · ');
   sync(); const mk = $('card').querySelector('.now'); if (mk && sel && sel.p) placeNow(mk, sel.p);
 }
 function placeNow(m, p) { const f = (year - p.a) / Math.max(p.b - p.a, 1); m.setAttribute('x1', f * 100); m.setAttribute('x2', f * 100); m.style.display = f >= 0 && f <= 1 ? '' : 'none'; }
@@ -274,8 +285,27 @@ function spark(p) {
   add('path', { d: 'M0 40' + p.area.map((v, i) => `L${i / n * 100} ${40 - v / top * 37}`).join('') + 'L100 40Z', fill: PIG[p.col] });
   placeNow(add('line', { class: 'now', y1: -2, y2: 40, stroke: 'var(--ink)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }), p); return s;
 }
+const when = e => e.z ? span(e.y, e.z) : say(e.y);
+// a button that leads to another power, in a year when it stood
+function kin(n, name, note, y) {
+  const q = byN[n], i = q ? -1 : names.findIndex(v => v[0] === name), small = note ? el('small', { textContent: note }) : null; if (!q && i < 0) return el('p', { className: 'plain' }, el('b', { textContent: name }), small);
+  const b = el('button', {}, el('i'), el('span', {}, el('b', { textContent: q ? q.name.replace(/ \(.*/, '') : name }), small)); b.firstChild.style.background = q ? PIG[q.col] : 'var(--soft)';
+  b.onclick = () => { stop(); started = true; if (q) { setYear(clamp(y, q.a, q.b)); choose({ p: q }); focusOn(q); } else { setYear(y); openState(i, y); } if (!wide.matches) $('stage').scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' }); }; return b;
+}
+// what a link says: seen from the earlier power, then from the later one
+const TIE = { 'conquered by': ['conquered it', 'was conquered by it'], 'succeeded by': ['succeeded it', 'came before it'], 'broke from': ['broke away', 'it broke away'], 'split into': ['split off from it', 'it split off'], 'took over from': ['took its place', 'gave way to it'], 'merged into': ['absorbed it', 'became part of it'], 'defeated by': ['defeated it', 'was defeated by it'] };
+function story(p) {
+  const end = extra.ends[p.n], out = [], lost = r => r[3] === 'defeated by';
+  if (end) { const s = el('p', {}, el('b', { textContent: p.b >= T1 ? 'Today: ' : 'How it ended: ' }), end.t + ' '); end.src.slice(0, 1).forEach(u => s.append(el('a', { className: 'cite', href: u, textContent: 'Source', title: site(u), target: '_blank', rel: 'noopener' }))); out.push(s); }
+  const list = (h, me, f) => { const L = extra.links.filter(r => r[me] === p.n && f(r)); if (L.length) out.push(el('h4', { textContent: h }), el('div', { className: 'kin' }, ...L.map(r => kin(r[1 - me], r[7 - me], `${say(r[2])}: ${(TIE[r[3]] || [r[3], r[3]])[me]}. ${r[4]}`, r[2])))); };
+  list('Before it', 1, r => !lost(r)); list('After it', 0, r => !lost(r)); list('Defeated', 1, lost); list('Defeated by', 0, lost); return out;
+}
+function openEvent(e) {
+  started = true; setYear(e.y); choose({ e, at: e.at }); if (e.at) { const [x, y] = proj(...e.at); go(x, y, homeK * 2.4, true); } else home(true);
+}
 const isPeople = i => spans.some(s => s[0] === i && s[6] < 0);
 function choose(c, fromList) {
+  if (tour && c !== sel) endTourQuietly();
   sel = c; const k = $('card'); dirty = true;
   if (!c) { k.hidden = true; k.replaceChildren(); panel(true); return; }
   const x = el('button', { className: 'x', textContent: '×', onclick: () => choose(null) }); x.setAttribute('aria-label', 'Close'); let kids;
@@ -285,11 +315,16 @@ function choose(c, fromList) {
     const link = u => el('a', { href: u, textContent: site(u), target: '_blank', rel: 'noopener' });
     const src = el('p', { className: 'src' }, 'Sources: '); [...p.src, ...p.src2].forEach((u, i) => { if (i) src.append(', '); src.append(link(u)); });
     kids = [el('h3', { textContent: p.name }), el('p', { className: 'd', textContent: `${span(p.a, p.b)}. ${p.region}${p.small ? '. Small but powerful ◆' : ''}` }),
-      el('p', {}, el('b', { textContent: 'Peak: ' }), pk), el('p', {}, el('b', { textContent: 'Why it counts: ' }), p.tests.map(t => TYPES[t] || t).join(', ')), el('p', { textContent: p.why }),
+      el('p', {}, el('b', { textContent: 'Peak: ' }), pk), el('p', {}, el('b', { textContent: 'Why it counts: ' }), p.tests.map(t => TYPES[t] || t).join(', ')), el('p', { textContent: p.why }), ...story(p),
       p.note ? el('p', { className: 'warn', textContent: p.note }) : null, spark(p),
       el('p', { className: 'cap' }, el('span', { textContent: say(p.a) }), el('span', { textContent: `Largest: about ${big(p.max[1])}` }), el('span', { textContent: say(p.b) })),
       el('div', { className: 'go2' }, jump('Founding', p.a), jump('Peak', p.peak[0][0]), jump('Last year', p.b)),
       el('p', { className: 'src', textContent: 'Borders: ' + ['documented.', 'approximate.', 'loose. This was a region of influence more than a state with fixed edges.', 'an estimate drawn by hand, because no published border data covers most of its span.'][p.est] + (p.bnote ? ' ' + p.bnote : '') }), src, el('p', { className: 'src', textContent: STATUS[p.status] || '' })];
+  } else if (c.e) {
+    const e = c.e, i = extra.events.indexOf(e), src = el('p', { className: 'src' }, 'Source: '); k.style.setProperty('--c', '#ffc857');
+    e.src.forEach((u, j) => { if (j) src.append(', '); src.append(el('a', { href: u, textContent: site(u), target: '_blank', rel: 'noopener' })); });
+    const nav = (t, v) => { const b = el('button', { textContent: t, onclick: () => openEvent(v) }); b.disabled = !v; if (v) b.title = v.t; return b; };
+    kids = [el('h3', { textContent: e.t }), el('p', { className: 'd', textContent: 'Turning point, ' + when(e) }), el('p', { textContent: e.x }), e.p.length ? el('div', { className: 'kin' }, ...e.p.map(n => kin(n, '', '', year))) : null, e.src.length ? src : null, el('div', { className: 'go2 two' }, nav('Earlier', extra.events[i - 1]), nav('Later', extra.events[i + 1]))];
   } else {
     k.style.removeProperty('--c'); const [n, wiki] = names[c.name], R = spans.filter(s => s[0] === c.name), a = Math.min(...R.map(s => s[1])), b = Math.max(...R.map(s => s[2])), s = c.s, q = s && s[4] && byN[s[4]];
     const ppl = isPeople(c.name);
@@ -311,10 +346,10 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .1); last = now;
   if (playing) { pos = Math.min(1, pos + dt / 210 * +$('speed').value); const y = yearOf(pos); if (y !== year) setYear(y, true); dirty = true; if (pos >= 1) stop(); }
-  let busy = false;
+  let busy = false; if (tour) tourTick(dt);
   for (const p of powers) { const t = target(p), v = level[p.n] || 0; if (v !== t) { if (!v && t && playing && !still.matches) born[p.n] = now; const n = still.matches || Math.abs(t - v) < .02 ? t : v + (t - v) * Math.min(1, dt * 7); level[p.n] = n; busy = true; if (!n) delete lab[p.n]; } }
   if (Object.keys(born).length) busy = true;
-  if (fly) { fly.t = Math.min(1, fly.t + dt / .7); const e = 1 - (1 - fly.t) ** 3, a = fly.from, b = fly.to, k = a.k * (b.k / a.k) ** e, c = (n, d) => { const u = (d / 2 - a[n]) / a.k, v = (d / 2 - b[n]) / b.k; return d / 2 - (u + (v - u) * e) * k; }; view = { k, x: c('x', W), y: c('y', H) }; if (fly.t >= 1) fly = null; busy = true; }
+  if (fly) { fly.t = Math.min(1, fly.t + dt / (fly.d || .7)); const e = 1 - (1 - fly.t) ** 3, a = fly.from, b = fly.to, k = a.k * (b.k / a.k) ** e, c = (n, d) => { const u = (d / 2 - a[n]) / a.k, v = (d / 2 - b[n]) / b.k; return d / 2 - (u + (v - u) * e) * k; }; view = { k, x: c('x', W), y: c('y', H) }; if (fly.t >= 1) fly = null; busy = true; }
   if (dirty || busy) { dirty = busy; draw(); drawLanes(); }
   requestAnimationFrame(frame);
 }
@@ -340,17 +375,18 @@ $('zin').onclick = () => zoomAt(1.6); $('zout').onclick = () => zoomAt(1 / 1.6);
 
 let drag = false, press = 0;
 const seek = e => { const r = lanes.getBoundingClientRect(); pos = clamp((e.clientX - r.left) / r.width, 0, 1); started = true; setYear(yearOf(pos), true); };
-const barAt = e => { const r = lanes.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top - 1) / ((r.height - 22) / rowsN); return bars.find(b => b.r === Math.floor(y) && x >= b.x0 - .002 && x <= b.x1 + .002); };
-lanes.addEventListener('pointerdown', e => { drag = true; press = e.clientX; lanes.setPointerCapture(e.pointerId); stop(); seek(e); });
-lanes.addEventListener('pointermove', e => { if (drag) seek(e); else { const b = barAt(e); lanes.title = b ? `${b.p.name}, ${span(b.p.a, b.p.b)}` : ''; } });
-lanes.addEventListener('pointerup', e => { if (drag && Math.abs(e.clientX - press) < 5) { const b = barAt(e); if (b && passes(b.p)) choose({ p: b.p }); } drag = false; panel(true); });
+const barAt = e => { const r = lanes.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top - 1 - strip()) / ((r.height - 22 - strip()) / rowsN); return bars.find(b => b.r === Math.floor(y) && x >= b.x0 - .002 && x <= b.x1 + .002); };
+const eventAt = e => { const r = lanes.getBoundingClientRect(); if (e.clientY - r.top > strip() + (coarse ? 6 : 1)) return null; const d = marked().map(v => [Math.abs(posOf(v.y) * r.width - (e.clientX - r.left)), v]).sort((a, b) => a[0] - b[0])[0]; return d && d[0] < 13 ? d[1] : null; };
+lanes.addEventListener('pointerdown', e => { const v = eventAt(e); if (v) { stop(); openEvent(v); return; } drag = true; press = e.clientX; lanes.setPointerCapture(e.pointerId); stop(); seek(e); });
+lanes.addEventListener('pointermove', e => { if (drag) seek(e); else { const v = eventAt(e), b = barAt(e); lanes.style.cursor = v ? 'pointer' : ''; lanes.title = v ? `${when(v)}: ${v.t}` : b ? `${b.p.name}, ${span(b.p.a, b.p.b)}` : ''; } });
+lanes.addEventListener('pointerup', e => { if (!drag) return; if (drag && Math.abs(e.clientX - press) < 5) { const b = barAt(e); if (b && passes(b.p)) choose({ p: b.p }); } drag = false; panel(true); });
 lanes.addEventListener('pointercancel', () => { drag = false; });
 const nudge = d => { stop(); started = true; setYear(step(year, d)); };
 lanes.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 100, PageDown: -100 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); nudge(e.shiftKey ? d * 10 : d); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); stop(); setYear(e.key === 'Home' ? T0 : T1); } });
 $('play').onclick = () => playing ? stop() : play();
 $('first').onclick = () => { started = true; setYear(T0); };
 $('back').onclick = () => nudge(-10); $('fwd').onclick = () => nudge(10);
-addEventListener('keydown', e => { if (/INPUT|SELECT|BUTTON|A/.test(e.target.tagName) || !spans) return; if (e.key === ' ') { e.preventDefault(); $('play').click(); } else if (e.key === 'Escape') choose(null); });
+addEventListener('keydown', e => { if (/INPUT|SELECT|BUTTON|A/.test(e.target.tagName) || !spans) return; if (e.key === ' ') { e.preventDefault(); $('play').click(); } else if (e.key === 'Escape') { if (tour) endTour(); else choose(null); } });
 const readYear = s => { const m = s.trim().match(/^(-?)\s*(\d{1,4})\s*(b)?/i); if (!m) return null; const y = +m[2] * (m[1] || m[3] ? -1 : 1); return y === 0 ? 1 : clamp(y, T0, T1); };
 $('jump').addEventListener('change', e => { const y = readYear(e.target.value); if (y != null) { stop(); started = true; setYear(y); } e.target.value = say(year); });
 $('jump').addEventListener('focus', e => e.target.select());
@@ -381,18 +417,25 @@ $('q').addEventListener('input', search); $('q').addEventListener('focus', searc
 $('q').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur = clamp(cur + (e.key === 'ArrowDown' ? 1 : -1), 0, found.length - 1); [...$('hits').children].forEach((n, i) => { n.setAttribute('aria-selected', i === cur); if (i === cur) { n.scrollIntoView({ block: 'nearest' }); $('q').setAttribute('aria-activedescendant', n.id); } }); } else if (e.key === 'Enter') take(Math.max(cur, 0)); else if (e.key === 'Escape') { $('hits').hidden = true; $('q').blur(); } });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) $('hits').hidden = true; });
 
-// ---------- links to a moment: #1300/mali, #323-bce, #1500/state/hungary ----------
+// ---------- links to a moment: #1300/mali, #323-bc, #1500/state/hungary ----------
 const SITE = 'https://jdhaggan7-source.github.io/empires/';
 const slug = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const hashOf = () => '#' + (year < 0 ? -year + '-bce' : year) + (sel ? '/' + (sel.p ? slug(sel.p.name) : 'state/' + slug(names[sel.name][0])) : '');
+const hashOf = () => tour ? '#tour/' + tour.t.id : '#' + (year < 0 ? -year + '-bc' : year) + (sel ? '/' + (sel.e ? 'event/' + slug(sel.e.t) : sel.p ? slug(sel.p.name) : 'state/' + slug(names[sel.name][0])) : '');
 let hashT = 0, linked = false;
-function sync() { if (!linked || playing || !(started || sel)) return; clearTimeout(hashT); hashT = setTimeout(() => { if (!playing && hashOf() !== location.hash) try { history.replaceState(null, '', hashOf()); } catch (e) { } }, 350); }
+function sync() { if (!linked || playing || (tour && location.hash === hashOf()) || !(started || sel)) return; clearTimeout(hashT); hashT = setTimeout(() => { if (!playing && hashOf() !== location.hash) try { history.replaceState(null, '', hashOf()); } catch (e) { } }, 350); }
 function focusOn(p, fast) { const t = trackAt(p), [x, y] = proj(t[1], t[2]); go(x, y, clamp(H * .2 / Math.max(t[3] * Math.PI / 180, .02), homeK, homeK * 5), !fast); }
+// a state without a highlight, in the year asked or the nearest one when it is drawn
+function openState(i, y, fast) {
+  const R = i < 0 ? [] : spans.filter(s => s[0] === i && s[6] >= 0), off = s => Math.max(s[1] - y, y - s[2], 0), s = R.sort((a, b) => off(a) - off(b) || b[1] - a[1])[0]; if (!s) return;
+  if (off(s)) setYear(clamp(y, s[1], s[2])); choose({ name: i, s }); const q = path(s[3]); go((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, clamp(Math.min(W / (q.x1 - q.x0), H / (q.y1 - q.y0)) * .45, homeK, homeK * 8), !fast);
+}
 function openLink(h) {
   let bits; try { bits = decodeURIComponent(h.replace(/^#/, '')).toLowerCase().split('/'); } catch (e) { return false; }
-  const m = /^(\d{1,4})(-?bce)?$/.exec(bits[0]); if (!m || !+m[1]) return false;
+  if (bits[0] === 'tour') { const t = extra.tours.find(t => t.id === bits[1]); if (t) startTour(t); return !!t; }
+  const m = /^(\d{1,4})(-?bce?)?$/.exec(bits[0]); if (!m || !+m[1]) return false;
   stop(); started = true; setYear(clamp(m[2] ? -m[1] : +m[1], T0, T1)); if (sel) choose(null);
-  if (bits[1] === 'state') { const i = names.findIndex(n => slug(n[0]) === bits[2]), R = i < 0 ? [] : spans.filter(s => s[0] === i), s = R.find(s => s[1] <= year && year <= s[2]) || R[0]; if (s) { choose({ name: i, s }); const q = path(s[3]); go((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, clamp(Math.min(W / (q.x1 - q.x0), H / (q.y1 - q.y0)) * .45, homeK, homeK * 8), linked); } }
+  if (bits[1] === 'state') openState(names.findIndex(n => slug(n[0]) === bits[2]), year, !linked);
+  else if (bits[1] === 'event') { const e = extra.events.find(e => slug(e.t) === bits[2]); if (e) openEvent(e); }
   else if (bits[1]) { const p = powers.find(p => slug(p.name) === bits[1]) || powers.find(p => slug(p.name).startsWith(bits[1])); if (p) { choose({ p }); focusOn(p, !linked); } }
   if (!wide.matches) scrollTo(0, 0);
   return true;
@@ -404,6 +447,35 @@ $('share').onclick = async () => {
   catch (e) { const i = $('linkbox'); i.hidden = false; i.value = u; i.focus(); i.select(); done(document.execCommand && document.execCommand('copy') ? 'Link copied' : 'Copy it here'); }
 };
 
+// ---------- guided tours ----------
+let tour = null; // { t: the tour, i: stop, from, to, k: 0..1 on the way there, left: seconds to read, on: moving by itself }
+function startTour(t) { stop(); if (linked) try { history.replaceState(null, '', '#tour/' + t.id); } catch (e) { } started = true; if (sel) choose(null); filt.type = filt.region = $('type').value = $('region').value = ''; tour = { t, i: 0, on: !still.matches }; $('stage').classList.add('touring'); $('tour').hidden = false; stopAt(0); if (!wide.matches) scrollTo({ top: 0 }); }
+function stopAt(i) {
+  const s = tour.t.s[i]; if (!s) return; tour.i = i; tour.from = pos; tour.to = posOf(s.y); tour.k = still.matches ? 1 : 0; tour.left = 2.5 + (s.h.length + s.x.length) * .055;
+  $('tn').textContent = `${tour.t.t}, ${i + 1} of ${tour.t.s.length}`; $('th').textContent = s.h; $('tx').textContent = s.x + ' ';
+  s.src.slice(0, 1).forEach(u => $('tx').append(el('a', { className: 'cite', href: u, textContent: 'Source', title: site(u), target: '_blank', rel: 'noopener' })));
+  $('tback').disabled = !i; $('tnext').textContent = i === tour.t.s.length - 1 ? 'Finish' : 'Next'; $('tplay').textContent = tour.on ? 'Pause' : 'Play';
+  sel = s.p && byN[s.p] ? { p: byN[s.p] } : null; $('card').hidden = true; barsKey = '';
+  const [x, y] = proj(...s.at), k = clamp(homeK * s.z * (wide.matches ? 1 : .68), homeK, homeK * 12); go(x, y + $('tour').offsetHeight * .5 / k, k, true); if (fly) fly.d = 1.8; if (still.matches) setYear(s.y);
+}
+function tourTick(dt) {
+  if (tour.k < 1) { tour.k = Math.min(1, tour.k + dt / 2.2); const e = tour.k * tour.k * (3 - 2 * tour.k); pos = tour.from + (tour.to - tour.from) * e; const y = tour.k >= 1 ? tour.t.s[tour.i].y : yearOf(pos); if (y !== year) setYear(y, true); if (tour.k >= 1) { pos = tour.to; panel(true); } dirty = true; }
+  else if (tour.on && (tour.left -= dt) <= 0) { if (tour.i < tour.t.s.length - 1) stopAt(tour.i + 1); else { tour.on = false; $('tplay').textContent = 'Play'; } }
+}
+function endTourQuietly() { tour = null; $('tour').hidden = true; $('stage').classList.remove('touring'); }
+function endTour() { if (!tour) return; const s = tour.t.s[tour.i]; if (tour.k < 1) setYear(s.y); endTourQuietly(); if (sel) { const c = sel; choose(c); } dirty = true; panel(true); }
+function hold() { if (tour && tour.on) { tour.on = false; $('tplay').textContent = 'Play'; } }
+$('tback').onclick = () => { hold(); stopAt(tour.i - 1); };
+$('tnext').onclick = () => { if (tour.i === tour.t.s.length - 1) endTour(); else stopAt(tour.i + 1); };
+$('tplay').onclick = () => { if (tour.on) return hold(); if (tour.i === tour.t.s.length - 1 && tour.left <= 0) return tour.on = true, stopAt(0); tour.on = true; $('tplay').textContent = 'Pause'; };
+$('tend').onclick = endTour;
+map.addEventListener('pointerdown', hold); map.addEventListener('wheel', hold, { passive: true }); $('zoom').addEventListener('click', hold);
+$('time').addEventListener('pointerdown', e => { if (!e.target.closest('#share')) endTour(); }, true); $('time').addEventListener('keydown', e => { if (!e.target.closest('#share') && e.key !== 'Tab') endTour(); }, true); $('q').addEventListener('focus', endTour);
+function offer() {
+  $('tours').hidden = !extra.tours.length && !extra.events.length;
+  $('tours').replaceChildren(...(extra.tours.length ? [el('h2', { textContent: 'Guided tours' })] : []), ...extra.tours.map(t => el('button', { onclick: () => startTour(t) }, el('b', { textContent: t.t }), el('small', { textContent: t.b }))), ...(extra.events.length ? [el('button', { className: 'tp', onclick: () => { const e = extra.events.find(e => e.y >= (started ? year : T0)) || extra.events[0]; stop(); endTour(); openEvent(e); } }, el('b', { textContent: 'Turning points' }), el('small', { textContent: `${extra.events.length} events that changed the map` }))] : []));
+}
+
 // ---------- load ----------
 async function get(f, on) {
   const r = await fetch(f); if (!r.ok) throw Error(f); if (!on || !r.body) return r.json();
@@ -412,8 +484,8 @@ async function get(f, on) {
 }
 async function boot(saved) {
   try {
-    const [a, b, c, d, e] = await Promise.all([get('powers.json'), get('names.json'), get('spans.json'), get('land.json'), get('shapes.json', n => { $('bar').value = Math.min(99, n / 72300); })]);
-    powers = a; names = b; spans = c; landRings = d; shapes = e;
+    const more = get('extras.json').catch(() => null), [a, b, c, d, e] = await Promise.all([get('powers.json'), get('names.json'), get('spans.json'), get('land.json'), get('shapes.json', n => { $('bar').value = Math.min(99, n / 72300); })]);
+    powers = a; names = b; spans = c; landRings = d; shapes = e; extra = await more || extra;
   } catch (err) { $('load').replaceChildren(el('p', { textContent: 'The border data did not load. Check your connection and reload the page.' })); return; }
   for (const p of powers) byN[p.n] = p;
   land = decode(landRings[0]).p; lakes = decode(landRings[1]).p; grid = new Path2D();
@@ -421,14 +493,14 @@ async function boot(saved) {
   for (let y = -60; y <= 60; y += 30) { grid.moveTo(...proj(-180, y)); grid.lineTo(...proj(180, y)); }
   const regs = [...new Set(powers.map(p => AREA(p.region)))].sort(); $('region').append(...regs.map(r => el('option', { value: r, textContent: r })));
   $('type').append(...Object.entries(TYPES).map(([v, t]) => el('option', { value: v, textContent: t })));
-  layout(); colours(); size(); if (saved && saved.y) { started = true; $('play').textContent = 'Play'; setYear(saved.y); if (saved.n && byN[saved.n]) choose({ p: byN[saved.n] }, true); } else setYear(117);
+  layout(); offer(); colours(); size(); if (saved && saved.y) { started = true; $('play').textContent = 'Play'; setYear(saved.y); if (saved.n && byN[saved.n]) choose({ p: byN[saved.n] }, true); } else setYear(117);
   for (const p of powers) level[p.n] = target(p);
   $('load').hidden = true; if (location.hash) openLink(location.hash); for (const p of powers) level[p.n] = target(p); linked = true; panel(true); const ro = new ResizeObserver(size); ro.observe($('stage')); ro.observe(lanes);
   new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colours);
   if (document.fonts) document.fonts.ready.then(() => { dirty = true; });
   requestAnimationFrame(frame);
   // for checks from the console
-  window.atlas = { at: (lon, lat) => { const [u, w] = proj(lon, lat); return [u * view.k + view.x, w * view.k + view.y]; }, zoom: () => view.k, lit: n => target(byN[n]) > 0, where: n => trackAt(byN[n]), held: n => active.filter(s => s[4] === n && s[5] === 0).length, setYear, choose, go, proj, level, powers, get year() { return year; }, topAt: (lon, lat) => { const [u, w] = proj(lon, lat), s = under(u * view.k + view.x, w * view.k + view.y); return s && [names[s[0]][0], s[4], s[5]]; } };
+  window.atlas = { at: (lon, lat) => { const [u, w] = proj(lon, lat); return [u * view.k + view.x, w * view.k + view.y]; }, zoom: () => view.k, lit: n => target(byN[n]) > 0, where: n => trackAt(byN[n]), get extra() { return extra; }, get tour() { return tour && { id: tour.t.id, i: tour.i, on: tour.on, k: tour.k }; }, openEvent, startTour, eventX: posOf, held: n => active.filter(s => s[4] === n && s[5] === 0).length, setYear, choose, go, proj, level, powers, get year() { return year; }, topAt: (lon, lat) => { const [u, w] = proj(lon, lat), s = under(u * view.k + view.x, w * view.k + view.y); return s && [names[s[0]][0], s[4], s[5]]; } };
 }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ y: started ? year : 0, n: sel && sel.p ? sel.p.n : 0 }));
