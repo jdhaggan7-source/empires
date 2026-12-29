@@ -86,7 +86,8 @@ function size() {
   D = Math.min(devicePixelRatio || 1, 2); const cx = (W / 2 - view.x) / view.k, cy = (H / 2 - view.y) / view.k, atHome = Math.abs(view.k - homeK) < .01;
   W = a.width; H = a.height; for (const c of [map, base]) { c.width = Math.round(W * D); c.height = Math.round(H * D); } baseKey = ''; barsKey = '';
   lanes.width = b.width * D; lanes.height = b.height * D;
-  if (!was || atHome) home(); else go(cx, cy, view.k);
+  if (tour) { const k = view.k; home(); go(cx, cy, k); aim(); }
+  else if (!was || atHome) home(); else go(cx, cy, view.k);
   dirty = true;
 }
 function zoomAt(f, x = W / 2, y = H / 2) { const k = clamp(view.k * f, homeK * .8, homeK * 26); f = k / view.k; view = { k, x: x - (x - view.x) * f, y: y - (y - view.y) * f }; fly = null; bound(); dirty = true; }
@@ -142,6 +143,7 @@ function draw() {
 }
 
 let dots = [];
+const PEOPLE = 'Avenir,"Avenir Next","Nunito Sans","Alegreya Sans",sans-serif'; // peoples without borders; Avenir is on Apple devices, Nunito Sans stands in elsewhere
 function halo(text, x, y, font, colour, w) { g.font = font; g.lineJoin = 'round'; g.lineWidth = w || 3.5; g.strokeStyle = 'rgba(12,28,32,.78)'; g.strokeText(text, x, y); g.fillStyle = colour; g.fillText(text, x, y); }
 const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 function marks() {
@@ -178,7 +180,7 @@ function marks() {
     }
   }
   if (sel && sel.at && !sel.p) { const [u, w] = proj(...sel.at); g.strokeStyle = rgb(css.red); g.lineWidth = 3; g.beginPath(); g.arc(u * view.k + view.x, w * view.k + view.y, 8, 0, 7); g.stroke(); }
-  if (tour && tour.k >= 1) for (const [name, lon, lat] of tour.t.s[tour.i].m) { // places the story names that have no highlight of their own
+  if (tour && tour.k >= 1) for (const [name, lon, lat] of stops()[tour.i].m) { // places the story names that have no highlight of their own
     const [u, w] = proj(lon, lat), x = u * view.k + view.x, y = w * view.k + view.y, font = '700 17px "Alegreya Sans",sans-serif'; g.font = font; const t = g.measureText(name).width;
     g.fillStyle = '#fff'; g.strokeStyle = rgb(css.red); g.lineWidth = 2.6; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.stroke();
     const side = x + t + 14 < W - (y < 175 ? 64 : 0) ? 1 : -1; halo(name, x + side * (t / 2 + 11), y, font, '#fff'); used.push([x - 7, y - 11, x + side * (t + 14), y + 11].map((v, i, a) => i % 2 ? v : i ? Math.max(a[0], a[2]) : Math.min(a[0], a[2])));
@@ -190,7 +192,7 @@ let clear = new Map(), clearAt = 0, clearYear = null;
 function people(used) {
   if (!$('ppl').checked) return;
   const now = performance.now(); if (clearYear !== year && (!playing || now - clearAt > 400)) { clear = new Map(); clearAt = now; clearYear = year; }
-  const seen = new Set(), px = W < 560 ? 13 : 14; g.font = `italic 500 ${px}px "Alegreya Sans",sans-serif`;
+  const seen = new Set(), px = W < 560 ? 13 : 14; g.font = `italic 500 ${px}px ${PEOPLE}`;
   const L = active.filter(s => s[6] < 0 && !/^Uninhabited/.test(names[s[0]][0])).sort((a, b) => b[9] - a[9]);
   for (const s of L) {
     const n = names[s[0]][0]; if (seen.has(n)) continue;
@@ -423,7 +425,7 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) 
 const SITE = 'https://jdhaggan7-source.github.io/empires/';
 const slug = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const regionTail = () => !filt.region ? '' : mine() ? `/in/${encodeURIComponent(mine().name)}/${mine().code}` : '/in/' + slug(filt.region);
-const hashOf = () => tour ? '#tour/' + tour.t.id : '#' + (year < 0 ? -year + '-bc' : year) + (sel ? '/' + (sel.e ? 'event/' + slug(sel.e.t) : sel.p ? slug(sel.p.name) : 'state/' + slug(names[sel.name][0])) : '') + regionTail();
+const hashOf = () => tour ? tourHash() : '#' + (year < 0 ? -year + '-bc' : year) + (sel ? '/' + (sel.e ? 'event/' + slug(sel.e.t) : sel.p ? slug(sel.p.name) : 'state/' + slug(names[sel.name][0])) : '') + regionTail();
 let hashT = 0, linked = false;
 function sync() { if (!linked || playing || (tour && location.hash === hashOf()) || !(started || sel)) return; clearTimeout(hashT); hashT = setTimeout(() => { if (!playing && hashOf() !== location.hash) try { history.replaceState(null, '', hashOf()); } catch (e) { } }, 350); }
 function focusOn(p, fast) { const t = trackAt(p), [x, y] = proj(t[1], t[2]); go(x, y, clamp(H * .2 / Math.max(t[3] * Math.PI / 180, .02), homeK, homeK * 5), !fast); }
@@ -434,7 +436,7 @@ function openState(i, y, fast) {
 }
 function openLink(h) {
   const cut = h.split('/in/'); h = cut[0]; let bits; try { bits = decodeURIComponent(h.replace(/^#/, '')).toLowerCase().split('/'); } catch (e) { return false; }
-  if (bits[0] === 'tour') { const t = extra.tours.find(t => t.id === bits[1]); if (t) startTour(t); return !!t; }
+  if (bits[0] === 'tour') { const t = extra.tours.find(t => t.id === bits[1]); if (t) startTour(t, bits[2] === 'detailed'); return !!t; }
   const m = /^(\d{1,4})(-?bce?)?$/.exec(bits[0]); if (!m || !+m[1]) return false;
   stop(); started = true; setYear(clamp(m[2] ? -m[1] : +m[1], T0, T1)); if (sel) choose(null);
   if (cut[1]) { // a region: a ready-made one by name, or someone's own with its outline
@@ -456,32 +458,70 @@ $('share').onclick = async () => {
 };
 
 // ---------- guided tours ----------
-let tour = null; // { t: the tour, i: stop, from, to, k: 0..1 on the way there, left: seconds to read, on: moving by itself }
-function startTour(t) { stop(); if (linked) try { history.replaceState(null, '', '#tour/' + t.id); } catch (e) { } started = true; if (sel) choose(null); filt.type = $('type').value = ''; setRegion(''); tour = { t, i: 0, on: !still.matches }; $('stage').classList.add('touring'); $('tour').hidden = false; stopAt(0); if (!wide.matches) scrollTo({ top: 0 }); }
+let tour = null; // { t: the tour, deep: detailed level, i: stop, from, to, k: 0..1 on the way there, left: seconds to read, on: moving by itself }
+const stops = () => tour.deep ? tour.t.d : tour.t.s, tourHash = () => '#tour/' + tour.t.id + (tour.deep ? '/detailed' : '');
+function startTour(t, deep) {
+  stop(); hush(); started = true; if (sel) choose(null); filt.type = $('type').value = ''; setRegion(''); tour = { t, deep: !!(deep && t.d), i: 0, on: !still.matches };
+  if (linked) try { history.replaceState(null, '', tourHash()); } catch (e) { }
+  $('stage').classList.add('touring'); $('tour').hidden = false; listStops(false); stopAt(0); if (!wide.matches) scrollTo({ top: 0 });
+}
 function stopAt(i) {
-  const s = tour.t.s[i]; if (!s) return; tour.i = i; tour.from = pos; tour.to = posOf(s.y); tour.k = still.matches ? 1 : 0; tour.left = 2.5 + (s.h.length + s.x.length) * .055;
-  $('tn').textContent = `${tour.t.t}, ${i + 1} of ${tour.t.s.length}`; $('th').textContent = s.h; $('tx').textContent = s.x + ' ';
+  const S = stops(), s = S[i], last = i === S.length - 1, next = extra.tours[extra.tours.indexOf(tour.t) + 1]; if (!s) return;
+  tour.i = i; tour.from = pos; tour.to = posOf(s.y); tour.k = still.matches ? 1 : 0; tour.left = 2.5 + (s.h.length + s.x.length) * .055;
+  $('tn').textContent = `${tour.t.t}, ${i + 1} of ${S.length}`; $('th').textContent = s.h; $('tx').textContent = s.x + ' '; $('ttext').scrollTop = 0;
   s.src.slice(0, 1).forEach(u => $('tx').append(el('a', { className: 'cite', href: u, textContent: 'Source', title: site(u), target: '_blank', rel: 'noopener' })));
-  $('tback').disabled = !i; $('tnext').textContent = i === tour.t.s.length - 1 ? 'Finish' : 'Next'; $('tplay').textContent = tour.on ? 'Pause' : 'Play';
+  $('tback').disabled = !i; $('tnext').textContent = last ? 'Finish' : 'Next'; $('tplay').textContent = tour.on ? 'Pause' : 'Play';
+  $('tdeep').hidden = !tour.t.d; $('tdeep').textContent = tour.deep ? 'Quick version' : 'Go deeper';
+  $('tmore').hidden = !(last && next); if (last && next) { $('tmore').textContent = 'Next tour: ' + next.t; $('tmore').onclick = () => startTour(next, tour.deep); }
+  if (!$('tlist').hidden) listStops(true);
   sel = s.p && byN[s.p] ? { p: byN[s.p] } : null; $('card').hidden = true; barsKey = '';
-  const [x, y] = proj(...s.at), k = clamp(homeK * s.z * (wide.matches ? 1 : .68), homeK, homeK * 12); go(x, y + $('tour').offsetHeight * .5 / k, k, true); if (fly) fly.d = 1.8; if (still.matches) setYear(s.y);
+  aim(); if (still.matches) setYear(s.y);
+  if (voice.on) speak();
 }
+function aim() { const s = stops()[tour.i], [x, y] = proj(...s.at), k = clamp(homeK * s.z * (wide.matches ? 1 : .68), homeK, homeK * 12); go(x, y + $('tour').offsetHeight * .5 / k, k, true); if (fly) fly.d = 1.8; }
 function tourTick(dt) {
-  if (tour.k < 1) { tour.k = Math.min(1, tour.k + dt / 2.2); const e = tour.k * tour.k * (3 - 2 * tour.k); pos = tour.from + (tour.to - tour.from) * e; const y = tour.k >= 1 ? tour.t.s[tour.i].y : yearOf(pos); if (y !== year) setYear(y, true); if (tour.k >= 1) { pos = tour.to; panel(true); } dirty = true; }
-  else if (tour.on && (tour.left -= dt) <= 0) { if (tour.i < tour.t.s.length - 1) stopAt(tour.i + 1); else { tour.on = false; $('tplay').textContent = 'Play'; } }
+  if (tour.k < 1) { tour.k = Math.min(1, tour.k + dt / 2.2); const e = tour.k * tour.k * (3 - 2 * tour.k); pos = tour.from + (tour.to - tour.from) * e; const y = tour.k >= 1 ? stops()[tour.i].y : yearOf(pos); if (y !== year) setYear(y, true); if (tour.k >= 1) { pos = tour.to; panel(true); } dirty = true; }
+  else if (tour.on && !voice.busy && $('tlist').hidden && (tour.left -= dt) <= 0) { if (tour.i < stops().length - 1) stopAt(tour.i + 1); else { tour.on = false; $('tplay').textContent = 'Play'; } }
 }
-function endTourQuietly() { tour = null; $('tour').hidden = true; $('stage').classList.remove('touring'); }
-function endTour() { if (!tour) return; const s = tour.t.s[tour.i]; if (tour.k < 1) setYear(s.y); endTourQuietly(); if (sel) { const c = sel; choose(c); } dirty = true; panel(true); }
+function endTourQuietly() { hush(); tour = null; $('tour').hidden = true; $('stage').classList.remove('touring'); }
+function endTour() { if (!tour) return; const s = stops()[tour.i]; if (tour.k < 1) setYear(s.y); endTourQuietly(); if (sel) { const c = sel; choose(c); } dirty = true; panel(true); }
 function hold() { if (tour && tour.on) { tour.on = false; $('tplay').textContent = 'Play'; } }
+// the list of stops takes the place of the text
+function listStops(on) {
+  $('tlist').hidden = !on; $('ttext').hidden = on; $('tstops').setAttribute('aria-expanded', on); $('tstops').textContent = on ? 'Hide stops' : 'All stops'; if (!on) return $('tlist').replaceChildren();
+  $('tlist').replaceChildren(...stops().map((s, i) => { const b = el('button', { onclick: () => { hold(); listStops(false); stopAt(i); $('tstops').focus(); } }, el('span', { textContent: say(s.y) }), el('b', { textContent: s.h })); if (i === tour.i) b.setAttribute('aria-current', 'step'); return el('li', {}, b); }));
+  const c = $('tlist').querySelector('[aria-current]'); if (c) $('tlist').scrollTop = c.offsetTop - 60;
+}
+// read aloud by the browser, one sentence at a time because some browsers cut long ones short
+const talk = window.speechSynthesis && window.SpeechSynthesisUtterance ? speechSynthesis : null, voice = { on: false, busy: false, id: 0 };
+function hush() { voice.id++; voice.busy = false; clearTimeout(voice.t); if (talk) talk.cancel(); }
+function speak() {
+  hush(); if (!talk || !tour) return; const id = voice.id, s = stops()[tour.i], V = talk.getVoices().filter(v => /^en/i.test(v.lang)), v = V.find(v => v.default) || V.find(v => /en.US/i.test(v.lang)) || V[0];
+  const parts = (s.h + '. ' + s.x).replace(/\b(?!War|Part)([A-Z]\p{L}+) (I{1,3}|IV|VI{0,3}|IX|X)\b/gu, (m, n, r) => n + ' the ' + { I: 'First', II: 'Second', III: 'Third', IV: 'Fourth', V: 'Fifth', VI: 'Sixth', VII: 'Seventh', VIII: 'Eighth', IX: 'Ninth', X: 'Tenth' }[r]).replace(/\bBC\b/g, 'B.C.').replace(/\bAD\b/g, 'A.D.').replace(/(\d),(\d{3})/g, '$1$2').split(/(?<=[a-z0-9)”"'’][.?!])\s+(?=[A-Z“"0-9])/);
+  const done = () => { if (id === voice.id) { voice.busy = false; clearTimeout(voice.t); if (tour) tour.left = 1.2; } };
+  const watch = ms => { clearTimeout(voice.t); voice.t = setTimeout(() => { if (id !== voice.id) return; if (!voice.heard) { voice.on = false; hush(); voiceLabel('No voice here'); } else done(); }, ms); };
+  voice.busy = true; voice.heard = false; watch(6000);
+  voice.keep = parts.map((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = v ? v.lang : 'en-US'; if (v) u.voice = v; u.onstart = () => { if (id === voice.id) { voice.heard = true; watch(6000 + t.length * 150); } }; if (i === parts.length - 1) u.onend = done; talk.speak(u); return u; });
+}
+function voiceLabel(t) { $('tvoice').textContent = t || (voice.on ? 'Stop reading' : 'Read aloud'); $('tvoice').setAttribute('aria-pressed', voice.on); $('ttext').setAttribute('aria-live', voice.on ? 'off' : 'polite'); }
+$('tvoice').hidden = !talk; if (talk) talk.getVoices();
+$('tvoice').onclick = () => { voice.on = !voice.on; voiceLabel(); if (voice.on) speak(); else hush(); };
+addEventListener('pagehide', hush);
+$('tstops').onclick = () => listStops($('tlist').hidden);
+// the other level, at the same point in the story
+$('tdeep').onclick = () => {
+  const d = tour.t.d, i = tour.i; let to; if (tour.deep) to = d[i].q; else { to = d.findIndex(s => s.q === i && s.y === tour.t.s[i].y); if (to < 0) to = d.findIndex(s => s.q === i); if (to < 0) to = Math.max(0, d.findLastIndex(s => s.q <= i)); }
+  tour.deep = !tour.deep; stopAt(to); if (linked) try { history.replaceState(null, '', tourHash()); } catch (e) { }
+};
 $('tback').onclick = () => { hold(); stopAt(tour.i - 1); };
-$('tnext').onclick = () => { if (tour.i === tour.t.s.length - 1) endTour(); else stopAt(tour.i + 1); };
-$('tplay').onclick = () => { if (tour.on) return hold(); if (tour.i === tour.t.s.length - 1 && tour.left <= 0) return tour.on = true, stopAt(0); tour.on = true; $('tplay').textContent = 'Pause'; };
+$('tnext').onclick = () => { if (tour.i === stops().length - 1) endTour(); else stopAt(tour.i + 1); };
+$('tplay').onclick = () => { if (tour.on) { hold(); hush(); return; } tour.on = true; $('tplay').textContent = 'Pause'; if (tour.i === stops().length - 1 && tour.left <= 0) stopAt(0); else if (voice.on) speak(); };
 $('tend').onclick = endTour;
 map.addEventListener('pointerdown', hold); map.addEventListener('wheel', hold, { passive: true }); $('zoom').addEventListener('click', hold);
 $('time').addEventListener('pointerdown', e => { if (!e.target.closest('#share')) endTour(); }, true); $('time').addEventListener('keydown', e => { if (!e.target.closest('#share') && e.key !== 'Tab') endTour(); }, true); $('q').addEventListener('focus', endTour);
 function offer() {
   $('tours').hidden = !extra.tours.length && !extra.events.length;
-  $('tours').replaceChildren(...(extra.tours.length ? [el('h2', { textContent: 'Guided tours' })] : []), ...extra.tours.map(t => el('button', { onclick: () => startTour(t) }, el('b', { textContent: t.t }), el('small', { textContent: t.b }))), ...(extra.events.length ? [el('button', { className: 'tp', onclick: () => { const e = extra.events.find(e => e.y >= (started ? year : T0)) || extra.events[0]; stop(); endTour(); openEvent(e); } }, el('b', { textContent: 'Turning points' }), el('small', { textContent: `${extra.events.length} events that changed the map` }))] : []));
+  $('tours').replaceChildren(...(extra.tours.length ? [el('h2', { textContent: 'Guided tours' })] : []), ...extra.tours.map(t => el('button', { onclick: () => startTour(t) }, el('b', { textContent: t.t }), el('small', { textContent: t.b + (t.d ? ` ${t.s.length} stops, or ${t.d.length} in detail.` : '') }))), ...(extra.events.length ? [el('button', { className: 'tp', onclick: () => { const e = extra.events.find(e => e.y >= (started ? year : T0)) || extra.events[0]; stop(); endTour(); openEvent(e); } }, el('b', { textContent: 'Turning points' }), el('small', { textContent: `${extra.events.length} events that changed the map` }))] : []));
 }
 
 // ---------- your own regions ----------
@@ -584,9 +624,10 @@ async function boot(saved) {
   $('load').hidden = true; if (location.hash) openLink(location.hash); for (const p of powers) level[p.n] = target(p); linked = true; panel(true); const ro = new ResizeObserver(size); ro.observe($('stage')); ro.observe(lanes);
   new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colours);
   if (document.fonts) document.fonts.ready.then(() => { dirty = true; });
+  if (document.fonts) document.fonts.load('italic 500 14px "Nunito Sans"').then(() => { dirty = true; }, () => { }); // only the canvas uses it, so nothing else asks for it
   requestAnimationFrame(frame);
   // for checks from the console
-  window.atlas = { at: (lon, lat) => { const [u, w] = proj(lon, lat); return [u * view.k + view.x, w * view.k + view.y]; }, zoom: () => view.k, lit: n => target(byN[n]) > 0, where: n => trackAt(byN[n]), get extra() { return extra; }, get region() { const r = mine(); return r && { name: r.name, ever: [...r.ever], done: r.done >= spans.length, code: r.code }; }, get tour() { return tour && { id: tour.t.id, i: tour.i, on: tour.on, k: tour.k }; }, openEvent, startTour, eventX: posOf, held: n => active.filter(s => s[4] === n && s[5] === 0).length, setYear, choose, go, proj, level, powers, get year() { return year; }, topAt: (lon, lat) => { const [u, w] = proj(lon, lat), s = under(u * view.k + view.x, w * view.k + view.y); return s && [names[s[0]][0], s[4], s[5]]; } };
+  window.atlas = { at: (lon, lat) => { const [u, w] = proj(lon, lat); return [u * view.k + view.x, w * view.k + view.y]; }, zoom: () => view.k, lit: n => target(byN[n]) > 0, where: n => trackAt(byN[n]), get extra() { return extra; }, get region() { const r = mine(); return r && { name: r.name, ever: [...r.ever], done: r.done >= spans.length, code: r.code }; }, get tour() { return tour && { id: tour.t.id, deep: tour.deep, i: tour.i, on: tour.on, k: tour.k }; }, openEvent, startTour, eventX: posOf, held: n => active.filter(s => s[4] === n && s[5] === 0).length, setYear, choose, go, proj, level, powers, get year() { return year; }, topAt: (lon, lat) => { const [u, w] = proj(lon, lat), s = under(u * view.k + view.x, w * view.k + view.y); return s && [names[s[0]][0], s[4], s[5]]; } };
 }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ y: started ? year : 0, n: sel && sel.p ? sel.p.n : 0 }));

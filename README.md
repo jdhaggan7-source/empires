@@ -10,7 +10,7 @@ An animated world map from 3400 BC to 2024. Every state is on it, and 169 great 
 
 - Press play, drag the timeline, or type a year such as `323 BC`.
 - Select a power for its dates, peak, summary, sources and how certain its borders are.
-- Take one of five guided tours: the first empires, Persia to Rome, Rome, the Mongols and the colonial age.
+- Take one of four guided tours: the first empires, Persia to Rome, Rome and the Mongols. Each has a quick and a detailed version, a list of stops, and can be read aloud by your browser.
 - Select a gold mark on the timeline to read about one of 69 turning points.
 - See how a power ended and who came before and after it, and move from one to the next.
 - Search for any state, and filter the powers by type or region.
@@ -51,4 +51,4 @@ The scripts that turn these files into the page's data are not included.
 - **Coastlines, lakes and modern countries:** [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - **Sizes and dates of empires:** Rein Taagepera's published measurements and Jack Levy's list of great powers, among the sources linked from each power.
 - **Cross-check:** [historical-basemaps](https://github.com/aourednik/historical-basemaps) was used to find missing states. None of its shapes are included.
-- **Fonts:** Marcellus and Alegreya Sans, from Google Fonts.
+- **Fonts:** Marcellus and Alegreya Sans, from Google Fonts. Peoples without borders are labelled in Avenir where the device has it (Macs, iPhones and iPads) and in Nunito Sans elsewhere.

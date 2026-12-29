@@ -10,8 +10,8 @@
 <link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=05b3d435">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&family=Nunito+Sans:ital,wght@1,500&display=swap">
+<link rel="stylesheet" href="style.css?v=a0324a51">
 </head>
 <body>
 <header>
@@ -28,8 +28,11 @@
     <div id="when"><output id="year"></output><p id="news"></p></div>
     <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="home">World</button></div>
     <div id="tour" hidden role="region" aria-label="Guided tour">
-      <div aria-live="polite"><p id="tn"></p><h3 id="th"></h3><p id="tx"></p></div>
-      <div id="tb"><button id="tback">Back</button><button id="tnext">Next</button><button id="tplay">Pause</button><button id="tend">End tour</button></div>
+      <p id="tn"></p>
+      <div id="ttext" aria-live="polite"><h3 id="th"></h3><p id="tx"></p></div>
+      <ol id="tlist" hidden></ol>
+      <button id="tmore" hidden></button>
+      <div id="tb"><button id="tback">Back</button><button id="tnext">Next</button><button id="tplay">Pause</button><button id="tdeep" hidden>Go deeper</button><button id="tstops" aria-expanded="false" aria-controls="tlist">All stops</button><button id="tvoice" aria-pressed="false">Read aloud</button><button id="tend">End tour</button></div>
     </div>
     <div id="draw" hidden role="region" aria-label="Your own region">
       <h3 id="dh" aria-live="polite"></h3><p id="dt"></p>
@@ -88,6 +91,6 @@
     <p>Borders: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> (Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), simplified, corrected in about 200 places and extended with about 630 states and territories. Coastlines and lakes: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
   </div>
 </footer>
-<script src="app.js?v=05b3d435"></script>
+<script src="app.js?v=a0324a51"></script>
 </body>
 </html>

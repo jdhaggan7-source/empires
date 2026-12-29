@@ -82,7 +82,12 @@ button:disabled{opacity:.45;cursor:default}
 #tour,#draw{position:absolute;left:14px;right:14px;bottom:14px;max-width:600px;padding:13px 16px 14px;background:var(--deep);color:var(--deepink);border-radius:5px;box-shadow:0 6px 26px #0005;z-index:2}
 #tour p,#draw p{margin:0}#draw{max-width:420px}#draw h3{font-size:22px;margin:0 0 3px}#dform{display:flex;gap:10px;align-items:center;margin-top:10px}#dform input{flex:1;min-width:0;color:var(--ink)}
 #tn{color:var(--deepsoft);font-size:15px}#tour h3{font-size:24px;margin:3px 0 5px}#tour .cite{color:var(--deepsoft)}
-#tb,#db{display:flex;gap:7px;margin-top:11px}
+#tour{max-width:700px}#ttext{max-height:min(34vh,250px);overflow:auto}
+#tlist{list-style:none;margin:8px 0 0;padding:0;max-height:min(34vh,290px);overflow:auto;position:relative}
+#tlist button{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:8px 9px;background:none;border:0;border-radius:3px;color:var(--deepink);line-height:1.25}
+#tlist b{font-weight:400}#tlist span{color:var(--deepsoft);white-space:nowrap}#tlist button:hover{background:#ffffff14}#tlist [aria-current]{background:#ffffff24}#tlist [aria-current] b{font-weight:700}
+#tmore{display:block;margin-top:11px;background:#ffffff14;border-color:#ffffff5c;color:var(--deepink);font-weight:700}#tmore[hidden],#tlist[hidden]{display:none}
+#tb,#db{display:flex;gap:7px;margin-top:11px}#tb{flex-wrap:wrap}
 #tb button,#db button{background:#ffffff14;border-color:#ffffff2e;color:var(--deepink)}#tb #tnext,#db #dsave{background:#d8371f;border-color:#d8371f;color:#fff;font-weight:700}#tb #tend,#db #dcancel{margin-left:auto}
 .drawing #map{cursor:crosshair}.drawing #news{display:none}.drawing #when{top:8px;left:10px;bottom:auto}
 #regs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}#regs button{padding:0 12px}#regs button:hover{background:var(--line)}
@@ -123,5 +128,5 @@ footer p{max-width:64ch;margin:10px 0 0}
   main{display:flex;flex-direction:column}#time{order:1}aside{order:2}
   footer{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:480px){#tour,#draw{left:8px;right:8px;bottom:8px;padding:10px 12px 11px;line-height:1.35}#tour h3{font-size:21px}#tb button,#db button{padding:0 11px}.find{flex-basis:100%}#ctl button{padding:0 11px}#ctl .go{flex:1}#ctl label b,#jumpf label{display:none}}
+@media(max-width:480px){#tour,#draw{left:8px;right:8px;bottom:8px;padding:10px 12px 11px;line-height:1.35}#tour h3{font-size:21px}#tb #tdeep,#tb #tstops,#tb #tvoice{order:2;flex:1 0 28%;white-space:nowrap;padding:0 3px;font-size:15px}#stage.touring{height:clamp(300px,68vh,600px)}#ttext,#tlist{max-height:27vh}#tb button,#db button{padding:0 11px}.find{flex-basis:100%}#ctl button{padding:0 11px}#ctl .go{flex:1}#ctl label b,#jumpf label{display:none}}
 #card .read{margin:8px 0 2px}#card .read a{display:inline-flex;align-items:center;min-height:36px;font-weight:700}
