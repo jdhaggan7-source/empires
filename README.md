@@ -11,6 +11,7 @@ An animated world map from 3400 BCE to 2024. Every state is on it, and 169 great
 - Press play, drag the timeline, or type a year such as `323 BCE`.
 - Select a power for its dates, peak, summary, sources and how certain its borders are.
 - Search for any state, and filter the powers by type or region.
+- Press **Copy link** to share the year and power you are looking at, for example [Mali in 1300](https://jdhaggan7-source.github.io/empires/#1300/mali).
 
 Small but powerful states, such as Venice and Athens, have a glowing marker. Names in italics are peoples, not states.
 

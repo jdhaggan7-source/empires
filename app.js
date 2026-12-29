@@ -263,7 +263,7 @@ function panel(force) {
   }
   const ev = powers.filter(passes).flatMap(p => [[p.a, p, 1], [p.b + 1, p, 0]]).filter(e => e[0] <= year && posOf(e[0]) > pos - .02 && e[0] <= T1).sort((a, b) => b[0] - a[0]).slice(0, 2);
   $('news').textContent = ev.map(([y, p, up]) => `${up ? 'Rising' : 'Fading'}: ${short(p)}, ${say(up ? y : p.b)}`).join(' · ');
-  const mk = $('card').querySelector('.now'); if (mk && sel && sel.p) placeNow(mk, sel.p);
+  sync(); const mk = $('card').querySelector('.now'); if (mk && sel && sel.p) placeNow(mk, sel.p);
 }
 function placeNow(m, p) { const f = (year - p.a) / Math.max(p.b - p.a, 1); m.setAttribute('x1', f * 100); m.setAttribute('x2', f * 100); m.style.display = f >= 0 && f <= 1 ? '' : 'none'; }
 function spark(p) {
@@ -374,12 +374,35 @@ function search() {
 }
 function take(i) {
   const f = found[i]; if (!f) return; stop(); started = true; $('hits').hidden = true; $('q').value = ''; $('q').blur();
-  if (f.p) { if (!passes(f.p)) { filt.type = filt.region = $('type').value = $('region').value = ''; } setYear(f.p.peak[0][0]); choose({ p: f.p }); const t = trackAt(f.p), [x, y] = proj(t[1], t[2]); go(x, y, clamp(H * .2 / Math.max(t[3] * Math.PI / 180, .02), homeK, homeK * 5), true); }
+  if (f.p) { if (!passes(f.p)) { filt.type = filt.region = $('type').value = $('region').value = ''; } setYear(f.p.peak[0][0]); choose({ p: f.p }); focusOn(f.p); }
   else { const s = f.a.sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]))[0]; setYear(s[1]); const q = path(s[3]); choose({ name: f.name, s }); go((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, clamp(Math.min(W / (q.x1 - q.x0), H / (q.y1 - q.y0)) * .45, homeK, homeK * 8), true); }
 }
 $('q').addEventListener('input', search); $('q').addEventListener('focus', search);
 $('q').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur = clamp(cur + (e.key === 'ArrowDown' ? 1 : -1), 0, found.length - 1); [...$('hits').children].forEach((n, i) => { n.setAttribute('aria-selected', i === cur); if (i === cur) { n.scrollIntoView({ block: 'nearest' }); $('q').setAttribute('aria-activedescendant', n.id); } }); } else if (e.key === 'Enter') take(Math.max(cur, 0)); else if (e.key === 'Escape') { $('hits').hidden = true; $('q').blur(); } });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) $('hits').hidden = true; });
+
+// ---------- links to a moment: #1300/mali, #323-bce, #1500/state/hungary ----------
+const SITE = 'https://jdhaggan7-source.github.io/empires/';
+const slug = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const hashOf = () => '#' + (year < 0 ? -year + '-bce' : year) + (sel ? '/' + (sel.p ? slug(sel.p.name) : 'state/' + slug(names[sel.name][0])) : '');
+let hashT = 0, linked = false;
+function sync() { if (!linked || playing || !(started || sel)) return; clearTimeout(hashT); hashT = setTimeout(() => { if (!playing && hashOf() !== location.hash) try { history.replaceState(null, '', hashOf()); } catch (e) { } }, 350); }
+function focusOn(p, fast) { const t = trackAt(p), [x, y] = proj(t[1], t[2]); go(x, y, clamp(H * .2 / Math.max(t[3] * Math.PI / 180, .02), homeK, homeK * 5), !fast); }
+function openLink(h) {
+  let bits; try { bits = decodeURIComponent(h.replace(/^#/, '')).toLowerCase().split('/'); } catch (e) { return false; }
+  const m = /^(\d{1,4})(-?bce)?$/.exec(bits[0]); if (!m || !+m[1]) return false;
+  stop(); started = true; setYear(clamp(m[2] ? -m[1] : +m[1], T0, T1)); if (sel) choose(null);
+  if (bits[1] === 'state') { const i = names.findIndex(n => slug(n[0]) === bits[2]), R = i < 0 ? [] : spans.filter(s => s[0] === i), s = R.find(s => s[1] <= year && year <= s[2]) || R[0]; if (s) { choose({ name: i, s }); const q = path(s[3]); go((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, clamp(Math.min(W / (q.x1 - q.x0), H / (q.y1 - q.y0)) * .45, homeK, homeK * 8), linked); } }
+  else if (bits[1]) { const p = powers.find(p => slug(p.name) === bits[1]) || powers.find(p => slug(p.name).startsWith(bits[1])); if (p) { choose({ p }); focusOn(p, !linked); } }
+  if (!wide.matches) scrollTo(0, 0);
+  return true;
+}
+addEventListener('hashchange', () => { if (spans && location.hash !== hashOf()) openLink(location.hash); });
+$('share').onclick = async () => {
+  stop(); const here = /^http/.test(location.protocol) && !/claude|anthropic/.test(location.host) && window.top === window, u = (here ? location.origin + location.pathname : SITE) + hashOf(), b = $('share'), done = t => { b.textContent = t; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Copy link'; }, 2200); };
+  try { await navigator.clipboard.writeText(u); done('Link copied'); $('linkbox').hidden = true; }
+  catch (e) { const i = $('linkbox'); i.hidden = false; i.value = u; i.focus(); i.select(); done(document.execCommand && document.execCommand('copy') ? 'Link copied' : 'Copy it here'); }
+};
 
 // ---------- load ----------
 async function get(f, on) {
@@ -400,7 +423,7 @@ async function boot(saved) {
   $('type').append(...Object.entries(TYPES).map(([v, t]) => el('option', { value: v, textContent: t })));
   layout(); colours(); size(); if (saved && saved.y) { started = true; $('play').textContent = 'Play'; setYear(saved.y); if (saved.n && byN[saved.n]) choose({ p: byN[saved.n] }, true); } else setYear(117);
   for (const p of powers) level[p.n] = target(p);
-  $('load').hidden = true; panel(true); const ro = new ResizeObserver(size); ro.observe($('stage')); ro.observe(lanes);
+  $('load').hidden = true; if (location.hash) openLink(location.hash); for (const p of powers) level[p.n] = target(p); linked = true; panel(true); const ro = new ResizeObserver(size); ro.observe($('stage')); ro.observe(lanes);
   new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colours);
   if (document.fonts) document.fonts.ready.then(() => { dirty = true; });
   requestAnimationFrame(frame);

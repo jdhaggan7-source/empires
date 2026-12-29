@@ -48,6 +48,8 @@
       <button id="fwd" aria-label="Forward 10 years">+10</button>
       <form id="jumpf"><label for="jump">Year</label> <input id="jump" inputmode="text" autocomplete="off" aria-label="Jump to a year, for example 323 BCE" title="Type a year, for example 323 BCE"></form>
       <label><b>Speed</b> <select id="speed"><option value=".4">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></label>
+      <button id="share" title="Copy a link to this year and selection">Copy link</button>
+      <input id="linkbox" readonly hidden aria-label="Link to this moment">
       <span id="hint">Each bar is one great power. Drag to travel in time.</span>
     </div>
     <canvas id="lanes" tabindex="0" role="slider" aria-label="Year" aria-valuemin="-3400" aria-valuemax="2024"></canvas>

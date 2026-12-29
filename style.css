@@ -70,6 +70,7 @@ h2{font-size:21px}
 #ctl label b{font-weight:400}#ctl label{color:var(--deepsoft)}
 #jumpf{display:flex;align-items:center;gap:6px}#jumpf label{color:var(--deepsoft)}
 #jump{width:104px;background:#ffffff14;border-color:#ffffff2e;color:var(--deepink);padding:0 10px}
+#share{min-width:104px}#linkbox{width:260px;padding:0 10px}
 #hint{color:var(--deepsoft);margin-left:auto;font-size:15px}
 #lanes{display:block;width:100%;height:158px;margin-top:6px;touch-action:pan-y;cursor:ew-resize}
 
